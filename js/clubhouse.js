@@ -1,6 +1,6 @@
 import { createAudio } from "./clubhouse-audio.js?v=20261031-door1";
 import { createOfficeIntro } from "./office-intro.js?v=20261031-door1";
-import { createDesktop } from "./desktop.js?v=fielddesk1";
+import { createDesktop } from "./desktop.js?v=20261219-loft1";
 const $ = (selector) => document.querySelector(selector),
   body = document.body;
 const audio = createAudio();
@@ -29,9 +29,13 @@ const aliases = {
   extracurricular: "about",
   notebook: "writing",
   games: "play",
+  "packet-slayer": "arcade",
 };
 const fallbacks = new Map(
-  ["badminton", "poker"].map((name) => [name, $(`#${name}-mount`).innerHTML]),
+  ["arcade", "badminton", "poker"].map((name) => [
+    name,
+    $(`#${name}-mount`).innerHTML,
+  ]),
 );
 const games = new Map();
 let scene = null,
@@ -70,11 +74,15 @@ async function mountGame(name, section) {
   mount.innerHTML =
     '<p class="game-tip" role="status">Getting the game ready...</p>';
   try {
-    const module = await import(`./games/${name}.js?v=20261031-door1`);
+    const module = await import(`./games/${name}.js?v=20261219-loft1`);
     if (games.get(name) !== entry) return;
-    entry.cleanup = (
-      name === "badminton" ? module.mountBadminton : module.mountPoker
-    )(mount, audio);
+    const mountFn =
+      name === "badminton"
+        ? module.mountBadminton
+        : name === "poker"
+          ? module.mountPoker
+          : module.mountArcade;
+    entry.cleanup = mountFn(mount, audio);
     entry.cleanup.setActive?.(entry.active);
   } catch (error) {
     if (games.get(name) === entry) {
@@ -179,6 +187,7 @@ function exitDesktop({ updateRoute = true } = {}) {
     updateHash(
       view
         ? {
+            arcade: "arcade-room",
             badminton: "badminton-hall",
             lounge: "card-lounge",
             desk: "study",
@@ -223,6 +232,7 @@ function showSection(requested, { push = true } = {}) {
     [
       "study",
       "hobbies",
+      "arcade-room",
       "gym",
       "lounge",
       "corridor",
@@ -236,8 +246,11 @@ function showSection(requested, { push = true } = {}) {
     loadScene().then((world) => {
       if (world && version === routeVersion)
         world.go(
-          { "badminton-hall": "badminton", "card-lounge": "lounge" }[name] ||
-            name,
+          {
+            "badminton-hall": "badminton",
+            "card-lounge": "lounge",
+            "arcade-room": "arcade",
+          }[name] || name,
         );
     });
     return;
@@ -301,6 +314,7 @@ function route() {
         "study",
         "desk",
         "hobbies",
+        "arcade-room",
         "gym",
         "lounge",
         "corridor",
@@ -354,7 +368,7 @@ async function loadScene() {
   scenePromise = (async () => {
     try {
       const { createScene } = await import(
-        "./clubhouse-scene.js?v=fielddesk1"
+        "./clubhouse-scene.js?v=20261219-loft1"
       );
       scene = await createScene({
         canvas: $("#world-canvas"),
@@ -416,16 +430,18 @@ async function loadScene() {
           $(".world").dataset.currentRoom = place;
           $("#place-name").textContent = {
             study: "Hi, I'm Vu Luu.",
-            hobbies: "Explore my hobbies",
+            hobbies: "After hours loft",
+            arcade: "Game dev & arcade",
             gym: "The gym",
-            badminton: "The badminton court",
+            badminton: "Badminton corner",
             lounge: "The card room",
           }[place];
           $("#room-description").textContent = {
             study: "Software developer in Sydney. Make yourself at home.",
-            hobbies: "A court, a little lifting, and one more hand.",
+            hobbies: "Indie game making, a card table, rackets and weights.",
+            arcade: "Custom typing arcade cabinet and game-dev bench.",
             gym: "A little movement. A clearer head.",
-            badminton: "Move your opponent. Find the open court.",
+            badminton: "Rackets, shuttles, and a quick rally.",
             lounge: "Take a seat. Stay for a hand.",
           }[place];
           document
@@ -441,14 +457,16 @@ async function loadScene() {
           action.dataset.destination = place === "study" ? "hobbies" : "";
           action.dataset.app =
             {
-              hobbies: "badminton",
+              hobbies: "arcade",
+              arcade: "arcade",
               badminton: "badminton",
               lounge: "poker",
               gym: "about",
             }[place] || "";
           action.textContent = {
             study: "Explore my hobbies →",
-            hobbies: "Play badminton ↗",
+            hobbies: "Play Packet Slayer ↗",
+            arcade: "Play Packet Slayer ↗",
             badminton: "Play a match ↗",
             lounge: "Deal a hand ↗",
             gym: "Off the clock ↗",

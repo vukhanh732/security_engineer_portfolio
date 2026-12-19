@@ -45,8 +45,6 @@ export async function buildDesk(manager, anisotropy = 8) {
             destination: "writing",
             label: "Open the notebook",
           };
-        // Remove the source artist's personal paper details; the portfolio uses
-        // Vu's actual HTML content rather than somebody else's in-room resume.
         if (mesh.name === "paper")
           mesh.material = new THREE.MeshBasicMaterial({ color: "#eeeade" });
       });
@@ -98,19 +96,140 @@ export async function buildDesk(manager, anisotropy = 8) {
   return group;
 }
 
-// Original furniture modules, placed together inside the hobbies hall.
+function makeArcadeScreen() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 384;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(256, 320, 20, 256, 200, 320);
+  grad.addColorStop(0, "#1c4039");
+  grad.addColorStop(1, "#0d1817");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 512, 384);
+  g.strokeStyle = "#7ee2b822";
+  for (let x = 32; x < 512; x += 32) {
+    g.beginPath();
+    g.moveTo(x, 0);
+    g.lineTo(x, 384);
+    g.stroke();
+  }
+  g.fillStyle = "#6ee0b0";
+  g.font = "bold 28px monospace";
+  g.textAlign = "center";
+  g.fillText("PACKET SLAYER", 256, 78);
+  // Mini pixel monsters
+  const drawSlime = (x, y, col, word) => {
+    g.fillStyle = col;
+    g.beginPath();
+    g.arc(x, y, 20, Math.PI, 0);
+    g.lineTo(x + 20, y + 16);
+    g.lineTo(x - 20, y + 16);
+    g.closePath();
+    g.fill();
+    g.fillStyle = "#10201c";
+    g.fillRect(x - 8, y - 4, 5, 6);
+    g.fillRect(x + 3, y - 4, 5, 6);
+    g.fillStyle = "#162925";
+    g.fillRect(x - 40, y + 22, 80, 24);
+    g.fillStyle = "#ffd782";
+    g.font = "bold 17px monospace";
+    g.fillText(word, x, y + 40);
+  };
+  drawSlime(135, 165, "#55c595", "patch");
+  drawSlime(365, 152, "#d9774d", "token");
+  drawSlime(255, 232, "#78a9ba", "sudo");
+  g.strokeStyle = "#7ee2b8";
+  g.lineWidth = 4;
+  g.beginPath();
+  g.moveTo(256, 344);
+  g.lineTo(255, 245);
+  g.stroke();
+  g.fillStyle = "#264e46";
+  g.fillRect(228, 330, 56, 30);
+  g.fillStyle = "#9ef5cf";
+  g.font = "bold 20px monospace";
+  g.fillText(">_", 256, 352);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeDevScreen() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 320;
+  const g = c.getContext("2d");
+  g.fillStyle = "#151f22";
+  g.fillRect(0, 0, 512, 320);
+  g.fillStyle = "#1e2d31";
+  g.fillRect(0, 0, 512, 30);
+  g.fillStyle = "#9eb8b2";
+  g.font = "600 14px monospace";
+  g.fillText("game-engine · scene.ts", 14, 20);
+  // Left viewport wireframe diamond (nod to BrainTrain 3D campaign)
+  g.strokeStyle = "#6ee0b0";
+  g.lineWidth = 2;
+  g.strokeRect(20, 48, 220, 248);
+  g.beginPath();
+  g.moveTo(130, 92);
+  g.lineTo(192, 172);
+  g.lineTo(130, 252);
+  g.lineTo(68, 172);
+  g.closePath();
+  g.moveTo(130, 92);
+  g.lineTo(130, 252);
+  g.moveTo(68, 172);
+  g.lineTo(192, 172);
+  g.stroke();
+  // Right code lines
+  const colors = ["#7ee2b8", "#f0b25c", "#9ac0cf", "#d6ddd7", "#7ee2b8"];
+  for (let i = 0; i < 11; i++) {
+    g.fillStyle = colors[i % colors.length];
+    const indent = (i % 3) * 16;
+    g.fillRect(262 + indent, 60 + i * 21, 95 + ((i * 37) % 105), 8);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeMarqueeTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 128;
+  const g = c.getContext("2d");
+  g.fillStyle = "#142a27";
+  g.fillRect(0, 0, 512, 128);
+  g.strokeStyle = "#e6a75a";
+  g.lineWidth = 8;
+  g.strokeRect(8, 8, 496, 112);
+  g.fillStyle = "#fff5d6";
+  g.font = "700 44px Arial";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText("PACKET SLAYER", 256, 66);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Original furniture modules placed inside the After Hours loft.
 export function buildDestination(name) {
   const root = new THREE.Group();
   root.name = name;
-  const material = (color, roughness = 0.75, metalness = 0) =>
+  const material = (color, roughness = 0.72, metalness = 0.04) =>
     new THREE.MeshStandardMaterial({ color, roughness, metalness });
-  const grey = material("#aaa9a5"),
-    light = material("#e7e4dc"),
-    steel = material("#6b6d6b", 0.4, 0.6),
-    dark = material("#292d2b"),
-    wood = material("#705744"),
-    green = material("#375c50"),
-    leather = material("#806044");
+  const light = material("#ece8dd", 0.75),
+    steel = material("#5c6361", 0.36, 0.65),
+    brass = material("#cfa263", 0.32, 0.62),
+    dark = material("#262b2a", 0.78, 0.08),
+    wood = material("#765840", 0.68, 0.04),
+    walnut = material("#5a4230", 0.65, 0.05),
+    teal = material("#214741", 0.62, 0.08),
+    green = material("#2e584b", 0.82, 0.02),
+    copper = material("#c26f48", 0.45, 0.25),
+    leather = material("#845f43", 0.64, 0.04);
+
   function box(w, h, d, x, y, z, m, r = 0.02) {
     const mesh = new THREE.Mesh(
       r
@@ -123,7 +242,7 @@ export function buildDestination(name) {
     return mesh;
   }
   function cylinder(r, h, x, y, z, m) {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 40), m);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 36), m);
     mesh.position.set(x, y, z);
     root.add(mesh);
     return mesh;
@@ -137,8 +256,8 @@ export function buildDestination(name) {
     c.width = c.height = 128;
     const g = c.getContext("2d"),
       fade = g.createRadialGradient(64, 64, 5, 64, 64, 62);
-    fade.addColorStop(0, "#0006");
-    fade.addColorStop(1, "#0000");
+    fade.addColorStop(0, "#121c1a66");
+    fade.addColorStop(1, "#121c1a00");
     g.fillStyle = fade;
     g.fillRect(0, 0, 128, 128);
     const mesh = new THREE.Mesh(
@@ -150,117 +269,306 @@ export function buildDestination(name) {
       }),
     );
     mesh.rotation.x = -Math.PI / 2;
-    mesh.position.set(x, 0.005, z);
+    mesh.position.set(x, 0.006, z);
     root.add(mesh);
   }
-  if (name === "gym") {
-    shadow(0, 0, 6, 5);
-    box(4.6, 0.03, 3.8, 0, 0, 0, dark, 0.03);
-    for (const x of [-1.1, 1.1]) {
-      box(0.07, 2.0, 0.07, x, 1, -0.9, steel);
-      box(0.65, 0.07, 1.2, x, 0.06, -0.9, steel);
-      box(0.17, 0.06, 0.18, x, 1.3, -0.85, steel);
+
+  if (name === "arcade") {
+    // Cozy woven runner beneath the game-making & arcade corner
+    shadow(0, 0.2, 5.2, 3.6);
+    box(4.8, 0.02, 2.9, 0.1, 0.01, 0.35, material("#374b47", 0.92), 0.01);
+
+    // Custom upright retro-indie arcade cabinet (left side)
+    const cx = -1.15;
+    const body = box(1.22, 1.88, 0.98, cx, 0.96, -0.05, teal, 0.04);
+    interact(body, "arcade", "Play Packet Slayer");
+    // Walnut side cheeks
+    for (const sx of [-0.63, 0.63])
+      interact(
+        box(0.06, 2.28, 1.06, cx + sx, 1.15, -0.05, walnut, 0.02),
+        "arcade",
+        "Play Packet Slayer",
+      );
+    // Marquee canopy
+    interact(
+      box(1.24, 0.34, 0.88, cx, 2.12, 0.02, teal, 0.03),
+      "arcade",
+      "Play Packet Slayer",
+    );
+    const marquee = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.12, 0.24),
+      new THREE.MeshBasicMaterial({ map: makeMarqueeTexture() }),
+    );
+    marquee.position.set(cx, 2.12, 0.47);
+    root.add(marquee);
+    interact(marquee, "arcade", "Play Packet Slayer");
+
+    // Recessed angled CRT screen
+    const screen = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.98, 0.72),
+      new THREE.MeshBasicMaterial({ map: makeArcadeScreen() }),
+    );
+    screen.position.set(cx, 1.46, 0.468);
+    screen.rotation.x = -0.14;
+    root.add(screen);
+    interact(screen, "arcade", "Play Packet Slayer");
+
+    // Control deck with joystick & glowing buttons
+    const deck = box(1.24, 0.12, 0.56, cx, 0.96, 0.56, dark, 0.03);
+    deck.rotation.x = 0.14;
+    interact(deck, "arcade", "Play Packet Slayer");
+    cylinder(0.025, 0.16, cx - 0.32, 1.08, 0.58, steel);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), copper);
+    ball.position.set(cx - 0.32, 1.17, 0.58);
+    root.add(ball);
+    interact(ball, "arcade", "Play Packet Slayer");
+    for (const [bx, bz, col] of [
+      [0.06, 0.55, "#6ee0b0"],
+      [0.2, 0.52, "#f0b25c"],
+      [0.34, 0.57, "#d9774d"],
+    ]) {
+      const btn = cylinder(0.045, 0.04, cx + bx, 1.03, bz, material(col, 0.35));
+      interact(btn, "arcade", "Play Packet Slayer");
     }
-    box(2.2, 0.07, 0.07, 0, 2, -0.9, steel);
-    const bar = cylinder(0.022, 2.7, 0, 1.38, -0.85, steel);
+    // Arcade stool in front
+    cylinder(0.24, 0.08, cx, 0.64, 1.32, leather);
+    cylinder(0.04, 0.62, cx, 0.32, 1.32, steel);
+    cylinder(0.22, 0.04, cx, 0.03, 1.32, steel);
+
+    // Game-making workbench right beside the arcade cabinet (right side)
+    const dx = 1.05;
+    box(2.15, 0.08, 1.05, dx, 0.86, 0.0, wood, 0.02);
+    for (const lx of [-0.94, 0.94])
+      for (const lz of [-0.42, 0.42])
+        box(0.07, 0.84, 0.07, dx + lx, 0.42, lz, dark, 0.01);
+    // Indie dev monitor showing wireframe 3D scene + code
+    const bezel = box(1.06, 0.68, 0.07, dx - 0.12, 1.36, -0.2, dark, 0.02);
+    interact(bezel, "arcade", "Play Packet Slayer");
+    box(0.14, 0.24, 0.07, dx - 0.12, 1.0, -0.22, steel, 0.01);
+    box(0.42, 0.04, 0.26, dx - 0.12, 0.91, -0.18, steel, 0.01);
+    const devScr = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.96, 0.58),
+      new THREE.MeshBasicMaterial({ map: makeDevScreen() }),
+    );
+    devScr.position.set(dx - 0.12, 1.36, -0.16);
+    root.add(devScr);
+    interact(devScr, "arcade", "Play Packet Slayer");
+    // Compact mechanical keyboard & gamepad on the dev bench
+    box(0.56, 0.035, 0.22, dx - 0.14, 0.92, 0.18, light, 0.01);
+    const pad = box(0.26, 0.05, 0.16, dx + 0.56, 0.93, 0.22, dark, 0.03);
+    pad.rotation.y = -0.35;
+    interact(pad, "arcade", "Play Packet Slayer");
+    // Stacked indie cartridges
+    for (let i = 0; i < 3; i++) {
+      box(
+        0.22,
+        0.045,
+        0.26,
+        dx + 0.68,
+        0.92 + i * 0.048,
+        -0.18,
+        [teal, copper, brass][i],
+        0.01,
+      );
+    }
+    // Warm brass desk lamp on corner of bench
+    cylinder(0.11, 0.03, dx + 0.84, 0.91, -0.34, brass);
+    cylinder(0.02, 0.44, dx + 0.84, 1.13, -0.34, brass);
+    const lampShade = new THREE.Mesh(
+      new THREE.ConeGeometry(0.16, 0.18, 24),
+      brass,
+    );
+    lampShade.position.set(dx + 0.78, 1.34, -0.28);
+    lampShade.rotation.z = 0.25;
+    root.add(lampShade);
+    const bulb = new THREE.Mesh(
+      new THREE.SphereGeometry(0.055, 12, 12),
+      new THREE.MeshBasicMaterial({ color: "#ffe7ad" }),
+    );
+    bulb.position.set(dx + 0.76, 1.27, -0.26);
+    root.add(bulb);
+  } else if (name === "badminton") {
+    // Stylish sunlit Badminton Gear & Court Corner (no giant stadium jammed indoors!)
+    shadow(0, 0.2, 4.4, 3.6);
+    // Woven court-green floor runner with crisp badminton lines
+    const mat = box(3.6, 0.022, 2.7, 0, 0.012, 0.35, green, 0.015);
+    interact(mat, "badminton", "Play badminton");
+    for (const x of [-1.58, 1.58])
+      box(0.03, 0.008, 2.45, x, 0.026, 0.35, light, 0);
+    for (const z of [-0.88, 0.35, 1.58])
+      box(3.18, 0.008, 0.03, 0, 0.026, z, light, 0);
+    box(0.03, 0.008, 2.45, 0, 0.026, 0.35, light, 0);
+
+    // Slatted oak gear bench
+    const bench = box(2.2, 0.09, 0.56, -0.1, 0.5, -0.38, wood, 0.02);
+    interact(bench, "badminton", "Play badminton");
+    for (const bx of [-0.9, 0.7])
+      for (const bz of [-0.56, -0.2])
+        box(0.06, 0.48, 0.06, bx, 0.24, bz, dark, 0.01);
+
+    // Pair of detailed badminton rackets resting on & leaning against the bench
+    for (const [rx, rz, rotY, tilt] of [
+      [-0.55, -0.35, 0.35, 0],
+      [-0.15, -0.32, -0.25, 0],
+    ]) {
+      const racketGroup = new THREE.Group();
+      racketGroup.position.set(rx, 0.58, rz);
+      racketGroup.rotation.y = rotY;
+      racketGroup.rotation.z = tilt;
+      const head = new THREE.Mesh(
+        new THREE.TorusGeometry(0.19, 0.016, 8, 28),
+        material("#efe8d2", 0.35, 0.35),
+      );
+      head.rotation.x = Math.PI / 2;
+      head.scale.set(0.82, 1.18, 1);
+      racketGroup.add(head);
+      interact(head, "badminton", "Play badminton");
+      // Fine string mesh disk
+      const strings = new THREE.Mesh(
+        new THREE.CircleGeometry(0.17, 20),
+        new THREE.MeshBasicMaterial({
+          color: "#f4f2e6",
+          transparent: true,
+          opacity: 0.25,
+          side: THREE.DoubleSide,
+        }),
+      );
+      strings.rotation.x = -Math.PI / 2;
+      strings.scale.set(0.82, 1.18, 1);
+      racketGroup.add(strings);
+      interact(strings, "badminton", "Play badminton");
+      const shaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.01, 0.01, 0.34, 10),
+        steel,
+      );
+      shaft.rotation.x = Math.PI / 2;
+      shaft.position.z = 0.36;
+      racketGroup.add(shaft);
+      const grip = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.022, 0.02, 0.22, 12),
+        copper,
+      );
+      grip.rotation.x = Math.PI / 2;
+      grip.position.z = 0.56;
+      racketGroup.add(grip);
+      interact(grip, "badminton", "Play badminton");
+      root.add(racketGroup);
+    }
+
+    // Shuttlecock tube + two loose shuttlecocks
+    const tube = cylinder(0.068, 0.44, 0.65, 0.76, -0.4, teal);
+    interact(tube, "badminton", "Play badminton");
+    cylinder(0.072, 0.06, 0.65, 0.99, -0.4, brass);
+    for (const [sx, sz] of [
+      [0.42, -0.22],
+      [0.54, -0.18],
+    ]) {
+      const skirt = new THREE.Mesh(
+        new THREE.ConeGeometry(0.045, 0.09, 14),
+        light,
+      );
+      skirt.position.set(sx, 0.59, sz);
+      skirt.rotation.z = 0.35;
+      root.add(skirt);
+      interact(skirt, "badminton", "Play badminton");
+    }
+
+    // Sports kit bag beside the bench
+    const bag = box(0.68, 0.38, 0.42, 1.38, 0.21, -0.32, teal, 0.06);
+    interact(bag, "badminton", "Play badminton");
+    box(0.28, 0.06, 0.38, 1.38, 0.42, -0.32, copper, 0.02);
+  } else if (name === "gym") {
+    shadow(0, 0, 5.2, 4.4);
+    box(4.4, 0.035, 3.7, 0, 0.018, 0, dark, 0.03);
+    for (const x of [-1.05, 1.05]) {
+      box(0.075, 2.15, 0.075, x, 1.08, -0.92, steel);
+      box(0.65, 0.07, 1.25, x, 0.06, -0.92, steel);
+      box(0.18, 0.06, 0.18, x, 1.36, -0.86, steel);
+    }
+    box(2.15, 0.075, 0.075, 0, 2.15, -0.92, steel);
+    const bar = cylinder(0.024, 2.65, 0, 1.42, -0.86, steel);
     bar.rotation.z = Math.PI / 2;
     for (const side of [-1, 1])
       for (let i = 0; i < 3; i++) {
         const plate = cylinder(
-          0.23 - i * 0.015,
-          0.05,
-          side * (1.06 + i * 0.055),
-          1.38,
-          -0.85,
-          dark,
+          0.24 - i * 0.02,
+          0.055,
+          side * (1.04 + i * 0.06),
+          1.42,
+          -0.86,
+          i === 0 ? teal : dark,
         );
         plate.rotation.z = Math.PI / 2;
       }
-    const seat = box(0.65, 0.13, 1.4, 0, 0.53, 0.1, leather, 0.065);
+    const seat = box(0.62, 0.13, 1.38, 0, 0.54, 0.14, leather, 0.065);
     interact(seat, "about", "Off the clock");
-    const back = box(0.65, 0.13, 0.65, 0, 0.72, -0.92, leather, 0.06);
+    const back = box(0.62, 0.13, 0.62, 0, 0.72, -0.86, leather, 0.06);
     back.rotation.x = -0.5;
-    box(0.08, 0.28, 0.52, 0, 0.48, -0.9, steel, 0.015);
-    for (const z of [-0.38, 0.65]) {
-      box(0.09, 0.5, 0.09, 0, 0.25, z, steel);
-      box(0.8, 0.07, 0.15, 0, 0.065, z, steel);
+    interact(back, "about", "Off the clock");
+    box(0.08, 0.28, 0.5, 0, 0.48, -0.86, steel, 0.015);
+    for (const z of [-0.36, 0.66]) {
+      box(0.085, 0.5, 0.085, 0, 0.25, z, steel);
+      box(0.76, 0.07, 0.14, 0, 0.065, z, steel);
     }
-    box(0.65, 0.07, 2, 1.65, 0.68, 0, steel);
-    for (const z of [-0.8, 0.8]) box(0.07, 0.68, 0.07, 1.65, 0.34, z, steel);
+    // Dumbbell rack + kettlebells
+    box(0.62, 0.065, 1.85, 1.56, 0.68, 0.08, steel);
+    for (const z of [-0.72, 0.84])
+      box(0.07, 0.68, 0.07, 1.56, 0.34, z, steel);
     for (let i = 0; i < 4; i++) {
-      const z = -0.64 + i * 0.42,
-        grip = cylinder(0.018, 0.35, 1.65, 0.8, z, steel);
+      const z = -0.56 + i * 0.4,
+        grip = cylinder(0.018, 0.34, 1.56, 0.8, z, steel);
       grip.rotation.z = Math.PI / 2;
       for (const s of [-1, 1]) {
-        const weight = cylinder(0.095, 0.09, 1.65 + s * 0.2, 0.8, z, dark);
+        const weight = cylinder(0.095, 0.09, 1.56 + s * 0.19, 0.8, z, dark);
         weight.rotation.z = Math.PI / 2;
       }
     }
-    box(0.25, 0.07, 0.42, 1.65, 0.77, 1.22, light, 0.03);
-  } else if (name === "badminton") {
-    shadow(0, 0, 12, 20);
-    box(8, 0.07, 15.5, 0, 0.0, 0, material("#a89a83"), 0.04);
-    const court = box(6.4, 0.018, 13.7, 0, 0.048, 0, green, 0.01);
-    interact(court, "badminton", "Play badminton");
-    for (const x of [-3.05, -2.59, 2.59, 3.05])
-      box(0.035, 0.006, 13.4, x, 0.061, 0, light, 0);
-    for (const z of [-6.7, -5.94, -1.98, 0, 1.98, 5.94, 6.7])
-      box(6.1, 0.006, 0.035, 0, 0.062, z, light, 0);
-    for (const z of [-4.34, 4.34])
-      box(0.035, 0.006, 4.72, 0, 0.063, z, light, 0);
-    for (const x of [-3.2, 3.2]) cylinder(0.035, 1.55, x, 0.81, 0, steel);
-    const vertices = [];
-    for (let x = -3.2; x <= 3.2; x += 0.1)
-      vertices.push(x, 0.85, 0, x, 1.55, 0);
-    for (let y = 0.85; y <= 1.55; y += 0.1)
-      vertices.push(-3.2, y, 0, 3.2, y, 0);
-    const geom = new THREE.BufferGeometry();
-    geom.setAttribute(
-      "position",
-      new THREE.Float32BufferAttribute(vertices, 3),
-    );
-    root.add(
-      new THREE.LineSegments(
-        geom,
-        new THREE.LineBasicMaterial({
-          color: "#e5e5dc",
-          transparent: true,
-          opacity: 0.85,
-        }),
-      ),
-    );
-    box(6.45, 0.035, 0.025, 0, 1.57, 0, light, 0);
-    for (const z of [-3.8, 3.8]) {
-      box(0.42, 0.1, 2.1, 3.7, 0.48, z, wood, 0.025);
-      for (const dz of [-0.8, 0.8])
-        box(0.08, 0.45, 0.08, 3.7, 0.23, z + dz, steel);
+    // Two kettlebells on the mat front-left
+    for (const [kx, kz, r] of [
+      [-1.55, 0.95, 0.15],
+      [-1.15, 1.1, 0.12],
+    ]) {
+      const kb = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 18), dark);
+      kb.position.set(kx, r + 0.03, kz);
+      root.add(kb);
+      interact(kb, "about", "Off the clock");
+      const handle = new THREE.Mesh(
+        new THREE.TorusGeometry(r * 0.68, 0.024, 8, 18, Math.PI),
+        steel,
+      );
+      handle.position.set(kx, r * 2 + 0.02, kz);
+      root.add(handle);
     }
+    // Folded linen towel
+    box(0.28, 0.065, 0.4, 1.56, 0.76, 1.05, light, 0.025);
   } else if (name === "lounge") {
-    shadow(0, 0, 5.5, 5);
-    cylinder(0.52, 0.06, 0, 0.015, 0, wood);
-    cylinder(0.29, 0.72, 0, 0.38, 0, wood);
-    cylinder(1.0, 0.13, 0, 0.78, 0, wood);
-    const felt = cylinder(0.88, 0.016, 0, 0.854, 0, green);
+    shadow(0, 0, 5.4, 5.0);
+    cylinder(0.56, 0.07, 0, 0.035, 0, walnut);
+    cylinder(0.28, 0.74, 0, 0.4, 0, walnut);
+    cylinder(1.08, 0.14, 0, 0.82, 0, walnut);
+    cylinder(0.97, 0.03, 0, 0.89, 0, brass);
+    const felt = cylinder(0.94, 0.024, 0, 0.902, 0, green);
     interact(felt, "poker", "Deal a hand");
     for (const angle of [-Math.PI / 2, Math.PI / 2, Math.PI]) {
-      const x = Math.sin(angle) * 1.45,
-        z = Math.cos(angle) * 1.45;
-      const seat = box(0.58, 0.13, 0.6, x, 0.47, z, leather, 0.07);
+      const x = Math.sin(angle) * 1.54,
+        z = Math.cos(angle) * 1.54;
+      const seat = box(0.6, 0.13, 0.6, x, 0.48, z, leather, 0.07);
       interact(seat, "poker", "Take a seat");
       const back = box(
-        0.58,
-        0.65,
+        0.6,
+        0.66,
         0.1,
         x + Math.sin(angle) * 0.26,
-        0.84,
+        0.85,
         z + Math.cos(angle) * 0.26,
         leather,
         0.05,
       );
       back.rotation.y = angle;
-      for (const a of [-0.2, 0.2])
-        for (const b of [-0.2, 0.2])
-          box(0.045, 0.46, 0.045, x + a, 0.215, z + b, wood, 0.01);
+      interact(back, "poker", "Take a seat");
+      for (const a of [-0.21, 0.21])
+        for (const b of [-0.21, 0.21])
+          box(0.045, 0.47, 0.045, x + a, 0.22, z + b, walnut, 0.01);
     }
     for (let i = 0; i < 5; i++) {
       const cardCanvas = document.createElement("canvas");
@@ -279,25 +587,43 @@ export function buildDestination(name) {
       const map = new THREE.CanvasTexture(cardCanvas);
       map.colorSpace = THREE.SRGBColorSpace;
       const card = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.11, 0.16),
+        new THREE.PlaneGeometry(0.12, 0.175),
         new THREE.MeshBasicMaterial({ map }),
       );
       card.position.set(
-        -0.24 + i * 0.12,
-        0.867,
-        0.16 + Math.abs(i - 2) * 0.012,
+        -0.25 + i * 0.125,
+        0.92,
+        0.16 + Math.abs(i - 2) * 0.014,
       );
       card.rotation.x = -Math.PI / 2;
       card.rotation.z = (i - 2) * 0.08;
       root.add(card);
       interact(card, "poker", "Deal a hand");
     }
-    for (const [x, z] of [
-      [0.35, -0.3],
-      [-0.35, -0.2],
+    // Colorful chip stacks
+    for (const [x, z, col] of [
+      [0.4, -0.3, copper],
+      [0.29, -0.35, light],
+      [-0.38, -0.22, dark],
+      [-0.48, -0.15, copper],
     ])
-      for (let i = 0; i < 5; i++)
-        cylinder(0.035, 0.008, x, 0.868 + i * 0.008, z, i % 2 ? light : dark);
+      for (let i = 0; i < 6; i++)
+        cylinder(0.038, 0.01, x, 0.92 + i * 0.01, z, i % 2 ? col : light);
+
+    // Warm brass pendant lamp suspended gently above the poker table
+    cylinder(0.012, 1.35, 0, 3.65, 0, dark);
+    const shade = new THREE.Mesh(
+      new THREE.ConeGeometry(0.46, 0.28, 32, 1, true),
+      brass,
+    );
+    shade.position.set(0, 2.9, 0);
+    root.add(shade);
+    const glow = new THREE.Mesh(
+      new THREE.SphereGeometry(0.11, 16, 16),
+      new THREE.MeshBasicMaterial({ color: "#ffe5a8" }),
+    );
+    glow.position.set(0, 2.82, 0);
+    root.add(glow);
   }
   return root;
 }

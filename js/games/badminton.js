@@ -330,6 +330,17 @@ export function mountBadminton(container, audio) {
         ctx.stroke();
       }
       ellipse(x, y + 5, 7, 3, "#092e2b75");
+      // Subtle shuttle flight arc trail for clearer depth and timing readability.
+      for (let step = 1; step <= 4; step++) {
+        const pt = Math.max(0, t - step * 0.038);
+        const tp = {
+          x: f.from.x + (f.to.x - f.from.x) * pt,
+          y: f.from.y + (f.to.y - f.from.y) * pt,
+        };
+        const [tx, ty] = pos(tp);
+        const th = Math.sin(pt * Math.PI) * f.arc;
+        ellipse(tx, ty - th, 4.5 - step * 0.7, 4.5 - step * 0.7, `rgba(255, 246, 210, ${0.34 - step * 0.07})`);
+      }
       ctx.fillStyle = "#fff9dd";
       ctx.beginPath();
       ctx.moveTo(x, y - height + 5);

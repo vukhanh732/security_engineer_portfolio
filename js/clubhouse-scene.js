@@ -1,16 +1,16 @@
 import * as THREE from "three";
 import { createDragView } from "./drag-view.js?v=20261031-door1";
 import { createDeskInteractions } from "./desk-interactions.js?v=20261031-door1";
-import { buildDesk } from "./clubhouse-objects.js?v=20261031-door1";
+import { buildDesk } from "./clubhouse-objects.js?v=20261219-loft1";
 import {
   buildStudyRoom,
   buildHobbiesRoom,
-} from "./clubhouse-rooms.js?v=20261031-door1";
+} from "./clubhouse-rooms.js?v=20261219-loft1";
 import {
   WAYPOINTS,
   PORTALS,
   planView,
-} from "./study-navigation.mjs?v=20261031-door1";
+} from "./study-navigation.mjs?v=20261219-loft1";
 
 export async function createScene({
   canvas,
@@ -68,9 +68,10 @@ export async function createScene({
     gestures = null;
   const hoverMaterials = new Map();
   const markerPoints = [
-    { name: "badminton", point: new THREE.Vector3(-2, 2.1, -3.1) },
-    { name: "gym", point: new THREE.Vector3(6, 3.1, -4.5) },
-    { name: "poker", point: new THREE.Vector3(6.4, 2.7, 5.1) },
+    { name: "arcade", point: new THREE.Vector3(1.0, 2.75, -5.9) },
+    { name: "badminton", point: new THREE.Vector3(-3.8, 2.25, -4.1) },
+    { name: "gym", point: new THREE.Vector3(6.2, 2.55, -4.6) },
+    { name: "poker", point: new THREE.Vector3(5.4, 2.25, 2.6) },
   ];
   const manager = new THREE.LoadingManager(undefined, (_url, loaded, total) =>
     onProgress?.(loaded, total),
@@ -154,6 +155,7 @@ export async function createScene({
     }
     for (const [name, view] of views) view.visible = name === room;
     currentRoom = room;
+    scene.background.set(room === "hobbies" ? "#c5c3ba" : "#b9b9b6");
   }
   function finish(name) {
     currentNode = name;

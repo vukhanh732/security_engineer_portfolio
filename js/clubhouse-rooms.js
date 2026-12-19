@@ -1,75 +1,64 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { buildDestination } from "./clubhouse-objects.js?v=20261031-door1";
+import { buildDestination } from "./clubhouse-objects.js?v=20261219-loft1";
 
-// Original room architecture. Everything here is geometry or a small canvas
-// texture, so the licensed desk's six artwork downloads remain the full budget.
+// Original room architecture. Everything here is procedural geometry or small
+// canvas textures, keeping the licensed desk's six artwork files as the budget.
 const COLORS = {
-  wall: "#d9ddd5",
-  side: "#bfccc9",
-  trim: "#ece7d8",
-  floor: "#ad9a81",
-  wood: "#826e54",
-  dark: "#304b50",
-  teal: "#416c70",
-  copper: "#b67450",
-  paper: "#ded5bc",
-  sky: "#c5dce0",
-  distant: "#8fadb1",
-  green: "#6b866c",
+  plaster: "#d9d6ce",
+  plasterSide: "#c5cbc5",
+  plasterDark: "#b8b5ad",
+  trim: "#eee9dc",
+  oak: "#b89f80",
+  walnut: "#6d503a",
+  walnutDark: "#4e3a2b",
+  dark: "#263837",
+  teal: "#224640",
+  brass: "#cfa263",
+  copper: "#c06e47",
+  terracotta: "#b26947",
+  leaf: "#4e7657",
 };
+
 function builder(root) {
   const materials = new Map();
-  function mat(color) {
-    if (!materials.has(color))
-      materials.set(color, new THREE.MeshBasicMaterial({ color }));
-    return materials.get(color);
+  function mat(color, roughness = 0.85, metalness = 0.03) {
+    const key = `${color}|${roughness}|${metalness}`;
+    if (!materials.has(key))
+      materials.set(
+        key,
+        new THREE.MeshStandardMaterial({ color, roughness, metalness }),
+      );
+    return materials.get(key);
   }
-  function box(w, h, d, x, y, z, color, parent = root) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
-    mesh.position.set(x, y, z);
-    parent.add(mesh);
-    return mesh;
-  }
-  function sign(
-    text,
+  function box(
     w,
     h,
+    d,
     x,
     y,
     z,
-    rotation = 0,
+    color,
     parent = root,
-    fontSize = 62,
+    roughness = 0.85,
+    metalness = 0.03,
   ) {
-    const canvas = document.createElement("canvas");
-    canvas.width = 1024;
-    canvas.height = 256;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = COLORS.trim;
-    ctx.fillRect(0, 0, 1024, 256);
-    ctx.fillStyle = COLORS.dark;
-    ctx.font = `600 ${fontSize}px Arial`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(text, 512, 132, 950);
-    const map = new THREE.CanvasTexture(canvas);
-    map.colorSpace = THREE.SRGBColorSpace;
     const mesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({ map }),
+      new THREE.BoxGeometry(w, h, d),
+      mat(color, roughness, metalness),
     );
     mesh.position.set(x, y, z);
-    mesh.rotation.y = rotation;
     parent.add(mesh);
     return mesh;
   }
-  return { box, sign, mat, add: (object) => root.add(object) };
+  return { box, mat, add: (object) => root.add(object) };
 }
+
 function travel(mesh, destination, label) {
   mesh.userData.interaction = { type: "travel", destination, label };
   return mesh;
 }
+
 // Batch only static meshes that share materials and attributes. Interactive
 // surfaces and moving doors retain their own geometry for accurate picking.
 function batchStatic(root) {
@@ -114,23 +103,7 @@ function batchStatic(root) {
     });
   }
 }
-function floor(root, b, { x, z, w, d, y = 0 }) {
-  b.box(w, 0.18, d, x, y - 0.1, z, COLORS.wood);
-  const count = Math.ceil(w / 0.7),
-    width = w / count;
-  for (let i = 0; i < count; i++) {
-    const color = ["#b3a18a", "#ac9981", "#b8a58e", "#b09e86"][i % 4];
-    b.box(
-      width - 0.015,
-      0.022,
-      d - 0.04,
-      x - w / 2 + (i + 0.5) * width,
-      y,
-      z,
-      color,
-    );
-  }
-}
+
 let shadowMap;
 function shadow(root, x, z, w, d, y) {
   if (!shadowMap) {
@@ -138,8 +111,8 @@ function shadow(root, x, z, w, d, y) {
     c.width = c.height = 128;
     const ctx = c.getContext("2d"),
       gradient = ctx.createRadialGradient(64, 64, 8, 64, 64, 63);
-    gradient.addColorStop(0, "#162e3260");
-    gradient.addColorStop(1, "#162e3200");
+    gradient.addColorStop(0, "#14222058");
+    gradient.addColorStop(1, "#14222000");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, 128, 128);
     shadowMap = new THREE.CanvasTexture(c);
@@ -156,7 +129,92 @@ function shadow(root, x, z, w, d, y) {
   mesh.position.set(x, y, z);
   root.add(mesh);
 }
-function daylight(root, points, y, opacity = 0.24) {
+
+function makeWarmGlowTexture() {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(128, 180, 12, 128, 140, 120);
+  grad.addColorStop(0, "rgba(255, 214, 138, 0.32)");
+  grad.addColorStop(0.55, "rgba(255, 224, 165, 0.12)");
+  grad.addColorStop(1, "rgba(255, 224, 165, 0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeInteriorRevealTexture() {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 512;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, "#3d332a");
+  grad.addColorStop(0.38, "#6e563c");
+  grad.addColorStop(0.76, "#cfa162");
+  grad.addColorStop(1, "#f2cf8b");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 256, 512);
+  // Subtle warm interior pendant halo
+  const halo = g.createRadialGradient(135, 160, 10, 135, 160, 145);
+  halo.addColorStop(0, "rgba(255, 234, 180, 0.72)");
+  halo.addColorStop(1, "rgba(255, 234, 180, 0)");
+  g.fillStyle = halo;
+  g.fillRect(0, 0, 256, 512);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeDuskSkyTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 384;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 0, 384);
+  grad.addColorStop(0, "#6f8a96");
+  grad.addColorStop(0.52, "#a9b9b7");
+  grad.addColorStop(0.84, "#e3cca6");
+  grad.addColorStop(1, "#f0d9ae");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 512, 384);
+  // Distant soft twilight skyline silhouettes
+  g.fillStyle = "#7a8d91";
+  const heights = [62, 110, 78, 134, 92, 118, 68, 96, 82];
+  heights.forEach((h, i) => {
+    g.fillRect(i * 58, 384 - h, 50, h);
+  });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function floor(root, b, { x, z, w, d, y = 0 }) {
+  // Grounded architectural cutaway plinth
+  b.box(w + 0.32, 0.44, d + 0.32, x, y - 0.25, z, COLORS.walnutDark, root, 0.82);
+  b.box(w + 0.14, 0.08, d + 0.14, x, y - 0.04, z, COLORS.walnut, root, 0.78);
+  const count = Math.ceil(w / 0.68),
+    width = w / count;
+  for (let i = 0; i < count; i++) {
+    const color = ["#bda485", "#b59b7c", "#c2aa8b", "#b89e7f"][i % 4];
+    b.box(
+      width - 0.014,
+      0.024,
+      d - 0.04,
+      x - w / 2 + (i + 0.5) * width,
+      y,
+      z,
+      color,
+      root,
+      0.74,
+    );
+  }
+}
+
+function daylight(root, points, y, opacity = 0.22) {
   const shape = new THREE.Shape();
   points.forEach(([x, z], i) =>
     i ? shape.lineTo(x, -z) : shape.moveTo(x, -z),
@@ -165,7 +223,7 @@ function daylight(root, points, y, opacity = 0.24) {
   const mesh = new THREE.Mesh(
     new THREE.ShapeGeometry(shape),
     new THREE.MeshBasicMaterial({
-      color: "#fff3d0",
+      color: "#ffe7b5",
       transparent: true,
       opacity,
       depthWrite: false,
@@ -175,167 +233,192 @@ function daylight(root, points, y, opacity = 0.24) {
   mesh.position.y = y;
   root.add(mesh);
 }
-function windowPane(b, x, bottom, w, h, z) {
-  b.box(w + 0.08, h + 0.08, 0.035, x, bottom + h / 2, z - 0.62, COLORS.sky);
-  for (let i = 0; i < 5; i++) {
-    const height = 0.35 + (i % 3) * 0.21;
-    b.box(
-      w / 6,
-      height,
-      0.025,
-      x - w * 0.4 + i * w * 0.2,
-      bottom + height / 2,
-      z - 0.57,
-      i % 2 ? "#a6bcb7" : COLORS.distant,
-    );
-  }
-  // Recessed reveals, shaded jambs and a projecting sill give the glazing depth.
+
+function loftWindow(b, root, x, bottom, w, h, z) {
+  const sky = new THREE.Mesh(
+    new THREE.PlaneGeometry(w + 0.06, h + 0.06),
+    new THREE.MeshBasicMaterial({ map: makeDuskSkyTexture() }),
+  );
+  sky.position.set(x, bottom + h / 2, z - 0.34);
+  root.add(sky);
+  // Deep recessed jambs & sill
   for (const side of [-1, 1]) {
-    b.box(
+    b.box(0.14, h + 0.18, 0.42, x + side * (w / 2 + 0.03), bottom + h / 2, z - 0.14, COLORS.plasterSide, root, 0.88);
+    b.box(0.08, h + 0.16, 0.1, x + side * (w / 2 + 0.02), bottom + h / 2, z + 0.06, COLORS.dark, root, 0.45, 0.35);
+  }
+  b.box(w + 0.22, 0.1, 0.44, x, bottom + h + 0.05, z - 0.14, COLORS.plasterDark, root, 0.88);
+  b.box(w + 0.28, 0.11, 0.54, x, bottom - 0.06, z - 0.06, COLORS.trim, root, 0.8);
+  b.box(w + 0.2, 0.08, 0.1, x, bottom + h + 0.04, z + 0.06, COLORS.dark, root, 0.45, 0.35);
+  // Slim industrial black steel mullions
+  for (const fx of [-w / 6, w / 6])
+    b.box(0.045, h, 0.06, x + fx, bottom + h / 2, z + 0.03, COLORS.dark, root, 0.45, 0.35);
+  b.box(w, 0.045, 0.06, x, bottom + h * 0.56, z + 0.03, COLORS.dark, root, 0.45, 0.35);
+  // Soft dusk sunbeam across the oak floor
+  for (let col = 0; col < 2; col++) {
+    const left = x - w * 0.44 + col * w * 0.46;
+    const right = left + w * 0.38;
+    daylight(
+      root,
+      [
+        [left, z + 0.3],
+        [right, z + 0.3],
+        [right + 1.1, z + 6.4],
+        [left + 1.1, z + 6.4],
+      ],
+      0.018,
       0.16,
-      h + 0.18,
-      0.64,
-      x + side * (w / 2 + 0.025),
-      bottom + h / 2,
-      z - 0.23,
-      side < 0 ? "#e4dcc5" : "#9daea7",
-    );
-    b.box(
-      0.04,
-      h,
-      0.035,
-      x + side * (w / 2 - 0.06),
-      bottom + h / 2,
-      z - 0.48,
-      "#d9e4dd",
     );
   }
-  b.box(w, 0.13, 0.64, x, bottom + h + 0.02, z - 0.23, "#a5b5ad");
-  b.box(w + 0.36, 0.1, 0.72, x, bottom - 0.08, z - 0.12, "#e4dcc5");
-  for (const side of [-1, 1])
-    b.box(
-      0.14,
-      h + 0.25,
-      0.23,
-      x + side * (w / 2 + 0.04),
-      bottom + h / 2,
-      z,
-      COLORS.trim,
+}
+
+function pottedPlant(b, root, x, y, z) {
+  const pot = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.32, 0.23, 0.54, 20),
+    b.mat(COLORS.terracotta, 0.78),
+  );
+  pot.position.set(x, y + 0.27, z);
+  root.add(pot);
+  const soil = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.29, 0.29, 0.04, 16),
+    b.mat(COLORS.walnutDark, 0.95),
+  );
+  soil.position.set(x, y + 0.52, z);
+  root.add(soil);
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI) / 3 + 0.2;
+    const h = 0.55 + (i % 3) * 0.22;
+    const stem = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.016, 0.022, h, 8),
+      b.mat("#3f5e45", 0.8),
     );
-  for (const height of [bottom - 0.04, bottom + h + 0.04])
-    b.box(w + 0.3, 0.14, 0.23, x, height, z, COLORS.trim);
-  b.box(0.075, h, 0.15, x, bottom + h / 2, z + 0.04, COLORS.trim);
-  b.box(w, 0.065, 0.15, x, bottom + h * 0.58, z + 0.04, COLORS.trim);
-  b.box(w + 0.45, 0.18, 0.85, x, bottom - 0.15, z + 0.2, COLORS.trim);
-  b.box(w + 0.4, 0.045, 0.07, x, bottom - 0.28, z + 0.52, "#9ba79c");
-  const glass = new THREE.Mesh(
-    new THREE.PlaneGeometry(w - 0.06, h - 0.05),
-    new THREE.MeshBasicMaterial({
-      color: "#eef7ed",
-      transparent: true,
-      opacity: 0.14,
-      depthWrite: false,
-    }),
-  );
-  glass.position.set(x, bottom + h / 2, z - 0.46);
-  b.box(0.04, h, 0.1, x, bottom + h / 2, z - 0.38, "#f8f2db");
-  // A broad reflection is clipped to the pane and stays behind the mullions.
-  const reflection = new THREE.Mesh(
-    new THREE.PlaneGeometry(w * 0.22, h - 0.08),
-    new THREE.MeshBasicMaterial({
-      color: "#fff9df",
-      transparent: true,
-      opacity: 0.18,
-      depthWrite: false,
-    }),
-  );
-  glass.add(reflection);
-  reflection.position.set(-w * 0.22, 0, 0.02);
-  // builder owns the same parent as its boxes.
-  b.add(glass);
+    stem.position.set(
+      x + Math.cos(a) * 0.14,
+      y + 0.52 + h * 0.44,
+      z + Math.sin(a) * 0.14,
+    );
+    stem.rotation.z = -Math.cos(a) * 0.32;
+    stem.rotation.x = Math.sin(a) * 0.32;
+    root.add(stem);
+    const leaf = new THREE.Mesh(
+      new THREE.SphereGeometry(0.22, 12, 10),
+      b.mat(i % 2 ? COLORS.leaf : "#5a8662", 0.72),
+    );
+    leaf.scale.set(1.2, 0.24, 0.82);
+    leaf.position.set(
+      x + Math.cos(a) * 0.32,
+      y + 0.52 + h * 0.86,
+      z + Math.sin(a) * 0.32,
+    );
+    leaf.rotation.y = -a;
+    leaf.rotation.z = 0.28;
+    root.add(leaf);
+  }
 }
-function windowLight(root, x, width, wallZ, floorY, length, skew) {
-  for (let col = 0; col < 2; col++)
-    for (let row = 0; row < 2; row++) {
-      const near = (row * 0.5 + 0.025) * length,
-        far = ((row + 1) * 0.5 - 0.025) * length;
-      const left = x - width / 2 + col * width * 0.5 + 0.07,
-        right = left + width * 0.5 - 0.14;
-      daylight(
-        root,
-        [
-          [left + skew * near, wallZ + near],
-          [right + skew * near, wallZ + near],
-          [right + skew * far, wallZ + far],
-          [left + skew * far, wallZ + far],
-        ],
-        floorY,
-        0.26 - row * 0.065,
-      );
-    }
+
+function makeCourtArtTexture() {
+  const c = document.createElement("canvas");
+  c.width = 384;
+  c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#f2eee2";
+  g.fillRect(0, 0, 384, 512);
+  g.fillStyle = "#2d574c";
+  g.fillRect(46, 56, 292, 400);
+  g.strokeStyle = "#f5f1e4";
+  g.lineWidth = 5;
+  g.strokeRect(66, 76, 252, 360);
+  g.beginPath();
+  g.moveTo(66, 256);
+  g.lineTo(318, 256);
+  g.moveTo(192, 76);
+  g.lineTo(192, 204);
+  g.moveTo(192, 308);
+  g.lineTo(192, 436);
+  g.moveTo(66, 204);
+  g.lineTo(318, 204);
+  g.moveTo(66, 308);
+  g.lineTo(318, 308);
+  g.stroke();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
+
 function doorway(
   root,
   b,
-  { x, z, floorY, destination, label, side, insetLabel = false },
+  {
+    x,
+    z,
+    floorY,
+    destination,
+    label,
+    side,
+    restingAngle = 0,
+    recessDepth = 0.34,
+    warmInterior = false,
+    hingeEnd = "start",
+  },
 ) {
   const leaf = new THREE.Group();
   leaf.name = destination + "-door";
   leaf.userData.dynamic = true;
-  leaf.position.set(x, floorY, z);
+  const dir = hingeEnd === "end" ? -1 : 1;
+  leaf.position.set(x, floorY, hingeEnd === "end" ? z + 2.08 : z);
   root.add(leaf);
-  const panel = b.box(0.16, 4.5, 2.25, 0, 2.25, 1.125, COLORS.teal, leaf);
-  for (const y of [1.05, 3.0])
-    b.box(0.035, 1.45, 1.68, side * 0.096, y, 1.125, COLORS.dark, leaf);
-  b.box(0.22, 0.11, 0.35, side * 0.17, 2.12, 1.92, COLORS.copper, leaf);
+
+  // Crafted solid walnut Shaker-panel door
+  b.box(0.11, 4.38, 2.08, 0, 2.19, dir * 1.04, COLORS.walnut, leaf, 0.72);
+  for (const py of [1.05, 2.95]) {
+    b.box(0.13, 1.38, 1.54, 0, py, dir * 1.04, COLORS.walnutDark, leaf, 0.78);
+    b.box(0.14, 1.24, 1.4, 0, py, dir * 1.04, COLORS.walnut, leaf, 0.7);
+  }
+  // Brushed brass lever handle + escutcheon
+  b.box(0.18, 0.18, 0.08, side * 0.04, 2.06, dir * 1.82, COLORS.brass, leaf, 0.32, 0.65);
+  b.box(0.22, 0.055, 0.28, side * 0.12, 2.06, dir * 1.72, COLORS.brass, leaf, 0.3, 0.68);
   leaf.traverse((mesh) => {
     if (mesh.isMesh) travel(mesh, destination, label);
   });
-  for (const dz of [-0.1, 2.4])
+
+  // Recessed architectural jambs, header, and oak sill
+  for (const dz of [-0.07, 2.15])
     travel(
-      b.box(0.32, 4.75, 0.16, x, floorY + 2.375, z + dz, COLORS.trim),
+      b.box(recessDepth, 4.56, 0.14, x, floorY + 2.28, z + dz, COLORS.trim, root, 0.85),
       destination,
       label,
     );
   travel(
-    b.box(0.32, 0.18, 2.65, x, floorY + 4.76, z + 1.15, COLORS.trim),
+    b.box(recessDepth, 0.16, 2.36, x, floorY + 4.54, z + 1.04, COLORS.trim, root, 0.85),
     destination,
     label,
   );
-  if (insetLabel) {
-    travel(
-      b.sign(
-        "Hobbies",
-        1.65,
-        0.38,
-        side * 0.1,
-        4.0,
-        1.125,
-        (side * Math.PI) / 2,
-        leaf,
-        160,
-      ),
-      destination,
-      label,
+  travel(
+    b.box(recessDepth + 0.08, 0.06, 2.24, x, floorY + 0.03, z + 1.04, COLORS.walnutDark, root, 0.78),
+    destination,
+    label,
+  );
+
+  // Warm interior glow reveal behind the slightly ajar door
+  if (warmInterior) {
+    const reveal = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.12, 4.44),
+      new THREE.MeshBasicMaterial({
+        map: makeInteriorRevealTexture(),
+        side: THREE.DoubleSide,
+      }),
     );
-  } else
-    travel(
-      b.sign(
-        label,
-        3.25,
-        0.64,
-        x + side * 0.18,
-        floorY + 5.45,
-        z + 1.15,
-        (side * Math.PI) / 2,
-      ),
-      destination,
-      label,
-    );
+    reveal.position.set(x - side * (recessDepth * 0.48), floorY + 2.24, z + 1.04);
+    reveal.rotation.y = (side * Math.PI) / 2;
+    root.add(reveal);
+    travel(reveal, destination, label);
+  }
+
   let motion = null,
-    angle = 0;
+    angle = restingAngle;
+  leaf.rotation.y = angle;
   function setOpen(open, immediate = false) {
-    const target = open ? (-side * Math.PI) / 2 : 0;
+    const openTarget = hingeEnd === "end" ? (side * Math.PI) / 2 : (-side * Math.PI) / 2;
+    const target = open ? openTarget : restingAngle;
     if (immediate) {
       angle = target;
       leaf.rotation.y = angle;
@@ -347,7 +430,7 @@ function doorway(
     setOpen,
     update(now) {
       if (!motion) return false;
-      const t = Math.min(1, (now - motion.start) / 400),
+      const t = Math.min(1, (now - motion.start) / 420),
         ease = t * t * (3 - 2 * t);
       angle = motion.from + (motion.to - motion.from) * ease;
       leaf.rotation.y = angle;
@@ -365,27 +448,76 @@ function doorway(
 }
 
 export function buildStudyRoom(desk) {
-  // The licensed cyclorama already carries the office's baked contact and
-  // directional shadows. Keep it intact: a floor/light field suggests the room.
+  // Architectural studio wall corner with a recessed walnut doorway cracked
+  // slightly open, showing the rich wood panel face and a warm interior glow.
   const root = new THREE.Group();
   root.name = "office-hobbies-door";
-  const b = builder(root);
   const frame = new THREE.Group();
   frame.rotation.y = Math.PI / 2;
-  frame.position.set(5.4, 0, -2.3);
+  frame.position.set(5.45, 0, -2.35);
   root.add(frame);
   const fb = builder(frame);
+
+  // Subtle matte studio stone piers blending smoothly with the studio backdrop
+  const wallH = 5.2;
+  const floorY = -2.98;
+  const wallTone = "#c5c3bc";
+  const wallReturn = "#b5b3ac";
+  travel(
+    fb.box(0.38, wallH, 0.44, 0, floorY + wallH / 2, -0.35, wallTone, frame, 0.94),
+    "hobbies",
+    "Explore my hobbies",
+  );
+  travel(
+    fb.box(0.38, wallH, 0.46, 0, floorY + wallH / 2, 2.45, wallTone, frame, 0.94),
+    "hobbies",
+    "Explore my hobbies",
+  );
+  fb.box(1.1, wallH, 0.34, 0.4, floorY + wallH / 2, 2.51, wallReturn, frame, 0.94);
+  travel(
+    fb.box(0.38, 0.68, 3.26, 0, floorY + 4.86, 1.06, wallTone, frame, 0.94),
+    "hobbies",
+    "Explore my hobbies",
+  );
+  fb.box(0.42, 0.16, 0.46, 0, floorY + 0.08, -0.35, "#d8d4ca", frame, 0.88);
+  fb.box(0.42, 0.16, 0.48, 0, floorY + 0.08, 2.45, "#d8d4ca", frame, 0.88);
+  travel(
+    fb.box(0.03, 0.15, 0.22, -0.2, floorY + 2.86, 2.42, COLORS.brass, frame, 0.32, 0.65),
+    "hobbies",
+    "Explore my hobbies",
+  );
+
+  // Hinged on the right jamb and cracked gently inward (-0.34 rad) so the walnut
+  // door panels + brass handle angle toward the viewer while amber light peeks out
   root.userData.portal = doorway(frame, fb, {
     x: 0,
     z: 0,
-    floorY: -2.98,
+    floorY,
     destination: "hobbies",
     label: "Explore my hobbies",
     side: -1,
-    insetLabel: true,
+    restingAngle: -0.34,
+    recessDepth: 0.42,
+    warmInterior: true,
+    hingeEnd: "end",
   });
-  for (const z of [-0.1, 2.4]) fb.box(0.65, 0.1, 0.4, 0, -2.93, z, COLORS.dark);
-  shadow(root, 6.5, -1.4, 3.6, 3.4, -2.978);
+
+  // Soft radially feathered warm light pool on the floor (no sharp rectangle edge)
+  const spill = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.2, 3.0),
+    new THREE.MeshBasicMaterial({
+      map: makeWarmGlowTexture(),
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
+  spill.rotation.x = -Math.PI / 2;
+  spill.position.set(6.2, -2.971, -1.25);
+  root.add(spill);
+  travel(spill, "hobbies", "Explore my hobbies");
+
+  // Grounding contact shadow beneath the architectural wall return
+  shadow(root, 6.65, -2.15, 4.4, 2.5, -2.977);
   desk.add(root);
   desk.userData.portal = root.userData.portal;
   return desk;
@@ -395,149 +527,194 @@ export function buildHobbiesRoom() {
   const root = new THREE.Group();
   root.name = "hobbies";
   const b = builder(root);
-  floor(root, b, { x: 1.85, z: -0.5, w: 18.9, d: 19 });
-  // The west/near sides are cut away for a clear, dollhouse-like overview.
-  b.box(18.9, 3.8, 0.18, 1.85, 1.9, -10, COLORS.wall);
-  b.box(18.9, 1.1, 0.18, 1.85, 5.85, -10, COLORS.wall);
-  for (const [left, right] of [
-    [-7.6, -4.75],
-    [-2.25, -1.25],
-    [1.25, 3.95],
-    [6.45, 7.15],
-    [9.65, 11.3],
-  ])
-    b.box(right - left, 1.5, 0.18, (left + right) / 2, 4.55, -10, COLORS.wall);
+
+  // Warm architectural interior lights (only active when hobbies loft is visible)
+  const arcadeLight = new THREE.PointLight("#8ce8c4", 7, 9, 1.5);
+  arcadeLight.position.set(0.2, 2.6, -4.4);
+  root.add(arcadeLight);
+  const benchLamp = new THREE.PointLight("#ffdfa8", 9, 9, 1.5);
+  benchLamp.position.set(2.4, 2.4, -5.0);
+  root.add(benchLamp);
+  const loungeLamp = new THREE.PointLight("#ffd696", 15, 11, 1.4);
+  loungeLamp.position.set(5.4, 2.9, 2.6);
+  root.add(loungeLamp);
+  const windowFill = new THREE.PointLight("#ffe6be", 8, 13, 1.4);
+  windowFill.position.set(-3.8, 3.6, -6.2);
+  root.add(windowFill);
+
+  // Cohesive loft floor & solid cutaway plinth (16.4 x 15.6)
+  floor(root, b, { x: 1.2, z: -0.4, w: 16.4, d: 15.6 });
+  shadow(root, 1.2, -0.4, 19.6, 18.8, -0.49);
+
+  // Back north wall with recessed loft window opening on left (x: -5.9 to -2.5)
+  b.box(16.4, 1.45, 0.24, 1.2, 0.725, -8.2, COLORS.plaster, root, 0.9);
+  b.box(16.4, 1.35, 0.24, 1.2, 5.125, -8.2, COLORS.plaster, root, 0.9);
+  b.box(1.1, 3.0, 0.24, -6.45, 2.95, -8.2, COLORS.plaster, root, 0.9);
+  b.box(11.9, 3.0, 0.24, 3.45, 2.95, -8.2, COLORS.plaster, root, 0.9);
+  // Baseboard & subtle upper trim rail
+  b.box(16.4, 0.16, 0.28, 1.2, 0.1, -8.06, COLORS.trim, root, 0.82);
+  b.box(16.4, 0.14, 0.3, 1.2, 5.78, -8.06, COLORS.trim, root, 0.82);
+
+  // Acoustic vertical walnut slat feature wall behind the Game-Making & Arcade corner
+  for (let i = 0; i < 19; i++) {
+    b.box(0.08, 4.75, 0.07, -1.25 + i * 0.24, 2.6, -8.03, COLORS.walnut, root, 0.7);
+  }
+  // Floating game-dev shelf & small corkboard above the dev bench
+  b.box(2.05, 0.07, 0.36, 2.05, 3.35, -7.86, COLORS.walnut, root, 0.7);
+  for (const [bx, col, bh] of [
+    [1.3, COLORS.teal, 0.34],
+    [1.42, COLORS.copper, 0.28],
+    [1.54, COLORS.trim, 0.31],
+    [2.38, COLORS.brass, 0.24],
+    [2.54, COLORS.teal, 0.3],
+  ]) {
+    b.box(0.09, bh, 0.22, bx, 3.39 + bh / 2, -7.85, col, root, 0.75);
+  }
+  // Small pinboard with pixel-art / palette swatches
+  b.box(1.22, 0.74, 0.04, 2.05, 2.55, -7.99, "#b99a73", root, 0.9);
+  for (const [px, py, col] of [
+    [1.72, 2.66, "#6ee0b0"],
+    [2.02, 2.62, "#f0b25c"],
+    [2.32, 2.66, "#fffdf1"],
+    [1.86, 2.38, "#d9774d"],
+    [2.24, 2.4, "#86b9c9"],
+  ]) {
+    b.box(0.22, 0.18, 0.02, px, py, -7.96, col, root, 0.8);
+  }
+
+  // Tall loft window with dusk skyline & warm sunbeam
+  loftWindow(b, root, -4.2, 1.45, 3.4, 3.0, -8.1);
+
+  // Cutaway side walls (west houses return door to study; east closes right side)
   const east = new THREE.Group();
   east.userData.dynamic = true;
   root.add(east);
-  b.box(0.18, 6.4, 19, 11.3, 3.2, -0.5, COLORS.side, east);
+  b.box(0.24, 5.8, 15.6, 9.4, 2.9, -0.4, COLORS.plasterSide, east, 0.9);
+  b.box(0.28, 0.16, 15.6, 9.26, 0.1, -0.4, COLORS.trim, east, 0.82);
+  b.box(0.3, 0.14, 15.6, 9.26, 5.78, -0.4, COLORS.trim, east, 0.82);
+
   const west = new THREE.Group();
   west.userData.dynamic = true;
   root.add(west);
   const wb = builder(west);
-  wb.box(0.18, 5.8, 12, -7.6, 2.9, -4, COLORS.side);
-  wb.box(0.18, 5.8, 4.6, -7.6, 2.9, 6.7, COLORS.side);
-  wb.box(0.18, 1.2, 2.4, -7.6, 5.2, 3.2, COLORS.side);
-  b.box(18.9, 0.16, 0.2, 1.85, 0.12, -9.85, COLORS.trim);
-  b.box(18.9, 0.16, 0.24, 1.85, 6.34, -9.85, COLORS.trim);
-  for (const x of [-7.2, 2.6, 10.9]) {
-    b.box(0.25, 6.3, 0.23, x, 3.15, -9.78, "#b3c1b7");
-    b.box(0.38, 0.2, 0.32, x, 0.14, -9.73, COLORS.trim);
-  }
-  b.box(0.22, 0.16, 19, 11.15, 0.12, -0.5, COLORS.trim, east);
-  // A dedicated rubber floor and wood threshold give the lifting area its own finish.
-  b.box(7.1, 0.025, 7.6, 6.5, 0.025, -4.8, "#73837b");
-  for (const x of [3, 10]) b.box(0.06, 0.03, 7.6, x, 0.045, -4.8, COLORS.trim);
-  for (const z of [-8.57, -1.03])
-    b.box(7.1, 0.03, 0.06, 6.5, 0.045, z, COLORS.trim);
-  // High clerestory glazing and a wall clock keep the hall airy.
-  for (const x of [-3.5, 0, 5.2, 8.4]) windowPane(b, x, 3.8, 2.5, 1.5, -9.88);
-  const court = buildDestination("badminton");
-  court.position.set(-2.0, 0.035, -0.6);
-  root.add(court);
-  const gym = buildDestination("gym");
-  gym.position.set(6, 0.035, -4.5);
-  root.add(gym);
-  // A low cutaway partition defines an actual side room without hiding the table.
-  const cardWall = new THREE.Group();
-  cardWall.userData.dynamic = true;
-  root.add(cardWall);
-  b.box(0.16, 2.7, 7.7, 2.65, 1.35, 5.15, COLORS.side, cardWall);
-  b.box(0.22, 0.12, 7.78, 2.65, 2.76, 5.15, COLORS.wood, cardWall);
-  b.box(0.2, 0.16, 7.7, 2.65, 0.12, 5.15, COLORS.trim, cardWall);
-  root.userData.cutaways = [
-    { group: west, x: -7.6 },
-    { group: east, x: 11.3, side: -1 },
-    { group: cardWall, x: 2.65 },
-  ];
-  for (const [left, right] of [
-    [2.65, 4.8],
-    [7.1, 11.3],
-  ]) {
-    b.box(right - left, 2.7, 0.16, (left + right) / 2, 1.35, 1.3, COLORS.side);
-    b.box(right - left, 0.12, 0.22, (left + right) / 2, 2.76, 1.3, COLORS.wood);
-    b.box(right - left, 0.16, 0.2, (left + right) / 2, 0.12, 1.4, COLORS.trim);
-  }
-  b.box(2.3, 0.16, 0.24, 5.95, 2.78, 1.3, COLORS.trim);
-  b.box(6.2, 0.02, 6.3, 6.6, 0.025, 5.25, "#87928a");
-  const lounge = buildDestination("lounge");
-  lounge.scale.setScalar(1.25);
-  lounge.position.set(6.4, 0.05, 5.1);
-  root.add(lounge);
-  b.box(2.3, 0.9, 0.6, 9.8, 0.45, 5.8, COLORS.wood);
-  b.box(0.75, 0.16, 0.45, 9.8, 1.0, 5.8, COLORS.paper);
-  for (const y of [0.25, 0.58]) {
-    b.box(2.1, 0.28, 0.025, 9.8, y, 6.12, "#9d8869");
-    for (const x of [9.3, 10.3])
-      b.box(0.23, 0.035, 0.055, x, y + 0.04, 6.16, COLORS.copper);
-  }
-  shadow(root, 6.4, 5.1, 5.4, 4.8, 0.052);
-  // Court equipment stays with the bench; a pair of rackets signals the activity.
-  for (const offset of [0, 0.24]) {
-    const racket = new THREE.Mesh(
-      new THREE.TorusGeometry(0.2, 0.016, 6, 24),
-      new THREE.MeshStandardMaterial({
-        color: "#e7e0cb",
-        metalness: 0.35,
-        roughness: 0.35,
-      }),
-    );
-    racket.rotation.x = -Math.PI / 2;
-    racket.position.set(1.64 + offset, 0.6, 3.25 + offset);
-    root.add(racket);
-    b.box(0.035, 0.035, 0.38, 1.64 + offset, 0.6, 3.65 + offset, COLORS.copper);
-  }
-  b.box(0.48, 0.34, 0.62, 1.7, 0.7, 4.35, COLORS.teal);
-  b.box(0.24, 0.07, 0.42, 1.7, 0.91, 4.35, COLORS.trim);
-  // Warm wall lamps and a simple morning clock finish the far wall.
-  for (const x of [-2, 6]) {
-    b.box(1.3, 0.12, 0.4, x, 3.8, -9.63, COLORS.dark);
-    b.box(1.05, 0.045, 0.28, x, 3.72, -9.59, "#fff0c9");
-  }
-  const clock = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.43, 0.43, 0.08, 36),
-    b.mat(COLORS.trim),
-  );
-  clock.rotation.x = Math.PI / 2;
-  clock.position.set(2.6, 4.9, -9.64);
-  root.add(clock);
-  for (let i = 0; i < 12; i++) {
-    const a = (i * Math.PI) / 6;
-    const tick = b.box(
-      0.035,
-      0.075,
-      0.025,
-      2.6 + Math.sin(a) * 0.34,
-      4.9 + Math.cos(a) * 0.34,
-      -9.58,
-      COLORS.dark,
-    );
-    tick.rotation.z = -a;
-  }
-  b.box(0.26, 0.035, 0.03, 2.49, 4.9, -9.55, COLORS.dark);
-  b.box(0.035, 0.28, 0.035, 2.6, 5.02, -9.53, COLORS.copper);
-  travel(
-    b.sign("Card room", 2.5, 0.55, 5.95, 3.1, 1.42),
-    "lounge",
-    "Explore the card room",
-  );
-  travel(b.sign("The gym", 2.7, 0.6, 6, 3.2, -9.82), "gym", "Explore the gym");
-  const matchSign = b.sign("Badminton", 3.2, 0.65, -2, 3.2, -9.82);
-  matchSign.userData.interaction = {
+  wb.box(0.24, 5.8, 10.6, -7.0, 2.9, -2.9, COLORS.plasterSide, west, 0.9);
+  wb.box(0.24, 5.8, 2.8, -7.0, 2.9, 6.0, COLORS.plasterSide, west, 0.9);
+  wb.box(0.24, 1.25, 2.36, -7.0, 5.175, 3.44, COLORS.plasterSide, west, 0.9);
+  wb.box(0.28, 0.16, 10.6, -6.86, 0.1, -2.9, COLORS.trim, west, 0.82);
+  wb.box(0.28, 0.16, 2.8, -6.86, 0.1, 6.0, COLORS.trim, west, 0.82);
+  // Framed minimalist Badminton Court art print mounted cleanly on the west wall
+  const artFrame = wb.box(0.06, 1.54, 1.18, -6.84, 2.65, -3.5, COLORS.walnut, west, 0.7);
+  artFrame.userData.interaction = {
     type: "app",
     destination: "badminton",
     label: "Play badminton",
   };
-  windowLight(root, -3.5, 2.5, -9.7, 0.018, 12, 0.2);
-  windowLight(root, 5.2, 2.5, -9.7, 0.017, 8, 0.14);
+  const artPrint = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.04, 1.4),
+    new THREE.MeshBasicMaterial({ map: makeCourtArtTexture() }),
+  );
+  artPrint.position.set(-6.8, 2.65, -3.5);
+  artPrint.rotation.y = Math.PI / 2;
+  artPrint.userData.interaction = {
+    type: "app",
+    destination: "badminton",
+    label: "Play badminton",
+  };
+  west.add(artPrint);
+
+  root.userData.cutaways = [
+    { group: west, x: -7.0 },
+    { group: east, x: 9.4, side: -1 },
+  ];
+
+  // Warm woven entry runner rug & cozy vinyl/reading bench near the study door
+  b.box(5.0, 0.018, 2.0, -3.3, 0.011, 3.4, "#8b7c6b", root, 0.94);
+  b.box(4.7, 0.02, 1.72, -3.3, 0.013, 3.4, "#9d8d7a", root, 0.94);
+  b.box(2.2, 0.1, 0.68, -2.8, 0.52, 5.7, COLORS.walnut, root, 0.72);
+  b.box(2.04, 0.08, 0.58, -2.8, 0.6, 5.7, "#d9d2c0", root, 0.9);
+  for (const bx of [-3.7, -1.9])
+    for (const bz of [5.46, 5.94])
+      b.box(0.07, 0.48, 0.07, bx, 0.24, bz, COLORS.dark, root, 0.5);
+  // Small stacked indie artbooks on the entry bench
+  b.box(0.36, 0.05, 0.46, -2.1, 0.66, 5.72, COLORS.teal, root, 0.8);
+  b.box(0.32, 0.04, 0.42, -2.08, 0.71, 5.7, COLORS.copper, root, 0.8);
+
+  // 1. Game-Making & Indie Arcade Corner (hero center-back against walnut slats)
+  const arcade = buildDestination("arcade");
+  arcade.position.set(1.0, 0.015, -5.9);
+  root.add(arcade);
+
+  // 2. Sunlit Badminton Gear Corner (back-left under the loft window)
+  const badminton = buildDestination("badminton");
+  badminton.position.set(-3.8, 0.015, -4.1);
+  root.add(badminton);
+
+  // 3. Compact Home-Gym Corner (back-right)
+  const gym = buildDestination("gym");
+  gym.position.set(6.2, 0.015, -4.6);
+  root.add(gym);
+
+  // 4. Cozy Card Lounge Corner (front-right on woven slate-teal rug)
+  b.box(5.8, 0.02, 5.4, 5.4, 0.012, 2.6, "#6f807b", root, 0.94);
+  const lounge = buildDestination("lounge");
+  lounge.position.set(5.4, 0.022, 2.6);
+  root.add(lounge);
+
+  // Low walnut credenza + warm glowing orb lamp beside the card lounge
+  b.box(0.68, 0.84, 2.5, 8.65, 0.44, 2.6, COLORS.walnut, root, 0.72);
+  for (const dz of [1.85, 3.35]) {
+    b.box(0.04, 0.34, 1.05, 8.29, 0.44, dz, COLORS.walnutDark, root, 0.78);
+    b.box(0.06, 0.04, 0.24, 8.26, 0.48, dz, COLORS.brass, root, 0.32, 0.65);
+  }
+  const orb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.22, 18, 18),
+    new THREE.MeshBasicMaterial({ color: "#ffebc2" }),
+  );
+  orb.position.set(8.62, 1.08, 1.85);
+  root.add(orb);
+  // Potted monstera plants for warmth & life
+  pottedPlant(b, root, -6.15, 0.02, -6.9);
+  pottedPlant(b, root, 8.5, 0.02, 5.8);
+
+  // Warm standing floor lamp near the west study doorway
+  b.box(0.32, 0.04, 0.32, -6.0, 0.03, 5.7, COLORS.dark, root, 0.5, 0.35);
+  const pole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.025, 0.025, 2.55, 12),
+    b.mat(COLORS.brass, 0.35, 0.65),
+  );
+  pole.position.set(-6.0, 1.3, 5.7);
+  root.add(pole);
+  const floorShade = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.32, 0.42, 24),
+    new THREE.MeshBasicMaterial({ color: "#f6e5c3" }),
+  );
+  floorShade.position.set(-6.0, 2.55, 5.7);
+  root.add(floorShade);
+
+  // Minimalist brass-rimmed wall clock on north wall
+  const clock = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.38, 0.38, 0.06, 32),
+    b.mat(COLORS.trim, 0.75),
+  );
+  clock.rotation.x = Math.PI / 2;
+  clock.position.set(-1.95, 4.35, -8.04);
+  root.add(clock);
+  b.box(0.22, 0.03, 0.025, -2.04, 4.35, -7.99, COLORS.dark, root, 0.5);
+  b.box(0.03, 0.24, 0.025, -1.95, 4.46, -7.98, COLORS.copper, root, 0.5);
+
+  // Return doorway to the study (clean walnut door, no giant floating wall sign!)
   root.userData.portal = doorway(west, wb, {
-    x: -7.5,
-    z: 2.0,
+    x: -6.92,
+    z: 2.4,
     floorY: 0,
     destination: "study",
     label: "Back to my study",
     side: 1,
+    restingAngle: 0,
+    recessDepth: 0.34,
+    warmInterior: false,
   });
+
   batchStatic(root);
   return root;
 }

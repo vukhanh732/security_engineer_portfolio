@@ -19,8 +19,14 @@ with sync_playwright() as p:
     expect(canvas).to_have_attribute('data-zoom','1.180')
     control(page,'[data-room=hobbies]').click();expect(canvas).to_have_attribute('data-node','hobbies')
     assert page.locator('[data-room]').evaluate_all('(items)=>items.every(e=>e.tagName==="BUTTON")'), 'Room state leaked into destination controls'
-    expect(page.locator('.activity-marker:visible')).to_have_count(3)
+    expect(page.locator('.activity-marker:visible')).to_have_count(4)
     page.screenshot(path=str(OUT/'refined-hobbies.png'))
+    # Opening Packet Slayer from the loft returns cleanly to the same view.
+    page.locator('[data-room-activity=arcade]').click()
+    expect(page.locator('[data-window=arcade]')).to_be_visible()
+    page.get_by_role('button',name='Close Packet Slayer',exact=True).click()
+    expect(page.locator('#desktop')).not_to_be_visible()
+    expect(canvas).to_have_attribute('data-node','hobbies')
     # A direct room activity returns to exactly its originating composition and zoom.
     before=canvas.get_attribute('data-position')
     page.locator('[data-room-activity=badminton]').hover()
@@ -114,7 +120,7 @@ with sync_playwright() as p:
     mobile.locator('#mobile-enter').click()
     mobile.locator('#world-canvas[data-ready=true]').wait_for(timeout=90000)
     control(mobile,'[data-room=hobbies]').click()
-    expect(mobile.locator('.activity-marker:visible')).to_have_count(3)
+    expect(mobile.locator('.activity-marker:visible')).to_have_count(4)
     boxes=mobile.locator('.activity-marker:visible').all()
     for item in boxes:
         rect=item.bounding_box();assert rect['x']>=0 and rect['x']+rect['width']<=390
@@ -127,7 +133,7 @@ with sync_playwright() as p:
     for width,height in [(390,568),(844,390),(1024,768)]:
         mobile.set_viewport_size({'width':width,'height':height})
         mobile.wait_for_timeout(200)
-        for selector in ['#zoom-in','#zoom-out','[data-room-activity=badminton]','[data-room-activity=gym]','[data-room-activity=poker]']:
+        for selector in ['#zoom-in','#zoom-out','[data-room-activity=arcade]','[data-room-activity=badminton]','[data-room-activity=gym]','[data-room-activity=poker]']:
             item=control(mobile,selector) if selector.startswith('#zoom') else mobile.locator(selector)
             if not selector.startswith('#zoom') and mobile.locator('#scene-menu').evaluate('(e)=>e.open'):
                 mobile.locator('#scene-menu > summary').click()

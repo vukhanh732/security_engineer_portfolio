@@ -4,6 +4,7 @@ const APPS = {
   about: { title: "About me.txt", icon: "document" },
   writing: { title: "Notebook", icon: "folder" },
   play: { title: "Games", icon: "game" },
+  arcade: { title: "Packet Slayer", icon: "game" },
   badminton: { title: "Badminton", icon: "game" },
   poker: { title: "Five-card draw", icon: "game" },
   contact: { title: "Contact", icon: "document" },

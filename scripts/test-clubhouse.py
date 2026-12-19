@@ -87,6 +87,17 @@ with sync_playwright() as p:
     assert page.locator('#projects [data-project-file][hidden]').count() == 0
     page.keyboard.press('Escape')
     expect(page.locator('#desktop')).not_to_be_visible()
+    # Packet Slayer typing arcade: start, type words, pause/resume, and close cleanly.
+    page.goto(BASE+'/#arcade', wait_until='networkidle')
+    page.locator('#arcade-start').click()
+    arcade_canvas = page.locator('.arcade-canvas')
+    expect(arcade_canvas).to_have_attribute('data-phase', 'playing')
+    page.screenshot(path=str(OUT/'arcade-desktop.png'))
+    page.locator('#arcade-pause').click()
+    expect(arcade_canvas).to_have_attribute('data-paused', 'true')
+    page.locator('#arcade-pause').click()
+    expect(arcade_canvas).to_have_attribute('data-paused', 'false')
+    page.keyboard.press('Escape')
     # Complete poker round, keyboard hold, cards stay unique, redeal.
     page.goto(BASE+'/#poker', wait_until='networkidle')
     page.locator('#your-hand button').first.wait_for()
@@ -175,6 +186,7 @@ with sync_playwright() as p:
     control_button(page,'Simple view').click()
     expect(page.locator('#main-content #projects')).to_be_visible()
     expect(page.locator('#main-content #experience')).to_be_visible()
+    expect(page.locator('#arcade-mount a[href="#arcade"]')).to_be_visible()
     expect(page.locator('#badminton-mount a[href="#badminton"]')).to_be_visible()
     expect(page.locator('#poker-mount a[href="#poker"]')).to_be_visible()
     assert page.locator('#main-content [data-project-file][hidden]').count() == 0
@@ -257,7 +269,7 @@ with sync_playwright() as p:
     assert sum(r['encodedBodySize'] for r in artwork)<2_000_000, 'Desk artwork exceeds 2 MB'
     assert not room.evaluate('performance.getEntriesByType("resource").some(r=>/HDRLoader|SSAOPass|EffectComposer|assets\/study/.test(r.name))'), 'Heavy rendering path was requested'
     assert canvas.evaluate('(c)=>c.width===Math.round(c.clientWidth*2)&&c.height===Math.round(c.clientHeight*2)'), 'Retina canvas was undersized'
-    for name in ['hobbies','gym','badminton','lounge','study']:
+    for name in ['hobbies','arcade','gym','badminton','lounge','study']:
         control(room,'[data-room='+name+']').click()
         expect(canvas).to_have_attribute('data-location','study' if name=='study' else 'hobbies')
         expect(canvas).to_have_attribute('data-traveling','false')
