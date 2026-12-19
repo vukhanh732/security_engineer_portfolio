@@ -75,7 +75,7 @@ async function mountGame(name, section) {
     '<p class="game-tip" role="status">Getting the game ready...</p>';
   try {
     const file = name === "gym-lift" ? "gym" : name;
-    const module = await import(`./games/${file}.js?v=20261220-wall1`);
+    const module = await import(`./games/${file}.js?v=20261220-badminton1`);
     if (games.get(name) !== entry) return;
     const mountFn =
       name === "badminton"

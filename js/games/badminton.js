@@ -1,4 +1,4 @@
-import { createBadminton } from "./badminton-engine.mjs?v=20261030-rooms1";
+import { createBadminton } from "./badminton-engine.mjs?v=20261220-badminton1";
 
 export function mountBadminton(container, audio) {
   container.innerHTML = `<div class="game-intro"><p>Move the bot. Find the open court.</p><span>First to 7 · Move: WASD / arrows · Clear: Space · Drop: J · Smash: K</span></div>
@@ -278,15 +278,15 @@ export function mountBadminton(container, audio) {
         court.x + court.w * factor,
         court.y + court.h,
       );
-    for (const factor of [0.075, 0.34, 0.66, 0.925])
+    for (const factor of [0.075, 0.355, 0.645, 0.925])
       line(
         court.x,
         court.y + court.h * factor,
         court.x + court.w,
         court.y + court.h * factor,
       );
-    line(W / 2, court.y, W / 2, court.y + court.h * 0.34);
-    line(W / 2, court.y + court.h * 0.66, W / 2, court.y + court.h);
+    line(W / 2, court.y, W / 2, court.y + court.h * 0.355);
+    line(W / 2, court.y + court.h * 0.645, W / 2, court.y + court.h);
     // The chosen placement is visible on the opponent half before the shot.
     const [ax, ay] = pos({ x: state.aim, y: 0.22 });
     ctx.strokeStyle = "#e0b781a0";
@@ -297,11 +297,17 @@ export function mountBadminton(container, audio) {
     line(ax - 24, ay, ax + 24, ay, 1, "#e0b78170");
     line(ax, ay - 24, ax, ay + 24, 1, "#e0b78170");
     avatar(state.bot, false, state);
+    // Realistic low-profile net aligned cleanly on the true court center (y = 295).
+    const netBase = court.y + court.h * 0.5;
+    const netTop = netBase - 11;
+    line(court.x - 10, netBase + 4, court.x + court.w + 10, netBase + 4, 4, "#13292555");
     for (let x = court.x - 10; x <= court.x + court.w + 10; x += 14)
-      line(x, 281, x, 302, 1, "#d4ded290");
-    for (let y = 281; y <= 302; y += 7)
+      line(x, netTop + 1, x, netBase + 2, 1, "#d4ded290");
+    for (let y = netTop + 1; y <= netBase + 2; y += 5)
       line(court.x - 10, y, court.x + court.w + 10, y, 1, "#d4ded290");
-    line(court.x - 13, 280, court.x + court.w + 13, 280, 4, "#f1ecd5");
+    line(court.x - 12, netTop, court.x + court.w + 12, netTop, 3, "#f1ecd5");
+    for (const px of [court.x - 12, court.x + court.w + 12])
+      line(px, netTop - 2, px, netBase + 3, 4, "#303a39");
     const f = state.flight;
     if (f) {
       const t = Math.min(f.progress, 1),
@@ -399,15 +405,15 @@ export function mountBadminton(container, audio) {
       : null;
     const canHit = !!(
       f?.receiver === "player" &&
-      f.progress >= 0.77 &&
-      f.progress <= 1.055 &&
+      f.progress >= 0.62 &&
+      f.progress <= 1.12 &&
       Math.hypot(
-        (p.x - state.player.x) / 0.145,
-        (p.y - state.player.y) / 0.16,
+        (p.x - state.player.x) / 0.215,
+        (p.y - state.player.y) / 0.225,
       ) <= 1 &&
       state.cooldown === 0
     );
-    const sweetSpot = canHit && f.progress >= 0.9 && f.progress <= 1.01;
+    const sweetSpot = canHit && f.progress >= 0.78 && f.progress <= 1.06;
     const cue = paused
       ? "Paused"
       : state.phase === "over"
