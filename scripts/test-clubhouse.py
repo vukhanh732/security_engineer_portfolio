@@ -48,8 +48,8 @@ with sync_playwright() as p:
     projects = page.locator('[data-window=projects]')
     expect(projects).to_be_visible()
     assert 'maximized' in projects.get_attribute('class')
-    expect(projects.locator('[data-project-file=braintrain]')).to_be_visible()
-    for name in ['sentrynode', 'wazuh', 'gatekeeper', 'braintrain']:
+    expect(projects.locator('[data-project-file=fielddesk]')).to_be_visible()
+    for name in ['sentrynode', 'wazuh', 'gatekeeper', 'braintrain', 'fielddesk']:
         projects.locator('[data-project='+name+']').click()
         expect(projects.locator('[data-project-file='+name+']')).to_be_visible()
         assert projects.locator('[data-project-file]:visible').count() == 1

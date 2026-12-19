@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://security-vu.netlify.app/</loc><lastmod>2026-08-14</lastmod></url>
-  <url><loc>https://security-vu.netlify.app/software-engineer</loc><lastmod>2026-08-14</lastmod></url>
-  <url><loc>https://security-vu.netlify.app/security-engineer</loc><lastmod>2026-08-14</lastmod></url>
-  <url><loc>https://security-vu.netlify.app/it-support</loc><lastmod>2026-08-14</lastmod></url>
+  <url><loc>https://security-vu.netlify.app/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://security-vu.netlify.app/software-engineer</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://security-vu.netlify.app/security-engineer</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://security-vu.netlify.app/it-support</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://security-vu.netlify.app/fielddesk.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://security-vu.netlify.app/braintrain.html</loc><lastmod>2026-08-14</lastmod></url>
   <url><loc>https://security-vu.netlify.app/sentrynode.html</loc><lastmod>2026-08-14</lastmod></url>
   <url><loc>https://security-vu.netlify.app/wazuh.html</loc><lastmod>2026-08-14</lastmod></url>
@@ -13,5 +14,5 @@
   <url><loc>https://security-vu.netlify.app/blog-log4shell.html</loc><lastmod>2026-08-14</lastmod></url>
   <url><loc>https://security-vu.netlify.app/blog-moveit.html</loc><lastmod>2026-08-14</lastmod></url>
   <url><loc>https://security-vu.netlify.app/study-notes.html</loc><lastmod>2026-08-14</lastmod></url>
-  <url><loc>https://security-vu.netlify.app/resume.html</loc><lastmod>2026-08-14</lastmod></url>
+  <url><loc>https://security-vu.netlify.app/resume.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

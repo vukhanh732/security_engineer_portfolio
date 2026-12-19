@@ -1,6 +1,6 @@
 import { createAudio } from "./clubhouse-audio.js?v=20261031-door1";
 import { createOfficeIntro } from "./office-intro.js?v=20261031-door1";
-import { createDesktop } from "./desktop.js?v=20261031-door1";
+import { createDesktop } from "./desktop.js?v=fielddesk1";
 const $ = (selector) => document.querySelector(selector),
   body = document.body;
 const audio = createAudio();
@@ -18,6 +18,7 @@ const introduction = createOfficeIntro({
   audio,
   onEnter: () => {
     body.classList.add("office-entered");
+    scene?.reframe?.();
     loadScene();
   },
 });
@@ -353,7 +354,7 @@ async function loadScene() {
   scenePromise = (async () => {
     try {
       const { createScene } = await import(
-        "./clubhouse-scene.js?v=20261031-door1"
+        "./clubhouse-scene.js?v=fielddesk1"
       );
       scene = await createScene({
         canvas: $("#world-canvas"),
@@ -410,6 +411,8 @@ async function loadScene() {
           const place = ["study", "desk", "screen", "corridor"].includes(node)
             ? "study"
             : node;
+          // A visitor who took the door is already exploring the room.
+          if (place !== "study") body.classList.add("exploring");
           $(".world").dataset.currentRoom = place;
           $("#place-name").textContent = {
             study: "Hi, I'm Vu Luu.",

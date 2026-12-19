@@ -307,6 +307,16 @@ export async function createScene({
         ? zoomTarget
         : THREE.MathUtils.lerp(camera.zoom, zoomTarget, 1 - Math.exp(-dt * 12));
     else camera.zoom = zoomTarget;
+    // Leave room for the introduction without changing orbit or pointer coordinates.
+    const cover = currentNode === "study" && !transition &&
+      !document.body.matches(".office-entered, .exploring") &&
+      !deskInteractions?.getState().inspection && canvas.clientWidth >= 960;
+    if (cover && canvas.clientHeight >= 580) {
+      // Fit the same 16:10 frame as the lightweight office preview.
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const fit = Math.max(1, 1.6 / Math.max(1.15, camera.aspect));
+      camera.setViewOffset(w, h, w * (.5 - .69 * fit), h * (1 - fit) / 2, w * fit, h * fit);
+    } else if (camera.view?.enabled) camera.clearViewOffset();
     camera.updateProjectionMatrix();
     const propMoving = deskInteractions?.update(now) || false;
     let doorMoving = false;
@@ -760,6 +770,7 @@ export async function createScene({
         cancel();
       } else invalidate();
     },
+    reframe: invalidate,
     setQuality(low) {
       qualityLow = low;
       state();

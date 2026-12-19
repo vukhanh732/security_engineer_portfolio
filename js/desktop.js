@@ -172,7 +172,7 @@ export function createDesktop({
     el.dataset.window = name;
     el.setAttribute("role", "region");
     el.setAttribute("aria-labelledby", "title-" + name);
-    el.innerHTML = `<header class="title-bar"><span class="window-name" id="title-${name}"><img src="assets/icons/${APPS[name].icon}.svg" alt="" width="18" height="18">${APPS[name].title}</span><div class="window-buttons"><button data-action="minimize" aria-label="Minimize ${APPS[name].title}">_</button><button data-action="maximize" aria-label="Restore ${APPS[name].title}">□</button><button data-action="close" aria-label="Close ${APPS[name].title}">×</button></div></header><nav class="window-menu" aria-label="${APPS[name].title} shortcuts"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a><a href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></nav><div class="window-content"></div><footer class="window-status">${name === "projects" ? "4 project folders" : name === "experience" ? "3 roles · UNSW Computer Science" : "Vu’s computer"}</footer>`;
+    el.innerHTML = `<header class="title-bar"><span class="window-name" id="title-${name}"><img src="assets/icons/${APPS[name].icon}.svg" alt="" width="18" height="18">${APPS[name].title}</span><div class="window-buttons"><button data-action="minimize" aria-label="Minimize ${APPS[name].title}">_</button><button data-action="maximize" aria-label="Restore ${APPS[name].title}">□</button><button data-action="close" aria-label="Close ${APPS[name].title}">×</button></div></header><nav class="window-menu" aria-label="${APPS[name].title} shortcuts"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a><a href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></nav><div class="window-content"></div><footer class="window-status">${name === "projects" ? `${section.querySelectorAll("[data-project]").length} project folders` : name === "experience" ? "3 roles · UNSW Computer Science" : "Vu’s computer"}</footer>`;
     el.querySelector(".window-content").append(section);
     area.append(el);
     const task = document.createElement("button");
@@ -247,7 +247,7 @@ export function createDesktop({
     if (name === "projects")
       selectProject(
         document.querySelector("[data-project].is-selected")?.dataset.project ||
-          "braintrain",
+          "fielddesk",
       );
     onOpen?.(name, section);
     focusWindow(name);

@@ -6,10 +6,10 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <title>Vu Luu - The Desk</title>
+    <title>Vu Luu | Software, IT support and security in Sydney</title>
     <meta
       name="description"
-      content="Vu Luu is a software developer building tested products and security systems across full-stack engineering, automation, and detection."
+      content="Vu Luu builds software for IT support and endpoint security teams, including the Fielddesk interactive demo, detection systems, and security automation."
     />
     <meta name="theme-color" content="#e8e9e2" />
     <link rel="canonical" href="https://security-vu.netlify.app/" />
@@ -37,10 +37,10 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Vu Luu" />
-    <meta property="og:title" content="Vu Luu - The Desk" />
+    <meta property="og:title" content="Vu Luu | Software, IT support and security in Sydney" />
     <meta
       property="og:description"
-      content="Software developer building tested products and security systems across full-stack engineering, automation, and detection."
+      content="Explore Vu Luu’s interactive desk, Fielddesk IT support demo and security engineering projects."
     />
     <meta property="og:url" content="https://security-vu.netlify.app/" />
     <meta
@@ -48,10 +48,10 @@
       content="https://security-vu.netlify.app/images/office-door-20261031.webp"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Vu Luu - The Desk" />
+    <meta name="twitter:title" content="Vu Luu | Software, IT support and security in Sydney" />
     <meta
       name="twitter:description"
-      content="Tested products and security systems across full-stack engineering, automation, and detection."
+      content="Explore Vu Luu’s interactive desk, Fielddesk IT support demo and security engineering projects."
     />
     <meta
       name="twitter:image"
@@ -75,6 +75,7 @@
         ],
         "knowsAbout": [
           "Full-stack software engineering",
+          "IT support and endpoint security",
           "Detection engineering",
           "Identity security",
           "DevSecOps automation"
@@ -89,6 +90,7 @@
         }
       }
     </script>
+    <link rel="stylesheet" href="css/entry.css?v=fielddesk2" />
   </head>
   <body class="clubhouse-home">
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -102,7 +104,7 @@
           height="38"
         /><span
           ><strong>Vu Luu</strong
-          ><small>Software developer · Sydney</small></span
+          ><small>Software &amp; security</small></span
         ></a
       >
       <nav class="main-nav" aria-label="Main navigation">
@@ -159,19 +161,27 @@
           role="status"
           aria-live="polite"
         >
-          Use the computer, or choose a destination.
+          Loading the desk…
         </div>
         <div class="room-heading">
+          <div class="folio-label">IT support &amp; security</div>
           <h1 id="place-name">Hi, I'm Vu Luu.</h1>
           <p id="room-description" hidden>
             Software developer in Sydney. Make yourself at home.
           </p>
+          <p class="intro-copy">I build tools for IT support and security teams. Try Fielddesk to issue a laptop and verify a patch.</p>
           <div id="office-entry" class="office-entry">
+            <a class="view-work" href="#projects">View projects →</a>
             <button class="button button-primary" data-enter="sound">
               Enter office ↗
             </button>
           </div>
         </div>
+        <a class="featured-work" href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener">
+            <img src="assets/icons/folder.svg" width="32" height="32" alt="" />
+            <span><small>Featured project</small><strong>Fielddesk ↗</strong></span>
+            <span>IT support and endpoint security</span>
+          </a>
       </section>
       <details class="scene-menu" id="scene-menu">
         <summary aria-label="Room options">
@@ -292,29 +302,24 @@
     </p>
     <main id="main-content" class="portfolio-content" tabindex="-1">
       <div class="static-welcome">
-        <h1>Hi, I'm Vu.</h1>
-        <p>
-          Software developer, UNSW Computer Science graduate, and security
-          enthusiast. Here's what I've been working on.
-        </p>
-        <button
-          id="mobile-enter"
-          class="button button-primary mobile-office-entry"
-        >
-          Enter office ↗
-        </button>
-        <a href="#projects">Explore my projects ↓</a>
+        <h1>Hi, I'm Vu Luu.</h1>
+        <p>I build tools for IT support and security teams. Try Fielddesk to issue a laptop and verify a patch.</p>
+        <div class="mobile-actions">
+          <a class="view-work" href="#projects">View projects →</a>
+          <button id="mobile-enter" class="button button-primary mobile-office-entry">Enter office ↗</button>
+        </div>
+        <a class="mobile-feature" href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener">Try the Fielddesk demo ↗</a>
+        <img class="mobile-desk" src="images/office-door-20261031.webp" width="1440" height="900" alt="My interactive office with a vintage computer, notebook and a door to my hobbies" />
       </div>
       <section id="projects" class="portfolio-section">
         <h2>Projects</h2>
         <p class="section-intro">
-          Interactive products, detection systems and tools I use to learn by
-          building.
+          Explore the demos, source code and decisions behind each build.
         </p>
         <div class="project-browser">
           <nav class="project-folders" aria-label="Project folders">
             <button
-              data-project="braintrain"
+              data-project="fielddesk"
               aria-pressed="true"
               class="is-selected"
             >
@@ -323,7 +328,7 @@
                 alt=""
                 width="26"
                 height="26"
-              />BrainTrain.space</button
+              />Fielddesk</button><button data-project="braintrain" aria-pressed="false"><img src="assets/icons/folder.svg" alt="" width="26" height="26" />BrainTrain.space</button
             ><button data-project="sentrynode" aria-pressed="false">
               <img
                 src="assets/icons/folder.svg"
@@ -348,10 +353,38 @@
             </button>
           </nav>
           <div class="project-previews">
+            <article data-project-file="fielddesk" class="project-sheet">
+              <header class="project-sheet-head">
+                <div class="project-kicker"><span>IT operations and endpoint security</span><span class="project-state">Interactive demo</span></div>
+                <h3>Fielddesk</h3>
+                <p class="project-deck">Ava starts a new job with an out-of-date laptop. Can the technician find her device, check the software version and prove the update worked?</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener">Try Fielddesk ↗</a>
+                  <a href="https://github.com/vukhanh732/fielddesk" target="_blank" rel="noopener">View source ↗</a>
+                  <a href="fielddesk.html">Engineering notes →</a>
+                </div>
+              </header>
+              <figure class="project-cover">
+                <a href="https://fielddesk-vu.onrender.com/#about" target="_blank" rel="noopener">
+                  <img src="images/fielddesk.png" width="1440" height="900" alt="Open the Fielddesk walkthrough for laptop SB-LT-014 and its linked update ticket" />
+                </a>
+                <figcaption>Simulated records. The demo can take a moment to wake up.</figcaption>
+              </figure>
+              <p class="project-meta">Next.js · TypeScript · Python · FastAPI · PostgreSQL · Docker</p>
+              <dl class="project-notes">
+                <div><dt>Device custody</dt><dd>I linked the service desk and security queue by asset tag. When a technician hands over a laptop, the analyst can see who received it.</dd></div>
+                <div><dt>Evidence quality</dt><dd>The analyst records the fix, then checks a new inventory sample. A snapshot over 24 hours old cannot verify the update, even if the version looks right.</dd></div>
+                <div><dt>How I tested it</dt><dd>I used Playwright to follow one laptop across both workspaces and confirm that closing the case updates the device record. The 11 browser tests also cover permissions, conflicting edits and keyboard navigation.</dd></div>
+              </dl>
+              <figure class="project-cover">
+                <a href="images/fielddesk-case.png" target="_blank" rel="noopener"><img src="images/fielddesk-case.png" width="1440" height="900" loading="lazy" alt="Security case EG-1042 comparing the original inventory with the verification sample" /></a>
+                <figcaption>EG-1042 / Reviewing a software update before closing the case.</figcaption>
+              </figure>
+            </article>
             <article data-project-file="braintrain" class="project-sheet">
               <header class="project-sheet-head">
                 <div class="project-kicker">
-                  <span>01 / Interactive product</span
+                  <span>Interactive product</span
                   ><span class="project-state">Redesign now live</span>
                 </div>
                 <h3>BrainTrain.space</h3>
@@ -420,7 +453,7 @@
             <article data-project-file="sentrynode" class="project-sheet">
               <header class="project-sheet-head">
                 <div class="project-kicker">
-                  <span>02 / Detection engineering</span
+                  <span>Detection engineering</span
                   ><span class="project-state">API + Python collector</span>
                 </div>
                 <h3>SentryNode</h3>
@@ -495,7 +528,7 @@
             <article data-project-file="wazuh" class="project-sheet">
               <header class="project-sheet-head">
                 <div class="project-kicker">
-                  <span>03 / Security operations</span
+                  <span>Security operations</span
                   ><span class="project-state">Three-endpoint lab</span>
                 </div>
                 <h3>Wazuh SOC HomeLab</h3>
@@ -566,7 +599,7 @@
             <article data-project-file="gatekeeper" class="project-sheet">
               <header class="project-sheet-head">
                 <div class="project-kicker">
-                  <span>04 / Developer tooling</span
+                  <span>Developer tooling</span
                   ><span class="project-state">Fail-closed policy gate</span>
                 </div>
                 <h3>Gatekeeper</h3>
@@ -650,7 +683,7 @@
               </div>
               <div class="timeline-company">Cybercore Solutions</div>
               <div class="timeline-dates">
-                Jan 2025 - Present · Sydney, Hybrid
+                Jan 2025 - Present · Remote, casual
               </div>
             </div>
             <ul class="timeline-list">
@@ -730,20 +763,15 @@
       <section id="about" class="portfolio-section">
         <h2>Hi, I'm Vu.</h2>
         <p class="section-intro">
-          I build software, get curious about how it breaks, and make time for a
-          game.
+          I work across software development, IT support and endpoint security.
         </p>
         <p>
-          I'm a Software Developer at Cybercore Solutions and a UNSW Computer
-          Science graduate. I build products end to end, then go deep on how
-          they fail and how to detect it.
+          I studied Computer Science at UNSW Sydney, specialising in Security Engineering. At Cybercore Solutions I write Python and PowerShell tools to automate security tasks.
         </p>
         <p>
-          My security work spans detection engineering, identity and Microsoft
-          security, and DevSecOps automation. Everything shown here is my own
-          build, lab, or authorised training.
+          I built Fielddesk around a question from IT support. When a ticket says a laptop has been patched, what evidence would I trust? You can try the workflow with fictional users and device records.
         </p>
-        <div id="skills">
+        <div id="skills" class="personal-note">
           <h3>What I work with</h3>
           <p>
             Python, TypeScript, Next.js, FastAPI, PostgreSQL, and Supabase for
@@ -1159,7 +1187,7 @@
           id="task-list"
           aria-label="Open applications"
         ></div>
-        <span class="taskbar-note">Software developer · Sydney</span>
+        <span class="taskbar-note">Software &amp; security</span>
       </footer>
     </dialog>
     <footer class="clubhouse-footer">
@@ -1171,7 +1199,7 @@
     </footer>
     <script
       type="module"
-      src="js/clubhouse.js?v=20261031-door1"
+      src="js/clubhouse.js?v=fielddesk1"
       onerror="document.documentElement.classList.remove('js')"
     ></script>
   </body>
