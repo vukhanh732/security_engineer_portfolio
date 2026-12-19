@@ -98,6 +98,18 @@ with sync_playwright() as p:
     page.locator('#arcade-pause').click()
     expect(arcade_canvas).to_have_attribute('data-paused', 'false')
     page.keyboard.press('Escape')
+    # Heavy Press gym challenge: select 120 kg, rapid-tap to lock out before timer runs out.
+    page.goto(BASE+'/#gym-lift', wait_until='networkidle')
+    page.locator('[data-weight="120"]').click()
+    gym_canvas = page.locator('.gym-canvas')
+    expect(gym_canvas).to_have_attribute('data-kg', '120')
+    for _ in range(55):
+        if gym_canvas.get_attribute('data-phase') == 'won':
+            break
+        page.locator('#gym-push').click()
+    expect(gym_canvas).to_have_attribute('data-phase', 'won')
+    page.screenshot(path=str(OUT/'gym-lift-desktop.png'))
+    page.keyboard.press('Escape')
     # Complete poker round, keyboard hold, cards stay unique, redeal.
     page.goto(BASE+'/#poker', wait_until='networkidle')
     page.locator('#your-hand button').first.wait_for()
@@ -187,6 +199,7 @@ with sync_playwright() as p:
     expect(page.locator('#main-content #projects')).to_be_visible()
     expect(page.locator('#main-content #experience')).to_be_visible()
     expect(page.locator('#arcade-mount a[href="#arcade"]')).to_be_visible()
+    expect(page.locator('#gym-lift-mount a[href="#gym-lift"]')).to_be_visible()
     expect(page.locator('#badminton-mount a[href="#badminton"]')).to_be_visible()
     expect(page.locator('#poker-mount a[href="#poker"]')).to_be_visible()
     assert page.locator('#main-content [data-project-file][hidden]').count() == 0

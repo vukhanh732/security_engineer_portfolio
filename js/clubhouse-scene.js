@@ -34,7 +34,7 @@ export async function createScene({
   renderer.toneMapping = THREE.NoToneMapping;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#b9b9b6");
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 250),
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 250),
     aim = new THREE.Vector3(...WAYPOINTS.study.target);
   camera.position.fromArray(WAYPOINTS.study.position);
   camera.lookAt(aim);
@@ -325,9 +325,11 @@ export async function createScene({
     for (const view of views.values())
       doorMoving = !!view.userData.portal?.update(now) || doorMoving;
     for (const view of views.values())
-      for (const wall of view.userData.cutaways || [])
-        wall.group.visible =
-          (camera.position.x - wall.x) * (wall.side || 1) > 0.05;
+      for (const wall of view.userData.cutaways || []) {
+        const coord = wall.axis === "z" ? camera.position.z : camera.position.x;
+        const limit = wall.axis === "z" ? wall.z : wall.x;
+        wall.group.visible = (coord - limit) * (wall.side || 1) > 0.05;
+      }
     state();
     renderer.render(scene, camera);
     updateMarkers();
@@ -425,7 +427,8 @@ export async function createScene({
       : null;
   }
   function clearHover() {
-    if (hovered?.object)
+    if (!hovered) return;
+    if (hovered.object)
       hovered.object.material =
         hoverMaterials.get(hovered.object)?.original || hovered.object.material;
     hovered = null;
@@ -732,7 +735,7 @@ export async function createScene({
         if (
           !item &&
           mesh.userData.interaction?.destination ===
-            (name === "gym" ? "about" : name)
+            (name === "gym" ? "gym-lift" : name)
         )
           item = { ...mesh.userData.interaction, object: mesh };
       });

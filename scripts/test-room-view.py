@@ -27,6 +27,12 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Close Packet Slayer',exact=True).click()
     expect(page.locator('#desktop')).not_to_be_visible()
     expect(canvas).to_have_attribute('data-node','hobbies')
+    # Opening Heavy Press from the gym pin returns cleanly to the same view.
+    page.locator('[data-room-activity=gym]').click()
+    expect(page.locator('[data-window=gym-lift]')).to_be_visible()
+    page.get_by_role('button',name='Close Heavy Press',exact=True).click()
+    expect(page.locator('#desktop')).not_to_be_visible()
+    expect(canvas).to_have_attribute('data-node','hobbies')
     # A direct room activity returns to exactly its originating composition and zoom.
     before=canvas.get_attribute('data-position')
     page.locator('[data-room-activity=badminton]').hover()

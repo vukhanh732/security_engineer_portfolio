@@ -344,6 +344,56 @@ function makeCourtArtTexture() {
   return tex;
 }
 
+let walnutDoorTex;
+function makeWalnutDoorTexture() {
+  if (walnutDoorTex) return walnutDoorTex;
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 1024;
+  const g = c.getContext("2d");
+  // Rich warm walnut base
+  g.fillStyle = "#6d4f38";
+  g.fillRect(0, 0, 512, 1024);
+  // Subtle vertical wood grain
+  for (let x = 0; x < 512; x += 4) {
+    const alpha = ((x * 17) % 11) * 0.008;
+    g.fillStyle = x % 8 === 0 ? `rgba(38,24,14,${alpha})` : `rgba(180,140,104,${alpha})`;
+    g.fillRect(x, 0, 3, 1024);
+  }
+  // Crisp outer perimeter shadow
+  g.strokeStyle = "#483322";
+  g.lineWidth = 10;
+  g.strokeRect(5, 5, 502, 1014);
+  // Two Shaker recessed panels with realistic directional bevel shading (zero 3D z-fighting!)
+  const drawPanel = (y, h) => {
+    const x = 66,
+      w = 380;
+    g.fillStyle = "#563d2a";
+    g.fillRect(x, y, w, h);
+    // Inner beveled molding
+    g.fillStyle = "#694c36";
+    g.fillRect(x + 18, y + 18, w - 36, h - 36);
+    // Top & left recessed shadow
+    g.fillStyle = "rgba(32, 20, 12, 0.36)";
+    g.fillRect(x, y, w, 14);
+    g.fillRect(x, y, 14, h);
+    // Bottom & right warm highlight
+    g.fillStyle = "rgba(218, 184, 146, 0.22)";
+    g.fillRect(x, y + h - 10, w, 10);
+    g.fillRect(x + w - 10, y, 10, h);
+    // Crisp inner hairline
+    g.strokeStyle = "#4b3524";
+    g.lineWidth = 3;
+    g.strokeRect(x + 18, y + 18, w - 36, h - 36);
+  };
+  drawPanel(76, 460);
+  drawPanel(584, 344);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  walnutDoorTex = tex;
+  return tex;
+}
+
 function doorway(
   root,
   b,
@@ -354,71 +404,94 @@ function doorway(
     destination,
     label,
     side,
-    restingAngle = 0,
-    recessDepth = 0.34,
-    warmInterior = false,
-    hingeEnd = "start",
+    wallThickness = 0.24,
+    warmAlcove = false,
   },
 ) {
   const leaf = new THREE.Group();
   leaf.name = destination + "-door";
   leaf.userData.dynamic = true;
-  const dir = hingeEnd === "end" ? -1 : 1;
-  leaf.position.set(x, floorY, hingeEnd === "end" ? z + 2.08 : z);
+  // Hinged cleanly at z (clear leaf width = 2.04 from z to z + 2.04)
+  leaf.position.set(x + side * 0.04, floorY, z);
   root.add(leaf);
 
-  // Crafted solid walnut Shaker-panel door
-  b.box(0.11, 4.38, 2.08, 0, 2.19, dir * 1.04, COLORS.walnut, leaf, 0.72);
-  for (const py of [1.05, 2.95]) {
-    b.box(0.13, 1.38, 1.54, 0, py, dir * 1.04, COLORS.walnutDark, leaf, 0.78);
-    b.box(0.14, 1.24, 1.4, 0, py, dir * 1.04, COLORS.walnut, leaf, 0.7);
-  }
-  // Brushed brass lever handle + escutcheon
-  b.box(0.18, 0.18, 0.08, side * 0.04, 2.06, dir * 1.82, COLORS.brass, leaf, 0.32, 0.65);
-  b.box(0.22, 0.055, 0.28, side * 0.12, 2.06, dir * 1.72, COLORS.brass, leaf, 0.3, 0.68);
+  // Single solid walnut Shaker-panel slab (ZERO overlapping coplanar boxes!)
+  const doorMat = new THREE.MeshStandardMaterial({
+    map: makeWalnutDoorTexture(),
+    roughness: 0.68,
+    metalness: 0.04,
+  });
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(0.09, 4.34, 2.04), doorMat);
+  slab.position.set(0, 2.19, 1.02);
+  leaf.add(slab);
+
+  // Brushed brass escutcheon & lever handle clearly proud of the door face
+  const faceX = side * 0.065;
+  b.box(0.03, 0.22, 0.07, faceX, 2.02, 1.82, COLORS.brass, leaf, 0.3, 0.68);
+  b.box(0.09, 0.045, 0.045, faceX + side * 0.04, 2.02, 1.82, COLORS.brass, leaf, 0.28, 0.7);
+  b.box(0.04, 0.042, 0.26, faceX + side * 0.08, 2.02, 1.71, COLORS.brass, leaf, 0.28, 0.7);
   leaf.traverse((mesh) => {
     if (mesh.isMesh) travel(mesh, destination, label);
   });
 
-  // Recessed architectural jambs, header, and oak sill
-  for (const dz of [-0.07, 2.15])
+  // Recessed jamb liners strictly INSIDE the 2.20 x 4.46 wall cutout (zero overlap!)
+  for (const jz of [z - 0.04, z + 2.08])
     travel(
-      b.box(recessDepth, 4.56, 0.14, x, floorY + 2.28, z + dz, COLORS.trim, root, 0.85),
+      b.box(wallThickness, 4.46, 0.08, x, floorY + 2.23, jz, COLORS.trim, root, 0.84),
       destination,
       label,
     );
   travel(
-    b.box(recessDepth, 0.16, 2.36, x, floorY + 4.54, z + 1.04, COLORS.trim, root, 0.85),
+    b.box(wallThickness, 0.08, 2.2, x, floorY + 4.42, z + 1.02, COLORS.trim, root, 0.84),
     destination,
     label,
   );
+  // Dark walnut floor threshold sill
   travel(
-    b.box(recessDepth + 0.08, 0.06, 2.24, x, floorY + 0.03, z + 1.04, COLORS.walnutDark, root, 0.78),
+    b.box(wallThickness + 0.08, 0.04, 2.04, x, floorY + 0.02, z + 1.02, COLORS.walnutDark, root, 0.78),
     destination,
     label,
   );
 
-  // Warm interior glow reveal behind the slightly ajar door
-  if (warmInterior) {
+  // Proud mitered architrave trim strictly in front of the wall face (no z-fighting!)
+  const trimX = x + side * (wallThickness / 2 + 0.028);
+  for (const cz of [z - 0.1, z + 2.14])
+    travel(
+      b.box(0.052, 4.58, 0.14, trimX, floorY + 2.29, cz, COLORS.trim, root, 0.84),
+      destination,
+      label,
+    );
+  travel(
+    b.box(0.052, 0.14, 2.38, trimX, floorY + 4.53, z + 1.02, COLORS.trim, root, 0.84),
+    destination,
+    label,
+  );
+
+  // Warm recessed interior alcove strictly behind the wall outer face
+  if (warmAlcove) {
+    const backX = x - side * (wallThickness / 2 + 0.44);
     const reveal = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.12, 4.44),
+      new THREE.PlaneGeometry(2.16, 4.44),
       new THREE.MeshBasicMaterial({
         map: makeInteriorRevealTexture(),
         side: THREE.DoubleSide,
       }),
     );
-    reveal.position.set(x - side * (recessDepth * 0.48), floorY + 2.24, z + 1.04);
+    reveal.position.set(backX, floorY + 2.22, z + 1.02);
     reveal.rotation.y = (side * Math.PI) / 2;
     root.add(reveal);
     travel(reveal, destination, label);
+    // Sealed side walls & ceiling of the recessed alcove
+    const midX = x - side * (wallThickness / 2 + 0.22);
+    for (const az of [z - 0.08, z + 2.12])
+      b.box(0.44, 4.46, 0.04, midX, floorY + 2.23, az, COLORS.walnutDark, root, 0.88);
+    b.box(0.44, 0.04, 2.2, midX, floorY + 4.44, z + 1.02, COLORS.walnutDark, root, 0.88);
   }
 
   let motion = null,
-    angle = restingAngle;
-  leaf.rotation.y = angle;
+    angle = 0;
   function setOpen(open, immediate = false) {
-    const openTarget = hingeEnd === "end" ? (side * Math.PI) / 2 : (-side * Math.PI) / 2;
-    const target = open ? openTarget : restingAngle;
+    const target = open ? (-side * Math.PI) / 2 : 0;
     if (immediate) {
       angle = target;
       leaf.rotation.y = angle;
@@ -448,63 +521,55 @@ function doorway(
 }
 
 export function buildStudyRoom(desk) {
-  // Architectural studio wall corner with a recessed walnut doorway cracked
-  // slightly open, showing the rich wood panel face and a warm interior glow.
+  // Architectural back-right corner walls ground the studio desk, with the
+  // walnut Hobbies door set cleanly flush into the right wall (zero floating!).
   const root = new THREE.Group();
   root.name = "office-hobbies-door";
-  const frame = new THREE.Group();
-  frame.rotation.y = Math.PI / 2;
-  frame.position.set(5.45, 0, -2.35);
-  root.add(frame);
-  const fb = builder(frame);
-
-  // Subtle matte studio stone piers blending smoothly with the studio backdrop
-  const wallH = 5.2;
   const floorY = -2.98;
-  const wallTone = "#c5c3bc";
-  const wallReturn = "#b5b3ac";
-  travel(
-    fb.box(0.38, wallH, 0.44, 0, floorY + wallH / 2, -0.35, wallTone, frame, 0.94),
-    "hobbies",
-    "Explore my hobbies",
-  );
-  travel(
-    fb.box(0.38, wallH, 0.46, 0, floorY + wallH / 2, 2.45, wallTone, frame, 0.94),
-    "hobbies",
-    "Explore my hobbies",
-  );
-  fb.box(1.1, wallH, 0.34, 0.4, floorY + wallH / 2, 2.51, wallReturn, frame, 0.94);
-  travel(
-    fb.box(0.38, 0.68, 3.26, 0, floorY + 4.86, 1.06, wallTone, frame, 0.94),
-    "hobbies",
-    "Explore my hobbies",
-  );
-  fb.box(0.42, 0.16, 0.46, 0, floorY + 0.08, -0.35, "#d8d4ca", frame, 0.88);
-  fb.box(0.42, 0.16, 0.48, 0, floorY + 0.08, 2.45, "#d8d4ca", frame, 0.88);
-  travel(
-    fb.box(0.03, 0.15, 0.22, -0.2, floorY + 2.86, 2.42, COLORS.brass, frame, 0.32, 0.65),
-    "hobbies",
-    "Explore my hobbies",
-  );
+  const wallH = 8.2;
 
-  // Hinged on the right jamb and cracked gently inward (-0.34 rad) so the walnut
-  // door panels + brass handle angle toward the viewer while amber light peeks out
-  root.userData.portal = doorway(frame, fb, {
-    x: 0,
-    z: 0,
+  // Back architectural studio wall (z = -4.2)
+  const backWall = new THREE.Group();
+  backWall.userData.dynamic = true;
+  root.add(backWall);
+  const bb = builder(backWall);
+  bb.box(19.64, wallH, 0.24, -2.18, floorY + wallH / 2, -4.2, "#d0cfc8", backWall, 0.94);
+  bb.box(19.4, 0.2, 0.04, -2.3, floorY + 0.1, -4.06, "#e3e0d6", backWall, 0.88);
+
+  // Right architectural studio wall (x = 7.52) with clean cutout z: -0.90 .. +1.30
+  const rightWall = new THREE.Group();
+  rightWall.userData.dynamic = true;
+  root.add(rightWall);
+  const rb = builder(rightWall);
+  const rightTone = "#c3c2bb";
+  // Rear section (z: -4.08 .. -0.90)
+  rb.box(0.24, wallH, 3.18, 7.52, floorY + wallH / 2, -2.49, rightTone, rightWall, 0.94);
+  // Front section (z: +1.30 .. +7.20)
+  rb.box(0.24, wallH, 5.9, 7.52, floorY + wallH / 2, 4.25, rightTone, rightWall, 0.94);
+  // Header above door cutout (z: -0.90 .. +1.30, y: floorY + 4.46 .. floorY + wallH)
+  const headerH = wallH - 4.46;
+  rb.box(0.24, headerH, 2.2, 7.52, floorY + 4.46 + headerH / 2, 0.2, rightTone, rightWall, 0.94);
+  // Clean baseboards strictly clear of the door architrave (z <= -0.98 and z >= 1.38)
+  rb.box(0.04, 0.2, 3.08, 7.38, floorY + 0.1, -2.54, "#e0ddd3", rightWall, 0.88);
+  rb.box(0.04, 0.2, 5.82, 7.38, floorY + 0.1, 4.29, "#e0ddd3", rightWall, 0.88);
+  // Understated brushed-brass architectural plaque beside the door (decorative)
+  rb.box(0.03, 0.15, 0.24, 7.38, floorY + 2.86, -1.24, COLORS.brass, rightWall, 0.3, 0.68);
+
+  // Flush walnut doorway set cleanly inside the right wall
+  root.userData.portal = doorway(rightWall, rb, {
+    x: 7.52,
+    z: -0.82,
     floorY,
     destination: "hobbies",
     label: "Explore my hobbies",
     side: -1,
-    restingAngle: -0.34,
-    recessDepth: 0.42,
-    warmInterior: true,
-    hingeEnd: "end",
+    wallThickness: 0.24,
+    warmAlcove: true,
   });
 
-  // Soft radially feathered warm light pool on the floor (no sharp rectangle edge)
+  // Subtle warm light bleed along the floor right under the door threshold
   const spill = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.2, 3.0),
+    new THREE.PlaneGeometry(1.9, 2.6),
     new THREE.MeshBasicMaterial({
       map: makeWarmGlowTexture(),
       transparent: true,
@@ -512,14 +577,17 @@ export function buildStudyRoom(desk) {
     }),
   );
   spill.rotation.x = -Math.PI / 2;
-  spill.position.set(6.2, -2.971, -1.25);
-  root.add(spill);
+  spill.rotation.z = Math.PI / 2;
+  spill.position.set(6.55, floorY + 0.012, 0.2);
+  rightWall.add(spill);
   travel(spill, "hobbies", "Explore my hobbies");
 
-  // Grounding contact shadow beneath the architectural wall return
-  shadow(root, 6.65, -2.15, 4.4, 2.5, -2.977);
   desk.add(root);
   desk.userData.portal = root.userData.portal;
+  desk.userData.cutaways = [
+    { group: rightWall, x: 7.4, side: -1 },
+    { group: backWall, axis: "z", z: -4.08, side: 1 },
+  ];
   return desk;
 }
 
@@ -597,11 +665,13 @@ export function buildHobbiesRoom() {
   west.userData.dynamic = true;
   root.add(west);
   const wb = builder(west);
-  wb.box(0.24, 5.8, 10.6, -7.0, 2.9, -2.9, COLORS.plasterSide, west, 0.9);
-  wb.box(0.24, 5.8, 2.8, -7.0, 2.9, 6.0, COLORS.plasterSide, west, 0.9);
-  wb.box(0.24, 1.25, 2.36, -7.0, 5.175, 3.44, COLORS.plasterSide, west, 0.9);
-  wb.box(0.28, 0.16, 10.6, -6.86, 0.1, -2.9, COLORS.trim, west, 0.82);
-  wb.box(0.28, 0.16, 2.8, -6.86, 0.1, 6.0, COLORS.trim, west, 0.82);
+  // Exact clear door cutout: z = 2.30 .. 4.50, y = 0 .. 4.46 (zero z-fighting!)
+  wb.box(0.24, 5.8, 10.5, -7.0, 2.9, -2.95, COLORS.plasterSide, west, 0.9);
+  wb.box(0.24, 5.8, 2.9, -7.0, 2.9, 5.95, COLORS.plasterSide, west, 0.9);
+  wb.box(0.24, 1.34, 2.2, -7.0, 5.13, 3.4, COLORS.plasterSide, west, 0.9);
+  // Clean baseboards strictly clear of door trim (z <= 2.20 and z >= 4.60)
+  wb.box(0.04, 0.16, 10.4, -6.86, 0.1, -3.0, COLORS.trim, west, 0.82);
+  wb.box(0.04, 0.16, 2.8, -6.86, 0.1, 6.0, COLORS.trim, west, 0.82);
   // Framed minimalist Badminton Court art print mounted cleanly on the west wall
   const artFrame = wb.box(0.06, 1.54, 1.18, -6.84, 2.65, -3.5, COLORS.walnut, west, 0.7);
   artFrame.userData.interaction = {
@@ -702,17 +772,16 @@ export function buildHobbiesRoom() {
   b.box(0.22, 0.03, 0.025, -2.04, 4.35, -7.99, COLORS.dark, root, 0.5);
   b.box(0.03, 0.24, 0.025, -1.95, 4.46, -7.98, COLORS.copper, root, 0.5);
 
-  // Return doorway to the study (clean walnut door, no giant floating wall sign!)
+  // Return doorway to the study (zero-overlap textured walnut door!)
   root.userData.portal = doorway(west, wb, {
-    x: -6.92,
-    z: 2.4,
+    x: -7.0,
+    z: 2.38,
     floorY: 0,
     destination: "study",
     label: "Back to my study",
     side: 1,
-    restingAngle: 0,
-    recessDepth: 0.34,
-    warmInterior: false,
+    wallThickness: 0.24,
+    warmAlcove: false,
   });
 
   batchStatic(root);

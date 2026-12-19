@@ -488,6 +488,7 @@ export function buildDestination(name) {
     box(2.15, 0.075, 0.075, 0, 2.15, -0.92, steel);
     const bar = cylinder(0.024, 2.65, 0, 1.42, -0.86, steel);
     bar.rotation.z = Math.PI / 2;
+    interact(bar, "gym-lift", "Try Heavy Press");
     for (const side of [-1, 1])
       for (let i = 0; i < 3; i++) {
         const plate = cylinder(
@@ -499,12 +500,13 @@ export function buildDestination(name) {
           i === 0 ? teal : dark,
         );
         plate.rotation.z = Math.PI / 2;
+        interact(plate, "gym-lift", "Try Heavy Press");
       }
     const seat = box(0.62, 0.13, 1.38, 0, 0.54, 0.14, leather, 0.065);
-    interact(seat, "about", "Off the clock");
+    interact(seat, "gym-lift", "Try Heavy Press");
     const back = box(0.62, 0.13, 0.62, 0, 0.72, -0.86, leather, 0.06);
     back.rotation.x = -0.5;
-    interact(back, "about", "Off the clock");
+    interact(back, "gym-lift", "Try Heavy Press");
     box(0.08, 0.28, 0.5, 0, 0.48, -0.86, steel, 0.015);
     for (const z of [-0.36, 0.66]) {
       box(0.085, 0.5, 0.085, 0, 0.25, z, steel);
@@ -531,7 +533,7 @@ export function buildDestination(name) {
       const kb = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 18), dark);
       kb.position.set(kx, r + 0.03, kz);
       root.add(kb);
-      interact(kb, "about", "Off the clock");
+      interact(kb, "gym-lift", "Try Heavy Press");
       const handle = new THREE.Mesh(
         new THREE.TorusGeometry(r * 0.68, 0.024, 8, 18, Math.PI),
         steel,

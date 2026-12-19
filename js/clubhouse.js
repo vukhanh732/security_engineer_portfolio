@@ -1,6 +1,6 @@
 import { createAudio } from "./clubhouse-audio.js?v=20261031-door1";
 import { createOfficeIntro } from "./office-intro.js?v=20261031-door1";
-import { createDesktop } from "./desktop.js?v=20261219-loft1";
+import { createDesktop } from "./desktop.js?v=20261219-gym1";
 const $ = (selector) => document.querySelector(selector),
   body = document.body;
 const audio = createAudio();
@@ -32,7 +32,7 @@ const aliases = {
   "packet-slayer": "arcade",
 };
 const fallbacks = new Map(
-  ["arcade", "badminton", "poker"].map((name) => [
+  ["arcade", "gym-lift", "badminton", "poker"].map((name) => [
     name,
     $(`#${name}-mount`).innerHTML,
   ]),
@@ -74,14 +74,17 @@ async function mountGame(name, section) {
   mount.innerHTML =
     '<p class="game-tip" role="status">Getting the game ready...</p>';
   try {
-    const module = await import(`./games/${name}.js?v=20261219-loft1`);
+    const file = name === "gym-lift" ? "gym" : name;
+    const module = await import(`./games/${file}.js?v=20261219-gym1`);
     if (games.get(name) !== entry) return;
     const mountFn =
       name === "badminton"
         ? module.mountBadminton
         : name === "poker"
           ? module.mountPoker
-          : module.mountArcade;
+          : name === "gym-lift"
+            ? module.mountGym
+            : module.mountArcade;
     entry.cleanup = mountFn(mount, audio);
     entry.cleanup.setActive?.(entry.active);
   } catch (error) {
@@ -368,7 +371,7 @@ async function loadScene() {
   scenePromise = (async () => {
     try {
       const { createScene } = await import(
-        "./clubhouse-scene.js?v=20261219-loft1"
+        "./clubhouse-scene.js?v=20261219-gym1"
       );
       scene = await createScene({
         canvas: $("#world-canvas"),
@@ -461,7 +464,7 @@ async function loadScene() {
               arcade: "arcade",
               badminton: "badminton",
               lounge: "poker",
-              gym: "about",
+              gym: "gym-lift",
             }[place] || "";
           action.textContent = {
             study: "Explore my hobbies →",
@@ -469,7 +472,7 @@ async function loadScene() {
             arcade: "Play Packet Slayer ↗",
             badminton: "Play a match ↗",
             lounge: "Deal a hand ↗",
-            gym: "Off the clock ↗",
+            gym: "Try Heavy Press ↗",
           }[place];
         },
         onProgress(loaded, total) {
@@ -532,7 +535,7 @@ $("#home-camera").addEventListener("click", async () => {
   closeRoomOptions();
   ++routeVersion;
   const version = routeVersion;
-  const world = await loadScene();
+  const world = scene || (await loadScene());
   if (version === routeVersion) {
     world?.resetZoom();
     world?.go("study");
@@ -553,7 +556,7 @@ $("#mouse-look").addEventListener("click", async () => {
 document.querySelectorAll("[data-room-activity]").forEach((button) => {
   const name = button.dataset.roomActivity;
   button.addEventListener("click", () =>
-    navigate(name === "gym" ? "about" : name),
+    navigate(name === "gym" ? "gym-lift" : name),
   );
   for (const type of ["mouseenter", "focus"])
     button.addEventListener(type, () => scene?.highlightActivity(name));

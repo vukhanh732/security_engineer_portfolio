@@ -31,9 +31,9 @@ export const WAYPOINTS = Object.freeze({
 });
 export const PORTALS = Object.freeze({
   study: {
-    approach: { position: [6.5, 0.7, 1.1], target: [6.5, 0.7, -2.3] },
-    exit: { position: [6.5, 0.7, -3.4], target: [6.5, 0.7, -6] },
-    entry: { position: [6.5, 0.7, -0.7], target: [1.6, 0.1, 0.4] },
+    approach: { position: [3.2, 0.7, 0.2], target: [7.6, 0.7, 0.2] },
+    exit: { position: [8.8, 0.7, 0.2], target: [12.0, 0.7, 0.2] },
+    entry: { position: [5.4, 0.7, 0.2], target: [0.2, 0.1, 0.4] },
   },
   hobbies: {
     approach: { position: [-3.8, 2.3, 3.4], target: [-7.2, 2.3, 3.4] },

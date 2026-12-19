@@ -668,3 +668,104 @@ html:not(.js) .mobile-actions #mobile-enter {
     transition: none;
   }
 }
+
+/* Heavy Press gym mini-game */
+.gym-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 780px;
+  margin: 0 auto 10px;
+}
+.gym-weights {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.gym-weights button {
+  min-height: 38px;
+  padding: 6px 11px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+.gym-weights button[aria-pressed="true"] {
+  background: #173e39;
+  color: #fffdf1;
+  border-color: #173e39;
+}
+.gym-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gym-stat {
+  background: #e8ecdf;
+  border: 1px solid #c3ccba;
+  border-radius: 4px;
+  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  min-width: 68px;
+}
+.gym-stat span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4f6055;
+}
+.gym-stat strong {
+  font: 600 15px/1.2 var(--font-head);
+  color: #17332d;
+  font-variant-numeric: tabular-nums;
+}
+.gym-stat strong.is-urgent {
+  color: #b63d28;
+}
+.gym-stage {
+  max-width: 780px;
+  margin: 0 auto;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid #2b443e;
+  background: #131a1a;
+}
+.gym-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 420;
+  outline-offset: -3px;
+}
+.gym-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 780px;
+  margin: 12px auto 6px;
+}
+.gym-push-btn {
+  min-width: 220px;
+  min-height: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #173e39;
+  border-color: #173e39;
+  border-radius: 4px;
+}
+.gym-push-btn:hover {
+  background: #22594d;
+}
+.gym-feedback {
+  font-size: 13px !important;
+  color: var(--text-secondary);
+  max-width: 780px;
+  margin: 4px auto 0;
+}
+@media (max-width: 767px) {
+  .gym-push-btn {
+    flex: 1 1 100%;
+  }
+}
