@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { buildDestination } from "./clubhouse-objects.js?v=20261219-loft1";
+import { buildDestination } from "./clubhouse-objects.js?v=20261220-wall1";
 
 // Original room architecture. Everything here is procedural geometry or small
 // canvas textures, keeping the licensed desk's six artwork files as the budget.

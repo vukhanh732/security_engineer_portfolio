@@ -1,4 +1,4 @@
-import { createGymLift, WEIGHTS } from "./gym-engine.mjs?v=20261219-gym1";
+import { createGymLift, WEIGHTS } from "./gym-engine.mjs?v=20261220-wall1";
 
 const PR_KEY = "clubhouse-gym-pr";
 

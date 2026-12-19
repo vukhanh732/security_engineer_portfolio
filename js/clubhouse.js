@@ -1,6 +1,6 @@
 import { createAudio } from "./clubhouse-audio.js?v=20261031-door1";
 import { createOfficeIntro } from "./office-intro.js?v=20261031-door1";
-import { createDesktop } from "./desktop.js?v=20261219-gym1";
+import { createDesktop } from "./desktop.js?v=20261220-wall1";
 const $ = (selector) => document.querySelector(selector),
   body = document.body;
 const audio = createAudio();
@@ -75,7 +75,7 @@ async function mountGame(name, section) {
     '<p class="game-tip" role="status">Getting the game ready...</p>';
   try {
     const file = name === "gym-lift" ? "gym" : name;
-    const module = await import(`./games/${file}.js?v=20261219-gym1`);
+    const module = await import(`./games/${file}.js?v=20261220-wall1`);
     if (games.get(name) !== entry) return;
     const mountFn =
       name === "badminton"
@@ -371,7 +371,7 @@ async function loadScene() {
   scenePromise = (async () => {
     try {
       const { createScene } = await import(
-        "./clubhouse-scene.js?v=20261219-gym1"
+        "./clubhouse-scene.js?v=20261220-wall1"
       );
       scene = await createScene({
         canvas: $("#world-canvas"),

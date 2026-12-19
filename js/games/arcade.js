@@ -1,4 +1,4 @@
-import { createArcade } from "./arcade-engine.mjs?v=20261219-loft1";
+import { createArcade } from "./arcade-engine.mjs?v=20261220-wall1";
 
 const BEST_KEY = "clubhouse-packet-slayer-best";
 
