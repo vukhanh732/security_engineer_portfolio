@@ -33,7 +33,7 @@
     />
     <meta
       property="og:image"
-      content="https://security-vu.netlify.app/images/fielddesk.png"
+      content="https://security-vu.netlify.app/images/fielddesk-tools.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Fielddesk - Vu Luu" />
@@ -47,7 +47,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://security-vu.netlify.app/images/fielddesk.png"
+      content="https://security-vu.netlify.app/images/fielddesk-tools.png"
     />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/editorial.css" />
@@ -108,9 +108,7 @@
         </div>
         <h1 class="project-title">Fielddesk</h1>
         <p class="project-lead">
-          Ava starts a new job with an out-of-date laptop. Can the technician
-          find her device, check the software version and prove the update
-          worked?
+          I connected laptop handovers to security tickets by asset tag. A technician can find the owner, check the installed version and see whether the evidence is fresh enough to close the case.
         </p>
         <div class="project-actions">
           <a
@@ -138,12 +136,12 @@
       <div class="case-image">
         <figure class="project-cover">
           <a
-            href="images/fielddesk.png"
+            href="images/fielddesk-tools.png"
             target="_blank"
             rel="noopener"
             aria-label="Open full-size Fielddesk landing image"
             ><img
-              src="images/fielddesk.png"
+              src="images/fielddesk-tools.png"
               alt="Fielddesk home showing laptop SB-LT-014, onboarding request, and open security case EG-1042"
               width="1440"
               height="900"
@@ -184,13 +182,26 @@
           version number looks right.
         </p>
       </section>
+      <section class="project-block" id="file-tools">
+        <h2 class="block-label">File tools that run in the browser</h2>
+        <p class="block-body">
+          The sample register lists SB-LT-014 as both issued and available.
+          Fielddesk recognises the asset tag column and recommends a duplicate check.
+          The result identifies the two conflicting records so a technician can
+          investigate before issuing the same laptop twice.
+        </p>
+        <p class="block-body">
+          I adapted JellyKit’s file handling to support CSV and TSV exports, JSON
+          inventories and text logs. The checks run locally. They never upload
+          the file or change a ticket. <a href="https://fielddesk-vu.onrender.com/tools" target="_blank" rel="noopener">Try the sample register ↗</a>
+        </p>
+      </section>
       <section class="project-block">
         <h2 class="block-label">End-to-end verification and demo scope</h2>
         <p class="block-body">
-          Eleven automated Playwright tests verify the complete flow across both
-          workspaces, including role permissions, laptop handover, stale
-          evidence rejection, conflicting edits and keyboard navigation. All
-          people, devices and inventory samples are synthetic and reset whenever
+          One Playwright test follows a laptop from handover to a verified fix
+          across both workspaces. Other tests cover permissions, conflicting
+          edits and keyboard navigation. All people, devices and inventory samples are synthetic and reset whenever
           the hosted service restarts.
         </p>
       </section>

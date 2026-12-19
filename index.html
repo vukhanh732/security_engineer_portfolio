@@ -90,7 +90,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="css/entry.css?v=20261220-wall1" />
+    <link rel="stylesheet" href="css/entry.css?v=20261220-skim2" />
   </head>
   <body class="clubhouse-home">
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -167,14 +167,16 @@
           Loading the desk…
         </div>
         <div class="room-heading">
-          <div class="folio-label">IT support &amp; security</div>
+          <div class="folio-label">Vu Luu &nbsp; / &nbsp; Sydney, AU</div>
+          <h1 class="opening-title"><span class="role-title">IT support <em>&amp;</em><br>endpoint security<span class="terminal" aria-hidden="true"></span></span></h1>
           <h1 id="place-name">Hi, I'm Vu Luu.</h1>
           <p id="room-description" hidden>
             Software developer in Sydney. Make yourself at home.
           </p>
-          <p class="intro-copy">I build tools for IT support and security teams. Try Fielddesk to issue a laptop and verify a patch.</p>
+          <p class="intro-copy">I built <strong>Fielddesk</strong> to show who has a laptop and whether the latest patch actually worked.</p>
+          <div class="qualifications">UNSW Computer Science <b>·</b> Security+ <b>·</b> ISC2 CC</div>
           <div id="office-entry" class="office-entry">
-            <a class="view-work" href="#projects">View projects →</a>
+            <a class="view-work" href="fielddesk.html">View case study →</a>
             <button class="button button-primary" data-enter="sound">
               Enter office ↗
             </button>
@@ -182,8 +184,8 @@
         </div>
         <a class="featured-work" href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener">
             <img src="assets/icons/folder.svg" width="32" height="32" alt="" />
-            <span><small>Featured project</small><strong>Fielddesk ↗</strong></span>
-            <span>IT support and endpoint security</span>
+            <span><small>Interactive demo</small><strong>Try Fielddesk ↗</strong></span>
+            <span>Assign a laptop and verify a fix</span>
           </a>
       </section>
       <details class="scene-menu" id="scene-menu">
@@ -308,10 +310,11 @@
     </p>
     <main id="main-content" class="portfolio-content" tabindex="-1">
       <div class="static-welcome">
-        <h1>Hi, I'm Vu Luu.</h1>
-        <p>I build tools for IT support and security teams. Try Fielddesk to issue a laptop and verify a patch.</p>
+        <div class="folio-label">Vu Luu &nbsp; / &nbsp; Sydney, AU</div><h1><span class="role-title">IT support <em>&amp;</em><br>endpoint security<span class="terminal" aria-hidden="true"></span></span></h1>
+        <p>I built <strong>Fielddesk</strong> to show who has a laptop and whether the latest patch actually worked.</p>
+          <div class="qualifications">UNSW Computer Science <b>·</b> Security+ <b>·</b> ISC2 CC</div>
         <div class="mobile-actions">
-          <a class="view-work" href="#projects">View projects →</a>
+          <a class="view-work" href="fielddesk.html">View case study →</a>
           <button id="mobile-enter" class="button button-primary mobile-office-entry">Enter office ↗</button>
         </div>
         <a class="mobile-feature" href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener">Try the Fielddesk demo ↗</a>
@@ -363,7 +366,7 @@
               <header class="project-sheet-head">
                 <div class="project-kicker"><span>IT operations and endpoint security</span><span class="project-state">Interactive demo</span></div>
                 <h3>Fielddesk</h3>
-                <p class="project-deck">Ava starts a new job with an out-of-date laptop. Can the technician find her device, check the software version and prove the update worked?</p>
+                <p class="project-deck">I connected laptop handovers to security tickets by asset tag. A technician can find the owner, check the installed version and see whether the evidence is fresh enough to close the case.</p>
                 <div class="project-actions">
                   <a class="project-open" href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener">Try Fielddesk ↗</a>
                   <a href="https://github.com/vukhanh732/fielddesk" target="_blank" rel="noopener">View source ↗</a>
@@ -372,7 +375,7 @@
               </header>
               <figure class="project-cover">
                 <a href="https://fielddesk-vu.onrender.com/#about" target="_blank" rel="noopener">
-                  <img src="images/fielddesk.png" width="1440" height="900" alt="Open the Fielddesk walkthrough for laptop SB-LT-014 and its linked update ticket" />
+                  <img src="images/fielddesk-tools.png" width="1440" height="900" alt="Open the Fielddesk walkthrough for laptop SB-LT-014 and its linked update ticket" />
                 </a>
                 <figcaption>Simulated records. The demo can take a moment to wake up.</figcaption>
               </figure>
@@ -380,7 +383,7 @@
               <dl class="project-notes">
                 <div><dt>Device custody</dt><dd>I linked the service desk and security queue by asset tag. When a technician hands over a laptop, the analyst can see who received it.</dd></div>
                 <div><dt>Evidence quality</dt><dd>The analyst records the fix, then checks a new inventory sample. A snapshot over 24 hours old cannot verify the update, even if the version looks right.</dd></div>
-                <div><dt>How I tested it</dt><dd>I used Playwright to follow one laptop across both workspaces and confirm that closing the case updates the device record. The 11 browser tests also cover permissions, conflicting edits and keyboard navigation.</dd></div>
+                <div><dt>How I tested it</dt><dd>I used Playwright to follow one laptop across both workspaces and confirm that closing the case updates the device record. Other browser tests cover permissions, conflicting edits and keyboard navigation.</dd></div>
               </dl>
               <figure class="project-cover">
                 <a href="images/fielddesk-case.png" target="_blank" rel="noopener"><img src="images/fielddesk-case.png" width="1440" height="900" loading="lazy" alt="Security case EG-1042 comparing the original inventory with the verification sample" /></a>
@@ -775,7 +778,11 @@
           I studied Computer Science at UNSW Sydney, specialising in Security Engineering. At Cybercore Solutions I write Python and PowerShell tools to automate security tasks.
         </p>
         <p>
-          I built Fielddesk around a question from IT support. When a ticket says a laptop has been patched, what evidence would I trust? You can try the workflow with fictional users and device records.
+          I built <a href="fielddesk.html">Fielddesk</a> to connect a technician’s handover record with an analyst’s patch check. The same asset tag links both views. A software version alone can be misleading, so the check also considers when the inventory was collected.
+        </p>
+        <h3>File tools for support teams</h3>
+        <p>
+          I adapted <a href="https://github.com/jellykitsite/jellykitsite.github.io">JellyKit’s</a> drag-and-drop workflow for the files a technician works with. Drop in a spreadsheet to find duplicate asset IDs, check the age of a JSON inventory, or pull errors from a log. Fielddesk recommends checks based on the file and runs them in the browser without uploading it. <a href="https://fielddesk-vu.onrender.com/tools" target="_blank" rel="noopener">Try the file tools ↗</a>
         </p>
         <div id="skills" class="personal-note">
           <h3>What I work with</h3>

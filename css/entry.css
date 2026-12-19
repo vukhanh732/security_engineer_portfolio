@@ -769,3 +769,95 @@ html:not(.js) .mobile-actions #mobile-enter {
     flex: 1 1 100%;
   }
 }
+
+/* Keep reading controls off project text while the office is closed. */
+@media (max-width: 767px) {
+  body.simple-view .scene-menu {
+    top: 27px;
+    right: 10px;
+    bottom: auto;
+    z-index: 60;
+  }
+  body.simple-view .scene-menu-panel {
+    top: 52px;
+    bottom: auto;
+  }
+  body.simple-view .site-header .main-nav .resume-link {
+    position: absolute;
+    top: 10px;
+    right: 62px;
+    padding-inline: 8px;
+    margin: 0;
+  }
+  body.simple-view .site-header .main-nav {
+    position: static;
+    justify-content: space-between;
+  }
+  body.simple-view .site-header .identity small { font-size: 11px; }
+}
+
+/* Use the role as the opening title. Keep the original room captions during play. */
+.world .opening-title, .world .qualifications {display:none}
+.role-title em {font-style:normal;color:#9d421d}
+.terminal {
+  display:inline-block;
+  width:.16em;
+  height:.72em;
+  margin-left:.08em;
+  background:#aa4c22;
+  vertical-align:-.025em;
+}
+.qualifications {
+  font: 500 14px/1.5 Plex,sans-serif;
+  color:#23493d;
+  margin-top:14px;
+}
+.qualifications b {color:#9d421d;margin:0 .25em}
+.static-welcome .folio-label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#295140;
+  font:12px monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.simple-view .static-welcome h1 {font-size:clamp(30px,10vw,58px);line-height:1.04}
+.simple-view .static-welcome p {margin:14px 0 0;font-size:17px}
+.static-welcome .qualifications {margin:12px 0 20px;font-size:clamp(12px,3.5vw,15px)}
+.static-welcome .qualifications b {margin:0}
+@media (min-width:960px) and (min-height:580px), (min-width:768px) and (min-height:800px) {
+  body:not(.office-entered,.exploring) .world #place-name {display:none}
+  body:not(.office-entered,.exploring) .world .room-heading .opening-title {
+    display:block;
+    font-size:clamp(42px,min(4.65vw,8.6vh),88px);
+    line-height:1.02;
+    font-weight:600;
+    letter-spacing:-.065em;
+    max-width:none;
+    margin:16px 0;
+    text-wrap:nowrap;
+  }
+  body:not(.office-entered,.exploring) .world .qualifications {display:block}
+}
+@media (min-width:960px) and (max-height:730px) {
+  body:not(.office-entered,.exploring) .world .room-heading {top:45%}
+  body:not(.office-entered,.exploring) .room-heading .office-entry {margin-top:15px}
+  body:not(.office-entered,.exploring) .world .featured-work {bottom:3vh;padding-top:8px}
+}
+@media (min-width:768px) and (max-width:959px) {
+  body:not(.office-entered,.exploring) .world:after {
+    display:block;
+    inset:35% 0 0;
+    background:linear-gradient(transparent,#f3f1e9f7 53%,#f3f1e9);
+  }
+  body:not(.office-entered,.exploring) .world .room-heading {
+    bottom:4vh!important;
+    text-shadow:none;
+  }
+  body:not(.office-entered,.exploring) .room-heading .intro-copy {max-width:50ch}
+}
+@media(max-width:365px){
+  .mobile-actions .view-work {font-size:13px}
+}
