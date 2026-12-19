@@ -6,6 +6,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
+    <link rel="preload" href="images/office-door-20261220.webp" as="image" fetchpriority="high" />
     <title>Vu Luu | Software, IT support and security in Sydney</title>
     <meta
       name="description"
@@ -58,7 +59,7 @@
       content="https://security-vu.netlify.app/images/office-door-20261220.webp"
     />
     <link rel="stylesheet" href="css/clubhouse.css?v=20261031-door1" />
-    <link rel="stylesheet" href="css/desktop.css?v=20261101-projects1" />
+    <link rel="stylesheet" media="(min-width: 768px)" onload="this.media='all'" href="css/desktop.css?v=20261101-projects1" />
     <link rel="stylesheet" href="css/projects.css?v=20261101-projects1" />
     <script type="application/ld+json">
       {
@@ -93,6 +94,7 @@
     <link rel="stylesheet" href="css/entry.css?v=20261220-skim2" />
   </head>
   <body class="clubhouse-home">
+    <script>if (matchMedia("(max-width: 767px)").matches) document.body.classList.add("simple-view");</script>
     <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="site-header">
       <a class="identity" href="index.html"
@@ -318,7 +320,7 @@
           <button id="mobile-enter" class="button button-primary mobile-office-entry">Enter office ↗</button>
         </div>
         <a class="mobile-feature" href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener">Try the Fielddesk demo ↗</a>
-        <img class="mobile-desk" src="images/office-door-20261220.webp" width="1440" height="900" alt="My interactive office with a vintage computer, notebook and a door to my hobbies" />
+        <img fetchpriority="high" class="mobile-desk" src="images/office-door-20261220.webp" width="1440" height="900" alt="My interactive office with a vintage computer, notebook and a door to my hobbies" />
       </div>
       <section id="projects" class="portfolio-section">
         <h2>Projects</h2>
@@ -375,7 +377,7 @@
               </header>
               <figure class="project-cover">
                 <a href="https://fielddesk-vu.onrender.com/#about" target="_blank" rel="noopener">
-                  <img src="images/fielddesk-tools.png" width="1440" height="900" alt="Open the Fielddesk walkthrough for laptop SB-LT-014 and its linked update ticket" />
+                  <img loading="lazy" fetchpriority="low" src="images/fielddesk-tools.png" width="1440" height="900" alt="Open the Fielddesk walkthrough for laptop SB-LT-014 and its linked update ticket" />
                 </a>
                 <figcaption>Simulated records. The demo can take a moment to wake up.</figcaption>
               </figure>
