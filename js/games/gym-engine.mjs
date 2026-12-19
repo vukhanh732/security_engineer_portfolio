@@ -1,9 +1,9 @@
 // Pure frame-rate-independent rapid-tap heavy barbell lift simulation.
 export const WEIGHTS = Object.freeze([
-  { kg: 120, label: "120 kg · Warm-up", time: 7.5, gravity: 0.3, impulse: 0.068, sticking: 1.15 },
-  { kg: 150, label: "150 kg · Working set", time: 7.0, gravity: 0.42, impulse: 0.068, sticking: 1.16 },
-  { kg: 180, label: "180 kg · PR attempt", time: 6.8, gravity: 0.5, impulse: 0.066, sticking: 1.16 },
-  { kg: 210, label: "210 kg · Max effort", time: 6.5, gravity: 0.57, impulse: 0.065, sticking: 1.16 },
+  { kg: 120, label: "120 kg · Warm-up", time: 8.0, gravity: 0.22, impulse: 0.082, sticking: 1.1 },
+  { kg: 150, label: "150 kg · Working set", time: 8.0, gravity: 0.29, impulse: 0.078, sticking: 1.12 },
+  { kg: 180, label: "180 kg · PR attempt", time: 7.5, gravity: 0.36, impulse: 0.076, sticking: 1.14 },
+  { kg: 210, label: "210 kg · Max effort", time: 7.5, gravity: 0.43, impulse: 0.074, sticking: 1.16 },
 ]);
 
 export function createGymLift() {
@@ -68,9 +68,9 @@ export function createGymLift() {
     const cutoff = state.elapsed - 1.2;
     while (tapTimes.length && tapTimes[0] < cutoff) tapTimes.shift();
 
-    // Slightly harder push inside the sticking point (60% - 88%)
+    // Subtle grind inside the sticking point (60% - 88%)
     const stickingDrag =
-      state.barY >= 0.6 && state.barY <= 0.88 ? 0.9 : 1.0;
+      state.barY >= 0.6 && state.barY <= 0.88 ? 0.94 : 1.0;
     state.barY = Math.min(1.04, state.barY + cfg.impulse * stickingDrag);
     state.velocity = Math.min(1.2, state.velocity + 0.28);
     state.flex = Math.min(1, state.flex + 0.35);

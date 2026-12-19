@@ -1,4 +1,4 @@
-import { createBadminton } from "./badminton-engine.mjs?v=20261220-badminton1";
+import { createBadminton } from "./badminton-engine.mjs?v=20261220-tune1";
 
 export function mountBadminton(container, audio) {
   container.innerHTML = `<div class="game-intro"><p>Move the bot. Find the open court.</p><span>First to 7 · Move: WASD / arrows · Clear: Space · Drop: J · Smash: K</span></div>
@@ -311,13 +311,16 @@ export function mountBadminton(container, audio) {
     const f = state.flight;
     if (f) {
       const t = Math.min(f.progress, 1),
+        drag = f.kind === "smash" ? 1.15 : 1.38,
+        eased = 1 - Math.pow(1 - t, drag),
         p = {
-          x: f.from.x + (f.to.x - f.from.x) * t,
-          y: f.from.y + (f.to.y - f.from.y) * t,
+          x: f.from.x + (f.to.x - f.from.x) * eased,
+          y: f.from.y + (f.to.y - f.from.y) * eased,
         };
       const [x, y] = pos(p),
         [lx, ly] = pos(f.to),
-        height = Math.sin(t * Math.PI) * f.arc;
+        // Asymmetric shuttle arc: rises quickly off the strings, drops sharply near the floor.
+        height = Math.sin(Math.pow(t, 0.85) * Math.PI) * f.arc;
       ctx.strokeStyle =
         f.receiver === "player"
           ? canHit
@@ -336,25 +339,40 @@ export function mountBadminton(container, audio) {
         ctx.stroke();
       }
       ellipse(x, y + 5, 7, 3, "#092e2b75");
-      // Subtle shuttle flight arc trail for clearer depth and timing readability.
-      for (let step = 1; step <= 4; step++) {
-        const pt = Math.max(0, t - step * 0.038);
+      // Realistic aerodynamic shuttlecock flight trail
+      for (let step = 1; step <= 5; step++) {
+        const pt = Math.max(0, t - step * 0.032);
+        const pe = 1 - Math.pow(1 - pt, drag);
         const tp = {
-          x: f.from.x + (f.to.x - f.from.x) * pt,
-          y: f.from.y + (f.to.y - f.from.y) * pt,
+          x: f.from.x + (f.to.x - f.from.x) * pe,
+          y: f.from.y + (f.to.y - f.from.y) * pe,
         };
         const [tx, ty] = pos(tp);
-        const th = Math.sin(pt * Math.PI) * f.arc;
-        ellipse(tx, ty - th, 4.5 - step * 0.7, 4.5 - step * 0.7, `rgba(255, 246, 210, ${0.34 - step * 0.07})`);
+        const th = Math.sin(Math.pow(pt, 0.85) * Math.PI) * f.arc;
+        ellipse(
+          tx,
+          ty - th,
+          4.5 - step * 0.65,
+          4.5 - step * 0.65,
+          f.kind === "smash"
+            ? `rgba(247, 196, 114, ${0.46 - step * 0.08})`
+            : `rgba(255, 246, 210, ${0.34 - step * 0.06})`,
+        );
       }
+      // Directional feathered shuttlecock oriented along its flight vector
+      const angle = Math.atan2(f.to.y - f.from.y, f.to.x - f.from.x);
+      ctx.save();
+      ctx.translate(x, y - height);
+      ctx.rotate(angle - Math.PI / 2);
       ctx.fillStyle = "#fff9dd";
       ctx.beginPath();
-      ctx.moveTo(x, y - height + 5);
-      ctx.lineTo(x - 6, y - height - 11);
-      ctx.lineTo(x + 6, y - height - 11);
+      ctx.moveTo(0, 5);
+      ctx.lineTo(-6, -11);
+      ctx.lineTo(6, -11);
       ctx.closePath();
       ctx.fill();
-      ellipse(x, y - height + 4, 3, 3, "#fff9dd");
+      ellipse(0, 5, 3.6, 3.6, "#e8c487");
+      ctx.restore();
     }
     avatar(state.player, true, state);
     if (paused || state.phase === "over") {
@@ -397,23 +415,25 @@ export function mountBadminton(container, audio) {
     flush();
     const state = game.getState(),
       f = state.flight;
+    const drag = f?.kind === "smash" ? 1.15 : 1.38;
+    const eased = f ? 1 - Math.pow(1 - Math.min(f.progress, 1), drag) : 0;
     const p = f
       ? {
-          x: f.from.x + (f.to.x - f.from.x) * Math.min(f.progress, 1),
-          y: f.from.y + (f.to.y - f.from.y) * Math.min(f.progress, 1),
+          x: f.from.x + (f.to.x - f.from.x) * eased,
+          y: f.from.y + (f.to.y - f.from.y) * eased,
         }
       : null;
     const canHit = !!(
       f?.receiver === "player" &&
-      f.progress >= 0.62 &&
-      f.progress <= 1.12 &&
+      f.progress >= 0.72 &&
+      f.progress <= 1.07 &&
       Math.hypot(
-        (p.x - state.player.x) / 0.215,
-        (p.y - state.player.y) / 0.225,
+        (p.x - state.player.x) / 0.16,
+        (p.y - state.player.y) / 0.17,
       ) <= 1 &&
       state.cooldown === 0
     );
-    const sweetSpot = canHit && f.progress >= 0.78 && f.progress <= 1.06;
+    const sweetSpot = canHit && f.progress >= 0.87 && f.progress <= 1.02;
     const cue = paused
       ? "Paused"
       : state.phase === "over"

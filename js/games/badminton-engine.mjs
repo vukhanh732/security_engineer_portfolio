@@ -2,25 +2,25 @@
 export const DIFFICULTIES = Object.freeze({
   friendly: {
     name: "Friendly",
-    speedX: 0.39,
-    speedY: 0.28,
-    reaction: 0.3,
-    reachX: 0.1,
-    reachY: 0.11,
+    speedX: 0.5,
+    speedY: 0.35,
+    reaction: 0.22,
+    reachX: 0.115,
+    reachY: 0.125,
   },
   club: {
     name: "Club",
-    speedX: 0.68,
-    speedY: 0.42,
-    reaction: 0.2,
-    reachX: 0.1,
-    reachY: 0.11,
+    speedX: 0.72,
+    speedY: 0.45,
+    reaction: 0.17,
+    reachX: 0.105,
+    reachY: 0.115,
   },
 });
 export const SHOTS = Object.freeze({
-  clear: { name: "Clear", depth: 0.09, duration: 1.28, arc: 94 },
-  drop: { name: "Drop", depth: 0.37, duration: 0.94, arc: 62 },
-  smash: { name: "Smash", depth: 0.2, duration: 0.59, arc: 26 },
+  clear: { name: "Clear", depth: 0.08, duration: 1.26, arc: 102 },
+  drop: { name: "Drop", depth: 0.39, duration: 0.88, arc: 56 },
+  smash: { name: "Smash", depth: 0.21, duration: 0.55, arc: 24 },
 });
 const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 const STEP = 1 / 120;
@@ -98,56 +98,59 @@ export function createBadminton({
   function setAim(value) {
     if (Number.isFinite(value)) state.aim = clamp(value, 0.08, 0.92);
   }
+  // Real shuttlecocks decelerate quickly from aerodynamic drag after impact.
   function shuttle() {
     const f = state.flight;
     if (!f) return null;
     const t = Math.min(f.progress, 1);
+    const drag = f.kind === "smash" ? 1.15 : 1.38;
+    const eased = 1 - Math.pow(1 - t, drag);
     return {
-      x: f.from.x + (f.to.x - f.from.x) * t,
-      y: f.from.y + (f.to.y - f.from.y) * t,
+      x: f.from.x + (f.to.x - f.from.x) * eased,
+      y: f.from.y + (f.to.y - f.from.y) * eased,
     };
   }
   function swing(kind = "clear") {
     if (!SHOTS[kind] || state.phase === "over") return false;
     if (state.phase === "ready") {
       state.rally = 0;
-      state.cooldown = 0.22;
+      state.cooldown = 0.3;
       state.swingTime = 0.2;
       launch(state.player, { x: 0.5, y: 0.12 }, "bot", {
         kind: "serve",
-        duration: 1.35,
-        arc: 75,
+        duration: 1.28,
+        arc: 78,
       });
-      feedback("Serve in. Get ready for the return.");
+      feedback("Serve in. Watch the opponent's return.");
       return true;
     }
     if (state.cooldown > 0) return false;
-    state.cooldown = 0.22;
+    state.cooldown = 0.3;
     state.swingTime = 0.2;
     const f = state.flight;
     if (f.receiver !== "player") {
       feedback("Wait for the return.");
       return false;
     }
-    if (f.progress < 0.62) {
+    if (f.progress < 0.72) {
       feedback("Too early. Hit as the ring closes.", "early");
       return false;
     }
-    if (f.progress > 1.12) {
+    if (f.progress > 1.07) {
       feedback("Too late. Get your racket ready sooner.", "late");
       return false;
     }
     const p = shuttle(),
       distance = Math.hypot(
-        (p.x - state.player.x) / 0.215,
-        (p.y - state.player.y) / 0.225,
+        (p.x - state.player.x) / 0.16,
+        (p.y - state.player.y) / 0.17,
       );
     if (distance > 1) {
       feedback("Out of reach. Move towards the landing ring.", "reach");
       return false;
     }
-    const timing = clamp(1 - Math.abs(f.progress - 0.95) / 0.22, 0.2, 1),
-      quality = timing * (1 - distance * 0.15);
+    const timing = clamp(1 - Math.abs(f.progress - 0.95) / 0.2, 0.15, 1),
+      quality = timing * (1 - distance * 0.18);
     const shot = SHOTS[kind],
       target = {
         x: 0.5 + (state.aim - 0.5) * (0.65 + quality * 0.35),
@@ -183,45 +186,45 @@ export function createBadminton({
     const friendly = level === "friendly";
     let kind = "clear",
       to = { x: 0.5, y: 0.85 },
-      duration = friendly ? 1.56 : 1.38,
-      arc = 94;
+      duration = friendly ? 1.32 : 1.18,
+      arc = 96;
     if (f.kind !== "serve") {
       const roll = random(),
-        edge = friendly ? 0.26 : 0.2,
+        edge = friendly ? 0.18 : 0.13,
         away =
-          state.player.x < 0.42
+          state.player.x < 0.44
             ? 1 - edge
-            : state.player.x > 0.58
+            : state.player.x > 0.56
               ? edge
               : random() < 0.5
                 ? edge
                 : 1 - edge;
-      kind =
-        stretch > 0.75 || state.bot.y > 0.29
-          ? "clear"
-          : roll < (friendly ? 0.3 : 0.38)
-            ? "drop"
-            : roll > (friendly ? 0.86 : 0.78) && state.rally > 3
-              ? "smash"
-              : "clear";
+      // Competitive tactical AI: punishes deep camping with tight drops and short lifts with smashes.
+      const playerDeep = state.player.y > 0.82;
+      const playerNet = state.player.y < 0.68;
+      if (stretch > 0.82 || state.bot.y > 0.3) kind = "clear";
+      else if (playerDeep && roll < (friendly ? 0.48 : 0.62)) kind = "drop";
+      else if (playerNet && roll < 0.72) kind = "clear";
+      else if (f.kind === "clear" && roll > (friendly ? 0.62 : 0.42)) kind = "smash";
+      else kind = roll < 0.36 ? "drop" : roll > 0.72 && state.rally > 2 ? "smash" : "clear";
       to = {
-        x: 0.5 + (away - 0.5) * (1 - stretch * 0.14),
-        y: kind === "drop" ? 0.65 : kind === "smash" ? 0.82 : 0.9,
+        x: 0.5 + (away - 0.5) * (1 - stretch * 0.12),
+        y: kind === "drop" ? 0.61 : kind === "smash" ? 0.83 : 0.93,
       };
       duration =
         kind === "drop"
           ? friendly
-            ? 1.34
-            : 1.12
+            ? 1.0
+            : 0.88
           : kind === "smash"
             ? friendly
-              ? 1.24
-              : 0.92
+              ? 0.9
+              : 0.72
             : friendly
-              ? 1.56
-              : 1.34;
-      duration += stretch * 0.18;
-      arc = kind === "smash" ? 30 : kind === "drop" ? 66 : 94;
+              ? 1.28
+              : 1.15;
+      duration += stretch * 0.16;
+      arc = kind === "smash" ? 26 : kind === "drop" ? 58 : 100;
     }
     launch(p, to, "player", { kind, duration, arc });
     feedback(
@@ -245,12 +248,12 @@ export function createBadminton({
     if (dx || dy) {
       const length = Math.max(1, Math.hypot(dx, dy));
       state.player.x = clamp(
-        state.player.x + (dx / length) * dt * 1.12,
+        state.player.x + (dx / length) * dt * 1.04,
         0.06,
         0.94,
       );
       state.player.y = clamp(
-        state.player.y + (dy / length) * dt * 0.94,
+        state.player.y + (dy / length) * dt * 0.88,
         0.57,
         0.95,
       );
@@ -266,8 +269,8 @@ export function createBadminton({
           x: clamp(input.target.x, 0.06, 0.94),
           y: clamp(input.target.y, 0.57, 0.95),
         },
-        1.12,
-        0.94,
+        1.04,
+        0.88,
         dt,
       );
     else state.moving = false;
@@ -300,7 +303,7 @@ export function createBadminton({
         bot.speedY * 0.62,
         dt,
       );
-    if (state.flight === f && f.progress >= 1.135)
+    if (state.flight === f && f.progress >= 1.08)
       point(f.receiver === "player" ? 1 : 0);
   }
   function step(dt, input = {}) {

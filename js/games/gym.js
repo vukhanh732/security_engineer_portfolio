@@ -1,4 +1,4 @@
-import { createGymLift, WEIGHTS } from "./gym-engine.mjs?v=20261220-wall1";
+import { createGymLift, WEIGHTS } from "./gym-engine.mjs?v=20261220-tune1";
 
 const PR_KEY = "clubhouse-gym-pr";
 
@@ -23,7 +23,7 @@ export function mountGym(container, audio) {
     <div class="gym-topbar">
       <div class="gym-weights" role="group" aria-label="Barbell weight">${weightButtons}</div>
       <div class="gym-stats" role="group" aria-label="Lift telemetry">
-        <div class="gym-stat"><span>Timer</span><strong id="gym-timer" aria-live="polite">7.0s</strong></div>
+        <div class="gym-stat"><span>Timer</span><strong id="gym-timer" aria-live="polite">8.0s</strong></div>
         <div class="gym-stat"><span>Pace</span><strong id="gym-tps">0.0/s</strong></div>
         <div class="gym-stat"><span>Height</span><strong id="gym-pct">0%</strong></div>
         <div class="gym-stat"><span>PR</span><strong id="gym-pr">${pr ? pr + " kg" : "-"}</strong></div>
@@ -87,8 +87,9 @@ export function mountGym(container, audio) {
   }
 
   function barPixelY(barY) {
-    const bottomY = 335;
-    const lockoutY = 104;
+    // Realistic overhead lockout height right at full arm extension above the lifter.
+    const bottomY = 330;
+    const lockoutY = 172;
     return bottomY - Math.max(0, Math.min(1.04, barY)) * (bottomY - lockoutY);
   }
 
@@ -215,10 +216,10 @@ export function mountGym(container, audio) {
     ctx.strokeStyle = "#3b4f4a";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(gx, lockY, 18, 335 - lockY, 6);
+    ctx.roundRect(gx, lockY, 18, 330 - lockY, 6);
     ctx.fill();
     ctx.stroke();
-    const fillH = Math.max(0, Math.min(1, state.barY)) * (335 - lockY);
+    const fillH = Math.max(0, Math.min(1, state.barY)) * (330 - lockY);
     ctx.fillStyle =
       state.phase === "won"
         ? "#6ee0b0"
@@ -226,7 +227,7 @@ export function mountGym(container, audio) {
           ? "#e59254"
           : "#7ac6a6";
     ctx.beginPath();
-    ctx.roundRect(gx + 2, 335 - fillH, 14, fillH, 4);
+    ctx.roundRect(gx + 2, 330 - fillH, 14, fillH, 4);
     ctx.fill();
 
     // Countdown progress bar at top of rack
