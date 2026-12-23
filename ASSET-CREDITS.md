@@ -11,7 +11,7 @@ The main retro desk uses Henry Heffernan's original MIT-licensed artwork, person
 | Sunset Walk | [Kilua Boy](https://opengameart.org/content/sunset-walk-ambient-quiet-sweet-loop) | CC0 | Original quiet ambient OGG loop, renamed `sunset-walk.ogg`. |
 | Three.js 0.186.1 | [Three.js contributors](https://github.com/mrdoob/three.js) | MIT | Pinned renderer, GLTFLoader, RoundedBoxGeometry and required utilities. License in `js/vendor/LICENSE`. |
 | Space Grotesk / IBM Plex | Existing self-hosted portfolio fonts | SIL OFL | Original files and licenses in `fonts/`. |
-| BrainTrain / Wazuh screenshots | Vu Luu | Existing project assets | Real project evidence. BrainTrain is labeled as the previously published version; its redesign is not published. |
+| BrainTrain / Wazuh screenshots | Vu Luu | Existing project assets | Real project evidence. BrainTrain screenshots show the live menu, training settings and five-guardian campaign in December 2026. |
 | Legacy furniture pack | [Kenney](https://opengameart.org/content/furniture-kit) | CC0 | Historical OBJ/MTL files retained in `assets/models/`, not requested by the active site. |
 
 The exact source commit, original download hashes, modifications, dimensions and output sizes are recorded in `assets/desk/provenance.json`. The six desk-artwork files total **1,361,990 bytes**. All production files are self-hosted; the site makes no third-party requests for its 3D scene.
