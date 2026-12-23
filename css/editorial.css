@@ -214,3 +214,22 @@ body {
     transform: none !important;
   }
 }
+
+.article .recovery-steps {
+  padding-left: 1.6em;
+  margin-block: 24px;
+  color: var(--text-body);
+  line-height: 1.8;
+}
+.recovery-steps li {
+  padding: 0 0 14px 6px;
+}
+.recovery-steps li::marker {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.role-copy h1 { text-wrap: balance; max-width: 15ch; letter-spacing: -.045em; }
+.role-proof dt { color: #934525; }
+.role-proof a { text-underline-offset: 4px; }
+.role-proof a:hover { color: #934525; }

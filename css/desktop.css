@@ -89,27 +89,6 @@
   border-radius: 2px;
   padding: 6px;
 }
-.desktop-welcome {
-  position: absolute;
-  inset: 25% 0 auto 25%;
-  width: 60%;
-  color: #e0e6d7;
-  text-align: center;
-  pointer-events: none;
-}
-.desktop-monogram {
-  font: 600 clamp(110px, 18vw, 230px) / 1 var(--font-head);
-  letter-spacing: -0.1em;
-  color: #c1d2bd20;
-}
-.desktop-welcome p {
-  font: 500 25px var(--font-head);
-  margin: 22px 0 8px;
-}
-.desktop-welcome small {
-  font-size: 14px;
-  color: #d2dfcc;
-}
 .desktop-windows {
   position: absolute;
   inset: 44px 10px 49px;
@@ -405,13 +384,6 @@
   overflow: auto;
   scrollbar-width: thin;
 }
-.taskbar-note {
-  font-size: 11px;
-  white-space: nowrap;
-  margin-left: auto;
-  padding-inline: 10px;
-  color: #4e6243;
-}
 .start-menu {
   position: absolute;
   bottom: 43px;
@@ -450,9 +422,6 @@
   color: #fffef0;
 }
 @media (max-width: 1000px) {
-  .taskbar-note {
-    display: none;
-  }
   .os-window .timeline-row {
     grid-template-columns: 200px minmax(0, 1fr);
     gap: 28px;
@@ -611,17 +580,6 @@
     min-height: 74px;
     font-size: 12px;
   }
-  .desktop-welcome {
-    left: 30%;
-    width: 65%;
-    top: 32%;
-  }
-  .desktop-welcome p {
-    font-size: 21px;
-  }
-  .desktop-welcome small {
-    font-size: 12px;
-  }
   .taskbar {
     height: 44px;
     gap: 5px;
@@ -724,20 +682,8 @@
 .start-menu a:hover {
   background: #304f47;
 }
-.desktop-welcome p {
-  color: #eff1e5;
-}
 .desktop {
   background: #315860;
-}
-.desktop-monogram {
-  color: #bdd5cd22;
-}
-.desktop-welcome p {
-  color: #f2eddd;
-}
-.desktop-welcome small {
-  color: #d3e1d9;
 }
 .project-purpose {
   font: 500 clamp(21px, 2.1vw, 29px) / 1.4 var(--font-head) !important;
@@ -1112,5 +1058,181 @@
   }
   #badminton .game-intro > span {
     font-size: 11px;
+  }
+}
+
+/* Harbour desktop */
+.desktop[open] {
+  background:
+    linear-gradient(90deg, #10263e88, transparent 25%),
+    url(../images/harbour.webp) center/cover #20445a;
+}
+.desktop-top,
+.taskbar,
+.start-menu,
+.os-window {
+  background: #f0ede1;
+  color: #172f40;
+}
+.desktop-top {
+  font: 600 14px var(--font-head);
+  border-bottom: 1px solid #262e3c;
+}
+.desktop-top button {
+  font-weight: 600;
+  color: #213e50;
+}
+.desktop-icons {
+  inset: 58px auto 59px 18px;
+  gap: clamp(4px, 1.25vh, 15px) 12px;
+  max-width: calc(100% - 30px);
+}
+.desktop-icons :is(button, a) {
+  width: 105px;
+  min-height: 76px;
+  padding: 3px;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.3;
+  text-shadow:
+    0 1px 3px #0a1931,
+    0 0 5px #0a1931;
+  border-radius: 6px;
+}
+.desktop-icons img {
+  width: 46px;
+  height: 46px;
+  background: #ffe0a0;
+  padding: 6px;
+  border: 2px solid #192e38;
+  border-radius: 10px;
+  box-shadow:
+    inset 2px 2px #fff9,
+    inset -2px -2px #18243333;
+  filter: drop-shadow(1px 3px #14263788);
+}
+.desktop-icons :nth-child(2) img,
+.desktop-icons :nth-child(7) img {
+  background: #b4d6ee;
+}
+.desktop-icons :nth-child(3) img,
+.desktop-icons :nth-child(6) img {
+  background: #ffa987;
+}
+.desktop-icons :nth-child(4) img,
+.desktop-icons :nth-child(8) img {
+  background: #a6e3d4;
+}
+.desktop-icons :is(button, a):is(:hover, :focus-visible) {
+  background: #10264194;
+  border-color: #fff8;
+}
+.desk-note {
+  position: absolute;
+  top: 10%;
+  right: 4%;
+  width: 244px;
+  padding: 22px 19px 14px;
+  background: #fff1b8;
+  box-shadow: 2px 6px 8px #10264144;
+  transform: rotate(2deg);
+  color: #263b47;
+}
+.desk-note:before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 34%;
+  width: 32%;
+  height: 23px;
+  background: #eee1c5bd;
+  transform: rotate(-6deg);
+}
+.desk-note strong {
+  font: 600 22px var(--font-head);
+  letter-spacing: -0.04em;
+}
+.desk-note :is(a, button) {
+  width: 100%;
+  display: block;
+  padding: 10px 0;
+  text-align: left;
+  font:
+    500 15px/1.35 Plex,
+    sans-serif;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #9f916655;
+}
+.desk-note :is(a, button):hover {
+  color: #903a22;
+  text-decoration: underline;
+}
+#sydney-clock {
+  margin-left: auto;
+  font: 600 13px var(--font-head);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0 9px;
+}
+.os-window {
+  border-color: #fff #1c3643 #1c3643 #fff;
+  box-shadow: 0 12px 30px #10264144;
+}
+.os-window.is-active .title-bar,
+.start-menu strong {
+  background: #183d4c;
+  color: #fff;
+}
+.window-menu {
+  background: #f0ede1;
+}
+.window-content {
+  background: #fcfbf5;
+}
+.window-buttons button:last-child {
+  background: #ffaf88;
+}
+.taskbar #start-button {
+  background: #f6bc84;
+  color: #152d37;
+}
+.taskbar .task[aria-pressed="true"] {
+  background: #b3d7d2;
+}
+.desktop .window-name {
+  font: 600 14px var(--font-head);
+}
+@media (max-width: 720px), (max-height: 550px) {
+  .desk-note {
+    display: none;
+  }
+  .desktop-icons {
+    inset: 56px 10px 62px;
+    overflow: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    justify-items: center;
+    gap: 14px 0;
+  }
+  .desktop-icons :is(button, a) {
+    width: 100%;
+    max-width: 105px;
+    font-size: 12px;
+    background: #0f243f55;
+  }
+  .desktop-top {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .desktop-top button {
+    padding: 0 3px;
+  }
+  #sydney-clock {
+    font-size: 11px;
+    padding: 0 3px;
   }
 }

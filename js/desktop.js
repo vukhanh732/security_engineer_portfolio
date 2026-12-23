@@ -134,10 +134,20 @@ export function createDesktop({
     changed();
     onWindowClosed?.(name, state());
   }
+  const clock = desktop.querySelector("#sydney-clock");
+  const localTime = new Intl.DateTimeFormat("en-AU", {
+    timeZone: "Australia/Sydney", hour: "numeric", minute: "2-digit",
+  });
+  let clockTimer;
+  function tick() {
+    clock.textContent = localTime.format(new Date());
+    clockTimer = setTimeout(tick, 60000 - Date.now() % 60000);
+  }
   function show() {
     if (!desktop.open) {
       returnFocus = document.activeElement;
       desktop.showModal();
+      tick();
       document.body.classList.add("desktop-open");
       for (const [name, item] of windows)
         onVisibility?.(name, name === active && !item.minimized);
@@ -256,6 +266,7 @@ export function createDesktop({
   }
   function hide({ restore = false, focus = true } = {}) {
     if (restore) for (const name of [...windows.keys()]) close(name);
+    clearTimeout(clockTimer);
     if (desktop.open) desktop.close();
     document.body.classList.remove("desktop-open");
     hideMenu();

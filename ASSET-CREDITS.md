@@ -21,3 +21,6 @@ The office restores the source Background mesh and its baked light/shadows; the 
 The loading/sharing image, `images/office-door-20261031.webp`, is a sharp capture of the actual open office. The previous photogrammetry/HDR study and its artificial weather cycle have been removed from the active implementation. The desktop is an independent retro-inspired interface, with Vu's own content and existing form, games and audio behavior.
 
 Typing samples (`typing-1.mp3` through `typing-3.mp3`) and the low-volume office ambience (`office.ogg`) are self-hosted from the same pinned MIT-licensed Henry Heffernan source repository, 326,800 bytes in total. Original source URLs, SHA-256 hashes and sizes are in `assets/audio/office-provenance.json`; the exact source notice is included at `assets/audio/LICENSE-Henry-Heffernan.txt`. These samples load only after explicit sound activation. The existing CC0 Sunset Walk music remains credited above.
+
+## Sydney studio
+The harbour panorama, checkout illustration and procedural office furnishings are original to this portfolio. The studio preview includes the licensed desk credited above. Desktop icon artwork comes from [Phosphor Icons](https://phosphoricons.com/), recoloured for the desktop, under the [MIT licence](assets/icons/studio/LICENSE).

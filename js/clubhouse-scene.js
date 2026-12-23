@@ -1,16 +1,16 @@
 import * as THREE from "three";
 import { createDragView } from "./drag-view.js?v=20261031-door1";
 import { createDeskInteractions } from "./desk-interactions.js?v=20261031-door1";
-import { buildDesk } from "./clubhouse-objects.js?v=20261220-wall1";
+import { buildDesk } from "./clubhouse-objects.js?v=20261223-studio";
 import {
   buildStudyRoom,
   buildHobbiesRoom,
-} from "./clubhouse-rooms.js?v=20261220-wall1";
+} from "./clubhouse-rooms.js?v=20261223-studio";
 import {
   WAYPOINTS,
   PORTALS,
   planView,
-} from "./study-navigation.mjs?v=20261220-wall1";
+} from "./study-navigation.mjs?v=20261223-studio";
 
 export async function createScene({
   canvas,

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs>
+ <pattern id="bars" width="63" height="64" patternUnits="userSpaceOnUse"><path fill="#203c39" d="M0 0h7v64H0zM11 0h3v64h-3zM19 0h12v64H19zM36 0h5v64h-5zM45 0h2v64h-2zM51 0h8v64h-8z"/></pattern>
+ <pattern id="belt" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="38" height="38" fill="#194841"/><path stroke="#22534b" stroke-width="5" d="M0 0V38"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#belt)"/>
+<g transform="rotate(-8 580 320)" font-family="monospace" fill="#203c39">
+<rect x="353" y="-80" width="540" height="850" fill="#102d2b" opacity=".6"/>
+<rect x="325" y="-80" width="540" height="850" fill="#fff6df"/>
+<text x="595" y="110" text-anchor="middle" font-size="30" font-weight="bold">DECEMBER 2026 / AU</text>
+<path stroke="#203c39" stroke-width="3" stroke-dasharray="10 7" d="M366 145h456M366 350h456"/>
+<g font-size="25"><text x="375" y="207">04 DEC   Customer data</text><text x="375" y="264">08 DEC   Orders paused</text><text x="375" y="321">14 DEC   Sales update</text></g>
+<rect x="370" y="408" width="450" height="74" fill="url(#bars)"/>
+<text x="593" y="532" text-anchor="middle" letter-spacing="9" font-size="20">04 08 14 2026</text></g>
+<g transform="translate(1025 193)"><circle r="130" cy="14" fill="#123932"/><circle r="130" fill="#e87438"/><path d="M-115 58Q-10 120 81 -94A130 130 0 0 1 -115 58" fill="#bb492d"/><path d="M-24 -58Q-53 -140 -167 -131Q-119 -38 -24 -58" fill="#a9c476"/><ellipse cx="13" cy="39" rx="54" ry="33" fill="#fff3cc" transform="rotate(-23)"/></g>
+<g transform="translate(115 480) rotate(23)"><rect x="-157" y="-131" width="307" height="407" fill="#a3c6c1"/><path fill="#548c8d" d="M93 -130h63v406H93z"/><path fill="#ebf4de" d="M-157 -130l65 -103H91l2 103z"/><path fill="#709896" d="M91 -233l65 103H93z"/><text x="-125" y="-20" fill="#133834" font-size="67" font-family="sans-serif" font-weight="bold">MILK</text><path d="M-157 50Q-93 -10 -30 50T93 50V230H-157" fill="#edf1d9"/></g>
+</svg>

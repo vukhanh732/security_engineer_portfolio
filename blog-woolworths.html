@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woolworths and the cost of switching off | Vu Luu</title>
+<meta name="description" content="December 2026 in Australia. What Woolworths disclosed, how containment affected grocery orders, and a practical test for restoring service.">
+<meta name="theme-color" content="#f0f1e9">
+<link rel="canonical" href="https://security-vu.netlify.app/blog-woolworths.html">
+<link rel="icon" href="/favicon.svg?v=20261029-study1" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=20261029-study1" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vu Luu">
+<meta property="og:title" content="Woolworths and the cost of switching off | Vu Luu">
+<meta property="og:description" content="December 2026 in Australia. What Woolworths disclosed, how containment affected grocery orders, and a practical test for restoring service.">
+<meta property="og:url" content="https://security-vu.netlify.app/blog-woolworths.html">
+<meta property="og:image" content="https://security-vu.netlify.app/images/checkout.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Woolworths and the cost of switching off | Vu Luu">
+<meta name="twitter:description" content="December 2026 in Australia. What Woolworths disclosed, how containment affected grocery orders, and a practical test for restoring service.">
+<meta name="twitter:image" content="https://security-vu.netlify.app/images/checkout.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/editorial.css">
+</head>
+<body class="page-rose">
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="ambient-cursor-glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="index.html" class="nav-logo">Vu Luu<span>.</span></a>
+  <nav class="nav-links">
+    <a href="index.html#about" class="nav-link">About</a>
+    <a href="index.html#skills" class="nav-link">Skills</a>
+    <a href="index.html#experience" class="nav-link">Experience</a>
+    <a href="index.html#projects" class="nav-link">Projects</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="study-notes.html" class="nav-link">Notes</a>
+    <a href="index.html#contact" class="nav-link">Contact</a>
+    <a href="resume.pdf" download class="btn-resume">Resume</a>
+  </nav>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <nav class="mobile-panel">
+    <a href="index.html#about" class="mobile-link">About</a>
+    <a href="index.html#skills" class="mobile-link">Skills</a>
+    <a href="index.html#experience" class="mobile-link">Experience</a>
+    <a href="index.html#projects" class="mobile-link">Projects</a>
+    <a href="blog.html" class="mobile-link">Blog</a>
+    <a href="study-notes.html" class="mobile-link">Notes</a>
+    <a href="index.html#contact" class="mobile-link">Contact</a>
+    <a href="resume.pdf" download class="mobile-resume">Download Resume</a>
+  </nav>
+</header>
+
+<main id="main-content">
+<article class="article">
+  <a href="blog.html" class="article-back">← Security case studies</a>
+  <div class="article-eyebrow">AUSTRALIA / INCIDENT RESPONSE · 23 DEC 2026</div>
+  <h1 class="article-title">Woolworths and the cost of switching off</h1>
+  <p>Imagine buying the last carton of milk online. The checkout accepts payment, but the stock count is a day old and the store never receives your order. Is the service back?</p>
+  <p>That’s the recovery test I’d use after reading Woolworths’ December disclosures. The carton is hypothetical. The cancelled orders and gaps on shelves were real, as the <a class="inline-link" href="https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/16-december-asx-announcement.pdf">CEO’s letter to customers</a> describes.</p>
+  <img src="images/checkout.svg" width="1200" height="630" style="display:block;width:100%;height:auto;margin-top:28px;border-radius:8px" alt="December timeline from customer data access to interrupted orders and a reported sales impact">
+  <h2>How the impact changed</h2>
+  <p><a class="inline-link" href="https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/3163316.pdf">4 December</a> · Woolworths reported unauthorised access to its customer database. Information included contact details, dates of birth and Everyday Rewards card numbers. The company restricted access to the rewards app and website. Customers could still order groceries online.</p>
+  <p><a class="inline-link" href="https://announcements.asx.com.au/asxpdf/20261208/pdf/077ly3k78h6261.pdf">8 December</a> · Woolworths disclosed a further incident. It took online shopping and rewards services offline across several brands in Australia and New Zealand. Stores remained open.</p>
+  <p><a class="inline-link" href="https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/14-12-16-ASX-Announcement.pdf">14 December</a> · Woolworths described disruption at distribution centres and stores. It estimated the impact on group sales from 8 to 13 December at about A$180 million. That figure measures sales over six days. It doesn’t tell us the total cost of recovery.</p>
+  <p>Those statements describe the response. They don’t establish how the attackers got in or whether the two incidents shared an entry point.</p>
+  <h2>What I’d check before reopening</h2>
+  <p>I’d start with one store and one test order. The following is a proposed exercise for a retailer, based on public information. I haven’t worked on Woolworths’ systems.</p>
+  <ol class="recovery-steps">
+    <li><strong>Check who can reconnect.</strong> Review service accounts, replace exposed credentials and confirm that each system can reach only the services it needs. Verify that the monitoring team can see the test activity.</li>
+    <li><strong>Trace one order.</strong> Reserve the carton, confirm the stock count changes once and check the store receives a single picking request. Match the payment record to the same order ID.</li>
+    <li><strong>Interrupt the handover.</strong> In a test environment, delay the store’s acknowledgement and retry the request. A second charge or a duplicate picking slip would stop the rollout.</li>
+    <li><strong>Reconcile the backlog.</strong> Compare pending payments with cancelled and fulfilled orders before releasing queued work. Give support staff a way to see which customers still need a refund.</li>
+  </ol>
+  <h2>Another Australian incident, a different recovery problem</h2>
+  <p><a class="inline-link" href="https://auspost.com.au/cybersecurityincident">Australia Post’s December updates</a> describe a separate incident involving customer and staff information. Even after securing the affected systems, Australia Post had to respond to reports of data being offered for sale. It obtained interim court orders and warned that the information could still circulate.</p>
+  <p>That distinction matters at the help desk. A customer might call because an order has vanished, or because a convincing message asks for a redelivery fee. I’d give the team two clear procedures. One traces an order through trusted records. The other helps a caller verify a message independently, without relying on personal details that may already be exposed.</p>
+  <div class="article-summary"><strong>My release criterion</strong> · A customer can place, cancel and reconcile an order, and a support agent can explain exactly what happened to it.</div>
+  <a href="index.html#writing" class="article-back">← Vu’s notebook</a>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="footer-copy">© 2026 Vu Luu. Built from scratch, deployed on Netlify.</div>
+  <div class="footer-links">
+    <a href="mailto:vukhanhluu@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/vukhanhluu">LinkedIn</a>
+    <a href="https://github.com/vukhanh732">GitHub</a>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

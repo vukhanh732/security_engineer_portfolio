@@ -51,11 +51,15 @@ export async function buildDesk(manager, anisotropy = 8) {
       group.add(gltf.scene);
     }),
   );
+  const harbour = await textures.loadAsync("images/harbour.webp");
+  harbour.colorSpace = THREE.SRGBColorSpace;
+  group.userData.harbour = harbour;
   const screen = document.createElement("canvas");
   screen.width = 1024;
   screen.height = 768;
   const ctx = screen.getContext("2d");
-  ctx.fillStyle = "#4c7771";
+  ctx.drawImage(harbour.image, 0, 0, 1024, 768);
+  ctx.fillStyle = "#10264155";
   ctx.fillRect(0, 0, 1024, 768);
   ctx.fillStyle = "#f8f7ea";
   ctx.font = "bold 42px sans-serif";

@@ -520,6 +520,154 @@ function doorway(
   };
 }
 
+// The skyline is the same original artwork as the desktop wallpaper.
+// Batch the furnishings with their wall so the orbit cutaway stays clear.
+function furnishStudy(wall, b, harbour, floorY) {
+  const { box, mat } = b;
+  const {
+    walnut: wood,
+    dark: ink,
+    brass,
+    trim: paper,
+    teal,
+    copper,
+    oak,
+  } = COLORS;
+  const palette = [teal, copper, paper, brass, ink, "#7b8f8a"];
+  function round(x, y, z, r, h, c, top = r) {
+    const mesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(top, r, h, 32),
+      mat(c),
+    );
+    mesh.position.set(x, y, z);
+    wall.add(mesh);
+    return mesh;
+  }
+  function disc(x, y, z, r, h, c) {
+    round(x, y, z, r, h, c).rotation.x = Math.PI / 2;
+  }
+  function books(x, y, count) {
+    for (let i = 0; i < count; i++) {
+      const h = 0.52 + ((i * 5) % 7) * 0.055;
+      const left = x + 0.174 * i;
+      box(0.168, h, 0.45, left, y + h / 2, -3.63, palette[i % 6]);
+      for (const dy of [0.09, h - 0.12])
+        box(0.14, 0.033, 0.01, left, y + dy, -3.4, paper);
+    }
+  }
+  // Recessed window, sash, blinds and a deep sill
+  const view = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.2, 3.25),
+    new THREE.MeshBasicMaterial({ map: harbour }),
+  );
+  view.position.set(0.15, 1.25, -4.04);
+  wall.add(view);
+  for (const x of [-2.45, 2.75, -0.7, 1.04])
+    box(0.09, 3.36, 0.14, x, 1.25, -3.95, ink);
+  for (const y of [-0.38, 2.88, 2.06])
+    box(5.3, 0.09, 0.15, 0.15, y, -3.94, ink);
+  box(5.65, 0.15, 0.63, 0.15, -0.46, -3.75, wood);
+  for (let i = 0; i < 6; i++)
+    box(5.38, 0.058, 0.18, 0.15, 2.94 - i * 0.105, -3.8, oak).rotation.x = 0.25;
+  for (const x of [-1.96, 2.25]) box(0.032, 0.66, 0.04, x, 2.67, -3.7, wood);
+  box(0.019, 1.7, 0.02, 2.77, 2.04, -3.7, wood);
+  round(2.77, 1.18, -3.7, 0.05, 0.12, brass);
+  pottedPlant(b, wall, -1.94, -0.385, -3.72);
+  books(1.66, -0.385, 5);
+
+  // Drawer cabinet with inset label holders
+  const cx = -3.96;
+  shadow(wall, cx, -3, 4, 3, floorY + 0.025);
+  box(2.1, 2.28, 1.3, cx, -1.78, -3.33, ink);
+  box(2.22, 0.12, 1.4, cx, -0.58, -3.33, wood);
+  for (let i = 0; i < 4; i++) {
+    const y = -2.62 + i * 0.55;
+    box(2.02, 0.515, 0.09, cx, y, -2.65, teal);
+    box(0.56, 0.21, 0.05, cx, y, -2.58, brass);
+    box(0.45, 0.12, 0.06, cx, y, -2.57, paper);
+    box(0.37, 0.04, 0.11, cx, y - 0.135, -2.53, ink);
+  }
+  // Paper feed, scanner lid and printer controls
+  box(1.6, 0.55, 0.96, cx, -0.235, -3.23, paper);
+  box(1.49, 0.08, 0.86, cx, 0.08, -3.23, ink);
+  box(1.16, 0.22, 0.04, cx, -0.3, -2.74, ink);
+  box(1, 0.025, 0.56, cx, -0.37, -2.49, paper);
+  box(0.3, 0.072, 0.03, cx + 0.52, -0.079, -2.74, teal);
+  // Wall clock
+  disc(cx, 1.76, -3.96, 0.75, 0.19, ink);
+  disc(cx, 1.76, -3.85, 0.68, 0.04, paper);
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI) / 6;
+    box(
+      0.035,
+      0.113,
+      0.02,
+      cx + 0.56 * Math.sin(a),
+      1.76 + 0.56 * Math.cos(a),
+      -3.82,
+      ink,
+    ).rotation.z = -a;
+  }
+  box(0.045, 0.55, 0.03, cx + 0.234, 1.9, -3.8, ink).rotation.z = -1.03;
+  box(0.055, 0.37, 0.03, cx - 0.137, 1.88, -3.78, ink).rotation.z = 0.83;
+  disc(cx, 1.76, -3.74, 0.075, 0.05, copper);
+
+  // Pinboard links to the incident notebook
+  box(3.46, 2.12, 0.16, 4.99, 0.67, -3.975, wood);
+  const board = box(3.28, 1.94, 0.055, 4.99, 0.67, -3.88, "#b78455");
+  board.userData.interaction = {
+    type: "app",
+    destination: "writing",
+    label: "Open the notebook",
+  };
+  for (const [x, y, c, a] of [
+    [3.92, 0.98, paper, 0.08],
+    [4.83, 0.77, "#ffe29a", -0.08],
+    [5.91, 1.06, paper, -0.12],
+    [5.62, 0.16, "#a2c8ba", 0.07],
+    [4.14, 0.05, "#ffac78", -0.11],
+  ]) {
+    const note = box(0.74, 0.78, 0.025, x, y, -3.82, c);
+    note.rotation.z = a;
+    note.userData.interaction = board.userData.interaction;
+    for (let j = 0; j < 4; j++)
+      box(
+        j === 3 ? 0.26 : 0.5,
+        0.027,
+        0.015,
+        x,
+        y + 0.14 - j * 0.11,
+        -3.799,
+        j === 0 ? teal : wood,
+      ).rotation.z = a;
+    disc(x, y + 0.32, -3.78, 0.055, 0.07, copper);
+  }
+  // Shelf with manuals, a compact speaker and a film camera
+  box(3.9, 0.12, 0.82, 5, 2.08, -3.65, wood);
+  for (const x of [3.51, 6.47]) box(0.09, 0.39, 0.35, x, 1.86, -3.86, ink);
+  books(3.31, 2.14, 7);
+  box(0.92, 0.53, 0.45, 5.23, 2.405, -3.62, ink);
+  box(0.92, 0.1, 0.45, 5.23, 2.66, -3.62, paper);
+  box(0.34, 0.12, 0.24, 5.23, 2.76, -3.6, ink);
+  disc(5.23, 2.41, -3.34, 0.23, 0.22, wood);
+  disc(5.23, 2.41, -3.21, 0.17, 0.07, ink);
+  box(0.64, 0.92, 0.55, 6.36, 2.6, -3.6, wood);
+  disc(6.36, 2.46, -3.3, 0.22, 0.08, ink);
+  disc(6.36, 2.87, -3.3, 0.107, 0.08, ink);
+  disc(6.36, 2.46, -3.24, 0.084, 0.05, oak);
+  // Reading light beside the desk
+  shadow(wall, -3.23, -1.63, 1.9, 1.62, floorY + 0.035);
+  round(-3.23, -2.89, -1.63, 0.56, 0.15, ink);
+  round(-3.23, -0.69, -1.63, 0.044, 4.28, brass);
+  round(-3.23, 1.25, -1.63, 0.64, 0.73, "#da6a34", 0.34);
+  round(-3.23, 1.68, -1.63, 0.11, 0.16, ink);
+  const bulb = round(-3.23, 0.88, -1.63, 0.6, 0.033, paper);
+  bulb.material = new THREE.MeshBasicMaterial({ color: "#fff6c2" });
+  const pool = new THREE.PointLight("#ffb767", 5, 4);
+  pool.position.set(-3.23, 0.71, -1.63);
+  wall.add(pool);
+  batchStatic(wall);
+}
 export function buildStudyRoom(desk) {
   // Architectural back-right corner walls ground the studio desk, with the
   // walnut Hobbies door set cleanly flush into the right wall (zero floating!).
@@ -535,6 +683,8 @@ export function buildStudyRoom(desk) {
   const bb = builder(backWall);
   bb.box(19.64, wallH, 0.24, -2.18, floorY + wallH / 2, -4.2, "#d0cfc8", backWall, 0.94);
   bb.box(19.4, 0.2, 0.04, -2.3, floorY + 0.1, -4.06, "#e3e0d6", backWall, 0.88);
+
+  furnishStudy(backWall, bb, desk.userData.harbour, floorY);
 
   // Right architectural studio wall (x = 7.52) with clean cutout z: -0.90 .. +1.30
   const rightWall = new THREE.Group();
@@ -582,6 +732,59 @@ export function buildStudyRoom(desk) {
   rightWall.add(spill);
   travel(spill, "hobbies", "Explore my hobbies");
 
+  // Layer the woven rug over the baked shadows of the desk and chair.
+  const weave = document.createElement("canvas");
+  weave.width = 1024;
+  weave.height = 768;
+  const g = weave.getContext("2d");
+  g.fillStyle = "#7399a0";
+  g.fillRect(0, 0, 1024, 768);
+  for (let i = 0; i < 3; i++) {
+    const offset = [17, 29, 72][i];
+    g.strokeStyle = i === 1 ? "#e39a70" : "#ffe1b9";
+    g.lineWidth = i === 1 ? 9 : 4;
+    g.strokeRect(offset, offset, 1024 - offset * 2, 768 - offset * 2);
+  }
+  g.strokeStyle = "#ffe2ba";
+  g.lineWidth = 5;
+  for (let x = 64; x < 1024; x += 32)
+    for (const y of [51, 717]) {
+      g.beginPath();
+      g.moveTo(x - 11, y);
+      g.lineTo(x, y + 9);
+      g.lineTo(x + 11, y);
+      g.lineTo(x, y - 9);
+      g.closePath();
+      g.stroke();
+    }
+  for (let y = 0; y < 768; y += 5) {
+    g.fillStyle = "#15373715";
+    g.fillRect(0, y, 1024, 2);
+  }
+  const rugMap = new THREE.CanvasTexture(weave);
+  rugMap.colorSpace = THREE.SRGBColorSpace;
+  rugMap.anisotropy = 4;
+  const rug = new THREE.Mesh(
+    new THREE.PlaneGeometry(8.3, 6.1),
+    new THREE.MeshBasicMaterial({
+      map: rugMap,
+      transparent: true,
+      opacity: 0.54,
+      depthWrite: false,
+    }),
+  );
+  rug.position.set(-0.41, floorY + 0.009, 1.38);
+  rug.rotation.x = -Math.PI / 2;
+  root.add(rug);
+  // A framed sports print points towards the hobbies loft.
+  rb.box(0.11, 2.01, 1.51, 7.32, 1.1, -2.53, COLORS.walnut);
+  const print = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.35, 1.84),
+    new THREE.MeshBasicMaterial({ map: makeCourtArtTexture() }),
+  );
+  print.rotation.y = -Math.PI / 2;
+  print.position.set(7.25, 1.1, -2.53);
+  rightWall.add(print);
   desk.add(root);
   desk.userData.portal = root.userData.portal;
   desk.userData.cutaways = [

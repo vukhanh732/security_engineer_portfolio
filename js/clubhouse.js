@@ -1,6 +1,6 @@
 import { createAudio } from "./clubhouse-audio.js?v=20261031-door1";
 import { createOfficeIntro } from "./office-intro.js?v=20261031-door1";
-import { createDesktop } from "./desktop.js?v=20261220-wall1";
+import { createDesktop } from "./desktop.js?v=20261223-studio";
 const $ = (selector) => document.querySelector(selector),
   body = document.body;
 const audio = createAudio();
@@ -371,7 +371,7 @@ async function loadScene() {
   scenePromise = (async () => {
     try {
       const { createScene } = await import(
-        "./clubhouse-scene.js?v=20261220-wall1"
+        "./clubhouse-scene.js?v=20261223-studio"
       );
       scene = await createScene({
         canvas: $("#world-canvas"),

@@ -6,7 +6,8 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="preload" href="images/office-door-20261220.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="images/studio.webp" media="(min-width:768px)" as="image" fetchpriority="high" />
+    <link rel="preload" href="images/studio-small.webp" media="(max-width:767px)" as="image" fetchpriority="high" />
     <title>Vu Luu | Software, IT support and security in Sydney</title>
     <meta
       name="description"
@@ -24,6 +25,7 @@
     <link
       rel="preload"
       href="fonts/space-grotesk-latin.woff2"
+      media="(min-width: 768px)"
       as="font"
       type="font/woff2"
       crossorigin
@@ -46,7 +48,7 @@
     <meta property="og:url" content="https://security-vu.netlify.app/" />
     <meta
       property="og:image"
-      content="https://security-vu.netlify.app/images/office-door-20261220.webp"
+      content="https://security-vu.netlify.app/images/studio.webp"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Vu Luu | Software, IT support and security in Sydney" />
@@ -56,11 +58,12 @@
     />
     <meta
       name="twitter:image"
-      content="https://security-vu.netlify.app/images/office-door-20261220.webp"
+      content="https://security-vu.netlify.app/images/studio.webp"
     />
     <link rel="stylesheet" href="css/clubhouse.css?v=20261031-door1" />
-    <link rel="stylesheet" media="(min-width: 768px)" onload="this.media='all'" href="css/desktop.css?v=20261101-projects1" />
-    <link rel="stylesheet" href="css/projects.css?v=20261101-projects1" />
+    <link rel="stylesheet" media="(min-width: 768px)" onload="this.media='all'" href="css/desktop.css?v=20261223-studio" />
+    <link rel="stylesheet" media="(min-width: 768px)" onload="this.media='all'" href="css/projects.css?v=20261101-projects1" />
+    <noscript><link rel="stylesheet" href="css/projects.css?v=20261101-projects1" /></noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -91,7 +94,9 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="css/entry.css?v=20261220-skim2" />
+    <link rel="stylesheet" href="css/entry.css?v=20261223-studio" />
+    <link rel="stylesheet" media="(min-width: 768px)" onload="this.media='all'" href="css/studio-panels.css" />
+    <noscript><link rel="stylesheet" href="css/studio-panels.css" /></noscript>
   </head>
   <body class="clubhouse-home">
     <script>if (matchMedia("(max-width: 767px)").matches) document.body.classList.add("simple-view");</script>
@@ -111,7 +116,7 @@
       >
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#projects">Projects</a><a href="#experience">Experience</a
-        ><a href="#about">About</a><a href="#play">Play</a
+        ><a href="#about">About</a><a class="notebook-nav" href="#writing">Notebook</a><a href="#play">Play</a
         ><a href="#contact">Contact</a
         ><a class="resume-link" href="resume.pdf" target="_blank" rel="noopener"
           >Résumé ↗</a
@@ -130,8 +135,8 @@
               data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7
             " />
           <img
-            src="images/office-door-20261220.webp"
-            alt="A retro computer desk with soft shadows beside a slightly ajar doorway glowing warmly into the hobbies loft"
+            src="images/studio.webp"
+            alt="A retro computer, reading lamp and pinboard by a window overlooking Sydney Harbour"
             width="1440"
             height="900"
             fetchpriority="high"
@@ -140,7 +145,7 @@
           class="world-canvas"
           id="world-canvas"
           tabindex="0"
-          aria-label="Vu's office. Hold and drag to orbit the desk, or to rotate a picked-up object. Scroll to zoom. Click the computer, drawer, cup, book, plant or hobbies door. Room options offers keyboard controls. Escape puts an object back."
+          aria-label="Vu's office. Hold and drag to orbit the desk, or to rotate a picked-up object. Scroll to zoom. Click the computer, pinboard, drawer, cup, book, plant or hobbies door. Room options offers keyboard controls. Escape puts an object back."
         ></canvas>
         <div
           class="activity-markers"
@@ -169,21 +174,22 @@
           Loading the desk…
         </div>
         <div class="room-heading">
-          <div class="folio-label">Vu Luu &nbsp; / &nbsp; Sydney, AU</div>
+          <div class="folio-label">Sydney, Australia</div>
           <h1 class="opening-title"><span class="role-title">IT support <em>&amp;</em><br>endpoint security<span class="terminal" aria-hidden="true"></span></span></h1>
           <h1 id="place-name">Hi, I'm Vu Luu.</h1>
           <p id="room-description" hidden>
             Software developer in Sydney. Make yourself at home.
           </p>
-          <p class="intro-copy">I built <strong>Fielddesk</strong> to show who has a laptop and whether the latest patch actually worked.</p>
-          <div class="qualifications">UNSW Computer Science <b>·</b> Security+ <b>·</b> ISC2 CC</div>
+          <p class="intro-copy">I build tools for IT teams in Sydney. In <strong>Fielddesk</strong>, you can trace a laptop from handover to its last verified patch.</p>
+          <div class="qualifications">UNSW Computer Science <b>·</b> Security+ <b>·</b> ISC2&nbsp;CC</div>
           <div id="office-entry" class="office-entry">
-            <a class="view-work" href="fielddesk.html">View case study →</a>
+            <a class="view-work" href="fielddesk.html">Case study →</a>
             <button class="button button-primary" data-enter="sound">
               Enter office ↗
             </button>
           </div>
         </div>
+        <a class="computer-shortcut" href="#computer">Open computer ↗</a>
         <a class="featured-work" href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener">
             <img src="assets/icons/folder.svg" width="32" height="32" alt="" />
             <span><small>Interactive demo</small><strong>Try Fielddesk ↗</strong></span>
@@ -312,20 +318,21 @@
     </p>
     <main id="main-content" class="portfolio-content" tabindex="-1">
       <div class="static-welcome">
-        <div class="folio-label">Vu Luu &nbsp; / &nbsp; Sydney, AU</div><h1><span class="role-title">IT support <em>&amp;</em><br>endpoint security<span class="terminal" aria-hidden="true"></span></span></h1>
-        <p>I built <strong>Fielddesk</strong> to show who has a laptop and whether the latest patch actually worked.</p>
-          <div class="qualifications">UNSW Computer Science <b>·</b> Security+ <b>·</b> ISC2 CC</div>
+        <div class="folio-label">Sydney, Australia</div><h1><span class="role-title">IT support <em>&amp;</em><br>endpoint security<span class="terminal" aria-hidden="true"></span></span></h1>
+        <p>I build tools for IT teams in Sydney. In <strong>Fielddesk</strong>, you can trace a laptop from handover to its last verified patch.</p>
+          <div class="qualifications">UNSW Computer Science <b>·</b> Security+ <b>·</b> ISC2&nbsp;CC</div>
         <div class="mobile-actions">
-          <a class="view-work" href="fielddesk.html">View case study →</a>
+          <a class="view-work" href="fielddesk.html">Case study →</a>
           <button id="mobile-enter" class="button button-primary mobile-office-entry">Enter office ↗</button>
         </div>
-        <a class="mobile-feature" href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener">Try the Fielddesk demo ↗</a>
-        <img fetchpriority="high" class="mobile-desk" src="images/office-door-20261220.webp" width="1440" height="900" alt="My interactive office with a vintage computer, notebook and a door to my hobbies" />
+        <a class="mobile-feature" href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener">Live demo ↗</a>
+        <a class="mobile-feature" href="#writing">Security notebook</a>
+        <img fetchpriority="high" class="mobile-desk" src="images/studio-small.webp" width="640" height="400" alt="My interactive office with a vintage computer, notebook and a door to my hobbies" />
       </div>
       <section id="projects" class="portfolio-section">
         <h2>Projects</h2>
         <p class="section-intro">
-          Explore the demos, source code and decisions behind each build.
+          Start with a laptop handover in Fielddesk, investigate an alert in SentryNode or play a round of BrainTrain.
         </p>
         <div class="project-browser">
           <nav class="project-folders" aria-label="Project folders">
@@ -377,7 +384,7 @@
               </header>
               <figure class="project-cover">
                 <a href="https://fielddesk-vu.onrender.com/#about" target="_blank" rel="noopener">
-                  <img loading="lazy" fetchpriority="low" src="images/fielddesk-tools.png" width="1440" height="900" alt="Open the Fielddesk walkthrough for laptop SB-LT-014 and its linked update ticket" />
+                  <img loading="lazy" fetchpriority="low" src="images/fielddesk-tools.png" srcset="images/fielddesk-tools.webp 960w, images/fielddesk-tools.png 1440w" sizes="(max-width: 767px) 92vw, 100vw" width="1440" height="900" alt="Open the Fielddesk walkthrough for laptop SB-LT-014 and its linked update ticket" />
                 </a>
                 <figcaption>Simulated records. The demo can take a moment to wake up.</figcaption>
               </figure>
@@ -388,7 +395,7 @@
                 <div><dt>How I tested it</dt><dd>I used Playwright to follow one laptop across both workspaces and confirm that closing the case updates the device record. Other browser tests cover permissions, conflicting edits and keyboard navigation.</dd></div>
               </dl>
               <figure class="project-cover">
-                <a href="images/fielddesk-case.png" target="_blank" rel="noopener"><img src="images/fielddesk-case.png" width="1440" height="900" loading="lazy" alt="Security case EG-1042 comparing the original inventory with the verification sample" /></a>
+                <a href="images/fielddesk-case.png" target="_blank" rel="noopener"><img src="images/fielddesk-case.png" srcset="images/fielddesk-case.webp 960w, images/fielddesk-case.png 1440w" sizes="(max-width: 767px) 92vw, 100vw" width="1440" height="900" loading="lazy" alt="Security case EG-1042 comparing the original inventory with the verification sample" /></a>
                 <figcaption>EG-1042 / Reviewing a software update before closing the case.</figcaption>
               </figure>
             </article>
@@ -684,7 +691,7 @@
       <section id="experience" class="portfolio-section">
         <h2>Experience</h2>
         <p class="section-intro">
-          Software, security, and the work of making things run.
+          I started by automating help desk tasks, then supported around 100 people in Sydney. Today I write tools for security teams.
         </p>
         <div class="timeline">
           <div class="timeline-row">
@@ -699,15 +706,13 @@
             </div>
             <ul class="timeline-list">
               <li>
-                Builds and containerises Python and PowerShell security
-                automation tooling
+                I write Python and PowerShell scripts for security tasks and package the tools in containers.
               </li>
               <li>
-                Delivers automation projects end to end, translating engineering
-                and operations requirements into working tools
+                I work with engineers and operations staff to decide which manual steps to automate and how to check the results.
               </li>
               <li>
-                Writes incident response runbooks and technical documentation
+                I document how to run the tools and write procedures for responding to incidents.
               </li>
             </ul>
           </div>
@@ -721,17 +726,13 @@
             </div>
             <ul class="timeline-list">
               <li>
-                L1/L2 support for ~100 users,
-                <strong>80% first-contact resolution rate</strong>
+                I handled L1 and L2 support for around 100 people and <strong>resolved 80% of requests on first contact.</strong>
               </li>
               <li>
-                Administered Microsoft identity and endpoint controls across
-                Active Directory, Entra ID, Intune, Conditional Access, and
-                Defender
+                I managed accounts and access in Active Directory and Entra ID, applied Conditional Access policies and looked after devices with Intune and Defender.
               </li>
               <li>
-                Ran phishing simulations and security training, reducing repeat
-                incidents
+                I ran phishing simulations and trained staff to recognise suspicious messages.
               </li>
             </ul>
           </div>
@@ -745,17 +746,13 @@
             </div>
             <ul class="timeline-list">
               <li>
-                Automated help desk workflows using Python and PowerShell,
-                <strong>cutting average resolution time by 15%</strong>
+                I automated help desk tasks with Python and PowerShell, <strong>cutting average resolution time by 15%.</strong>
               </li>
               <li>
-                Monitored authentication and security event logs, identified
-                anomalous login patterns, and reported findings with
-                recommendations
+                I reviewed sign-in logs, flagged unusual patterns and recommended follow-up checks.
               </li>
               <li>
-                Embedded security validation checks into internal web
-                applications, catching misconfigurations before production
+                I added checks to internal web applications to catch configuration mistakes before release.
               </li>
             </ul>
           </div>
@@ -772,60 +769,49 @@
         <a href="resume.html" class="text-link">Read the full résumé ↗</a>
       </section>
       <section id="about" class="portfolio-section">
-        <h2>Hi, I'm Vu.</h2>
-        <p class="section-intro">
-          I work across software development, IT support and endpoint security.
-        </p>
-        <p>
-          I studied Computer Science at UNSW Sydney, specialising in Security Engineering. At Cybercore Solutions I write Python and PowerShell tools to automate security tasks.
-        </p>
-        <p>
-          I built <a href="fielddesk.html">Fielddesk</a> to connect a technician’s handover record with an analyst’s patch check. The same asset tag links both views. A software version alone can be misleading, so the check also considers when the inventory was collected.
-        </p>
-        <h3>File tools for support teams</h3>
-        <p>
-          I adapted <a href="https://github.com/jellykitsite/jellykitsite.github.io">JellyKit’s</a> drag-and-drop workflow for the files a technician works with. Drop in a spreadsheet to find duplicate asset IDs, check the age of a JSON inventory, or pull errors from a log. Fielddesk recommends checks based on the file and runs them in the browser without uploading it. <a href="https://fielddesk-vu.onrender.com/tools" target="_blank" rel="noopener">Try the file tools ↗</a>
-        </p>
-        <div id="skills" class="personal-note">
-          <h3>What I work with</h3>
-          <p>
-            Python, TypeScript, Next.js, FastAPI, PostgreSQL, and Supabase for
-            building products. Wazuh, Elasticsearch, and Redis for detection.
-            Entra ID, Intune, Docker, GitHub Actions, and OWASP ZAP for securing
-            platforms and delivery.
-          </p>
+        <div class="profile-intro">
+          <div>
+            <h2>Hi, I’m Vu Luu.</h2>
+            <p class="section-intro">I’m a software developer in Sydney. Working on a help desk taught me how much time you can lose chasing one missing detail.</p>
+            <p>Take a laptop with an overdue patch. Who has it? When did it last report in? Can we close the ticket? I built <a href="fielddesk.html">Fielddesk</a> so a technician and a security analyst can answer those questions from the same device record.</p>
+          </div>
+          <figure><img src="images/studio-small.webp" width="640" height="400" loading="lazy" alt="My virtual office with a harbour view and a vintage PC"><figcaption>Sydney, Australia · My virtual office</figcaption></figure>
         </div>
-        <div class="personal-note">
-          <h3>Outside the day job</h3>
-          <p>
-            CTF competitions keep my offensive tooling and defensive mental
-            models current. At the UNSW Computer Science Society, I led a small
-            hackathon team from idea to working prototype under a tight
-            deadline.
-          </p>
+        <div class="profile-grid">
+          <div>
+            <h3>From support to software</h3>
+            <p>I studied Computer Science at UNSW Sydney and specialised in Security Engineering. At Cybercore Solutions I write Python and PowerShell tools and the instructions people need to use them during an incident.</p>
+            <p>Sometimes a small tool is enough. I adapted <a href="https://github.com/jellykitsite/jellykitsite.github.io">JellyKit’s</a> drag-and-drop idea for technicians. Drop in an inventory file to find duplicate asset IDs or stale records. The file stays in your browser.</p>
+            <a href="https://fielddesk-vu.onrender.com/tools" class="text-link" target="_blank" rel="noopener">Try the file tools ↗</a>
+          </div>
+          <div id="skills">
+            <h3>Tools I use</h3>
+            <dl class="tool-list">
+              <dt>Support &amp; identity</dt><dd>Entra ID, Intune, Microsoft Defender, PowerShell</dd>
+              <dt>Web applications</dt><dd>Python, TypeScript, Next.js, FastAPI, PostgreSQL, Supabase</dd>
+              <dt>Detection &amp; delivery</dt><dd>Wazuh, Elasticsearch, Redis, Docker, GitHub Actions, OWASP ZAP</dd>
+            </dl>
+          </div>
         </div>
-        <div class="personal-note">
-          <h3>Off the clock</h3>
-          <p>
-            Game making, badminton, poker, and fitness. I like building small
-            interactive games in the browser, from BrainTrain.space to the
-            typing arcade cabinet next door. Step through the doorway behind
-            the desk to look around or try a run.
-          </p>
-        </div>
-        <p><a href="#play" class="text-link">Pick a game ↗</a></p>
-        <p>
-          <a href="#writing" class="text-link">Writing &amp; study notes ↗</a>
-        </p>
+        <h3>After hours</h3>
+        <p>At UNSW I led a hackathon team from a rough idea to a working prototype. I still like building things on a short clock, especially browser games. I also play badminton and poker, train at the gym and take part in capture the flag competitions.</p>
+        <p>There’s a little of each hobby behind the office door. Try the typing arcade if you have a minute.</p>
+        <div class="profile-links"><a href="#play">Pick a game</a><a href="#writing">Read my notebook</a><a href="#contact">Get in touch</a></div>
       </section>
       <section id="writing" class="portfolio-section">
-        <h2>From the notebook.</h2>
-        <p class="section-intro">Incident write-ups and things I'm learning.</p>
+        <h2>Security notebook</h2>
+        <p class="section-intro">I follow real incidents from the first public report to the decisions a support or security team would have to make.</p>
+        <article class="incident-feature">
+          <img src="images/checkout.svg" width="1200" height="630" loading="lazy" alt="Grocery receipt marking the December incident timeline">
+          <div><time datetime="2026-12-23">23 December 2026</time>
+          <h3>Woolworths and the cost of switching off</h3>
+          <p>When is it safe to take grocery orders again? I’d start with one store and one carton of milk.</p>
+          <a class="text-link" href="blog-woolworths.html">Read the case study ↗</a></div>
+        </article>
         <article class="project-entry">
           <h3>The gym waitlist incident</h3>
           <p>
-            An AI agent found the wrong shortcut. A closer look at access
-            control, authorisation, and reversible system design.
+            An AI agent skipped the queue. Where should the booking system have stopped it?
           </p>
           <a class="text-link" href="blog-ai-gym-waitlist.html"
             >Read the write-up ↗</a
@@ -833,14 +819,14 @@
         </article>
         <article class="project-entry">
           <h3>Log4Shell</h3>
-          <p>How a logging call became a global incident.</p>
+          <p>How a routine logging call put Java applications at risk, and which signals defenders could watch for.</p>
           <a class="text-link" href="blog-log4shell.html"
             >Read the write-up ↗</a
           >
         </article>
         <article class="project-entry">
           <h3>MOVEit</h3>
-          <p>A SQL injection and the risk of concentrated data.</p>
+          <p>Why a single file transfer service exposed data from so many organisations.</p>
           <a class="text-link" href="blog-moveit.html">Read the write-up ↗</a>
         </article>
         <p>
@@ -850,7 +836,7 @@
       </section>
       <section id="contact" class="portfolio-section">
         <h2>Say hello.</h2>
-        <p class="section-intro">For a role, a project, or a conversation.</p>
+        <p class="section-intro">Hiring for an IT support, software or security role? Tell me about the team and the problem you’re working on. I’m based in Sydney.</p>
         <a class="contact-email" href="mailto:vukhanhluu@gmail.com"
           >vukhanhluu@gmail.com ↗</a
         >
@@ -916,10 +902,9 @@
         </form>
       </section>
       <section id="play" class="portfolio-section">
-        <h2>A quick break?</h2>
+        <h2>Games from the loft</h2>
         <p class="section-intro">
-          Lightweight games I built for the browser. Jump in with a keyboard or
-          mouse right here.
+          I built these games around my hobbies. Pick a challenge to play here in the browser.
         </p>
         <a class="game-choice" href="#arcade"
           ><span>Arcade</span>
@@ -1159,66 +1144,68 @@
     </main>
     <dialog class="desktop" id="desktop" aria-label="Vu's computer">
       <div class="desktop-top">
-        <span>Vu's computer</span
+        <span>Vu’s computer &nbsp; / &nbsp; Sydney</span
         ><button id="leave-computer">Back to the room ↙</button>
       </div>
       <nav class="desktop-icons" aria-label="Desktop applications">
         <button data-app="projects">
           <img
-            src="assets/icons/folder.svg"
+            loading="lazy" src="assets/icons/studio/folder-open.svg"
             alt=""
             width="42"
             height="42"
           />Projects</button
         ><button data-app="experience">
           <img
-            src="assets/icons/document.svg"
+            loading="lazy" src="assets/icons/studio/briefcase.svg"
             alt=""
             width="42"
             height="42"
           />Experience.txt</button
         ><button data-app="about">
           <img
-            src="assets/icons/document.svg"
+            loading="lazy" src="assets/icons/studio/identification-card.svg"
             alt=""
             width="42"
             height="42"
           />About me.txt</button
         ><button data-app="writing">
           <img
-            src="assets/icons/folder.svg"
+            loading="lazy" src="assets/icons/studio/notebook.svg"
             alt=""
             width="42"
             height="42"
           />Notebook</button
         ><button data-app="play">
           <img
-            src="assets/icons/game.svg"
+            loading="lazy" src="assets/icons/studio/game-controller.svg"
             alt=""
             width="42"
             height="42"
           />Games</button
         ><a href="resume.pdf" target="_blank" rel="noopener"
           ><img
-            src="assets/icons/document.svg"
+            loading="lazy" src="assets/icons/studio/file-pdf.svg"
             alt=""
             width="42"
             height="42"
           />Résumé.pdf</a
         ><button data-app="sound">
           <img
-            src="assets/icons/document.svg"
+            loading="lazy" src="assets/icons/studio/speaker-high.svg"
             alt=""
             width="42"
             height="42"
           />Sound
         </button>
+        <button data-app="contact"><img loading="lazy" src="assets/icons/studio/envelope-simple.svg" alt="" width="42" height="42" />Contact</button>
       </nav>
-      <div class="desktop-welcome">
-        <span class="desktop-monogram" aria-hidden="true">VL</span>
-        <p>Make yourself at home.</p>
-        <small>Open a folder. See what I've been working on.</small>
-      </div>
+      <aside class="desk-note" aria-label="Pinned work">
+        <strong>On my desk</strong>
+        <a href="blog-woolworths.html">Woolworths incident notes ↗</a>
+        <a href="fielddesk.html">Fielddesk case study ↗</a>
+        <button data-app="contact">Write to Vu</button>
+      </aside>
       <div class="desktop-windows" id="desktop-windows"></div>
       <nav class="start-menu" id="start-menu" aria-label="Start menu" hidden>
         <strong>Vu Luu</strong><button data-app="projects">My Projects</button
@@ -1249,7 +1236,7 @@
           id="task-list"
           aria-label="Open applications"
         ></div>
-        <span class="taskbar-note">Software &amp; security</span>
+        <time id="sydney-clock" aria-label="Time in Sydney"></time>
       </footer>
     </dialog>
     <footer class="clubhouse-footer">
@@ -1261,7 +1248,8 @@
     </footer>
     <script
       type="module"
-      src="js/clubhouse.js?v=20261220-tune1"
+      fetchpriority="low"
+      src="js/clubhouse.js?v=20261223-studio"
       onerror="document.documentElement.classList.remove('js')"
     ></script>
   </body>
