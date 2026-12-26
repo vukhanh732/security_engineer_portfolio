@@ -185,7 +185,7 @@ with sync_playwright() as p:
     page.get_by_label('Message',exact=True).fill('Arrow keys and WASD stay in this field.')
     page.keyboard.press('ArrowLeft')
     assert page.locator('form[name=contact]').get_attribute('data-netlify') == 'true'
-    expect(page.locator('a[href="tel:+61424725899"]')).to_be_visible()
+    expect(page.locator('.portfolio-section a[href="tel:+61424725899"], [data-window] a[href="tel:+61424725899"]')).to_be_visible()
     page.keyboard.press('Escape')
     page.goto(BASE+'/#%E0%A4%A',wait_until='networkidle')
     page.locator('.main-nav a[href="#projects"]').click()
@@ -232,7 +232,7 @@ with sync_playwright() as p:
     # Mobile starts with readable HTML, downloads no room/preview, no overflow.
     mobile=instrument(context.new_page());mobile.set_viewport_size({'width':390,'height':844})
     mobile.goto(BASE,wait_until='networkidle')
-    expect(mobile.locator('#main-content #projects')).to_be_visible()
+    expect(mobile.locator('#main-content .home-brief')).to_be_visible()
     assert mobile.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert not mobile.evaluate('performance.getEntriesByType("resource").some(r=>r.name.includes("/assets/desk/")||r.name.includes("desk-preview.webp")||r.name.includes("/images/connected-study-"))')
     mobile.screenshot(path=str(OUT/'home-mobile.png'),full_page=True)
@@ -340,6 +340,7 @@ with sync_playwright() as p:
     before=int(canvas.get_attribute('data-renders'))
     control_button(room,'Home, return to the desk').click()
     room.wait_for_function('(before) => Number(document.querySelector("#world-canvas").dataset.renders)>before',arg=before)
+    room.wait_for_timeout(1500) # Slow software rendering can finish one last frame late.
     renders=canvas.get_attribute('data-renders');room.wait_for_timeout(600)
     assert canvas.get_attribute('data-renders')==renders, 'Idle baked scene kept rendering'
     # Props work from keyboard-friendly controls and from the actual meshes.

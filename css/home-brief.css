@@ -125,6 +125,22 @@ body.enhanced:not(.simple-view, .office-entered, .exploring) .clubhouse-footer {
   font-size: 15px;
   max-width: 34ch;
 }
+.brief-try {
+  margin-top: 88px;
+  padding: clamp(28px, 4vw, 52px);
+  background: #e4ebdf;
+  border-radius: 4px;
+}
+.brief-try p {
+  margin: 14px 0 24px;
+}
+.home-brief .view-work {
+  color: #fffdf1;
+}
+.brief-roles-links {
+  display: grid;
+  justify-items: start;
+}
 .brief-experience {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
@@ -208,5 +224,64 @@ body.enhanced:not(.simple-view, .office-entered, .exploring) .clubhouse-footer {
 @media (prefers-reduced-motion: reduce) {
   .brief-project > a:first-child img {
     transition: none;
+  }
+}
+
+/* On phones the overview is the page. Full sections open from their links. */
+@media (max-width: 767px) {
+  .home-brief {
+    font-size: 16px;
+  }
+  .simple-view .home-brief {
+    display: block;
+    margin-top: 0;
+    z-index: auto;
+  }
+  .js .simple-view main:has(.portfolio-content > .is-routed) > :is(.static-welcome, .home-brief) {
+    display: none;
+  }
+  .brief-work > h2 {
+    padding-top: 34px;
+  }
+  .brief-inner {
+    padding-inline: 22px;
+  }
+  .brief-work > h2 {
+    padding-bottom: 18px;
+  }
+  .brief-pair {
+    gap: 40px;
+  }
+  .brief-project h3 {
+    margin-top: 16px;
+  }
+  .brief-more {
+    margin-top: 32px;
+    padding-top: 18px;
+  }
+  .brief-try {
+    margin-top: 44px;
+    padding: 26px 22px;
+  }
+  .brief-experience {
+    padding-top: 52px;
+    gap: 22px;
+  }
+  .brief-experience > div:first-child {
+    display: contents;
+  }
+  .brief-experience .brief-roles-links {
+    order: 3;
+    margin-top: 0;
+  }
+  .brief-roles {
+    gap: 24px;
+  }
+  .brief-contact {
+    margin-top: 52px;
+  }
+  .brief-contact .brief-inner {
+    padding-block: 44px 40px;
+    gap: 20px;
   }
 }

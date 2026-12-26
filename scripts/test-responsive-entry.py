@@ -15,7 +15,7 @@ with sync_playwright() as p:
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),str((width,height))
   assert page.locator('[data-enter=quiet]').count()==0
   if width<768:
-   expect(page.locator('#main-content #projects')).to_be_visible()
+   expect(page.locator('#main-content .home-brief')).to_be_visible()
    page.locator('#mobile-enter').click()
   else:page.get_by_role('button',name='Enter office ↗',exact=True).click()
   expect(page.locator('#office-entry')).not_to_be_visible()

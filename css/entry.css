@@ -490,13 +490,13 @@ html:not(.js) .mobile-actions #mobile-enter {
   body:not(.office-entered,.exploring) .world #place-name {display:none}
   body:not(.office-entered,.exploring) .world .room-heading .opening-title {
     display:block;
-    font-size:clamp(42px,min(4.65vw,8.6vh),88px);
-    line-height:1.02;
+    font-size:clamp(36px,min(3.5vw,6.4vh),62px);
+    line-height:1.06;
     font-weight:600;
     letter-spacing:-.055em;
     max-width:none;
     margin:16px 0;
-    text-wrap:nowrap;
+    text-wrap:balance;
   }
   body:not(.office-entered,.exploring) .world .qualifications {display:block}
 }
@@ -597,7 +597,28 @@ body.office-entered:not(.inspecting-object) .world.is-ready:is([data-current-roo
     padding-top: 10px;
   }
 }
-/* Games, sound, help and credits open from their own links in reading view. */
-.js .simple-view .portfolio-content > :is(#arcade, #gym-lift, #badminton, #poker, #sound, #help, #credits):not(.is-routed) {
+/* On phones, full sections open from their own links. */
+@media (max-width: 767px) {
+  .js .simple-view .portfolio-content > section:not(.is-routed) {
+    display: none;
+  }
+  .js .simple-view .portfolio-content:not(:has(> .is-routed)) {
+    padding-block: 0;
+  }
+}
+.enhanced:not(.simple-view) .static-welcome {
   display: none;
+}
+.static-welcome {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.simple-view .static-welcome {
+  padding: 30px 36px 0;
+}
+@media (max-width: 767px) {
+  .static-welcome,
+  .simple-view .static-welcome {
+    padding: 34px 22px 0;
+  }
 }
