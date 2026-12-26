@@ -577,7 +577,10 @@ export async function createScene({
       transition ||
       deskInteractions?.getState().inspection ||
       event.ctrlKey ||
-      event.metaKey
+      event.metaKey ||
+      // Until someone enters the office or zooms, the wheel scrolls the page.
+      (zoomTarget === 1 &&
+        !document.body.matches(".office-entered, .exploring"))
     )
       return;
     event.preventDefault();

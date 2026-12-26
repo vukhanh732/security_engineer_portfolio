@@ -1,0 +1,212 @@
+/* The recruiter overview under the office on larger screens. The scene stays fixed and this page scrolls over it. */
+@media (min-width: 768px) {
+  .enhanced:not(.simple-view, .office-entered, .exploring) .home-brief {
+    display: block;
+  }
+}
+.home-brief {
+  position: relative;
+  z-index: 22;
+  margin-top: calc(100dvh - 58px);
+  background: var(--paper);
+  color: #243932;
+  font-size: 17px;
+  line-height: 1.6;
+}
+/* Leave the first heading showing under the office so the page reads as longer. */
+body.enhanced:not(.simple-view, .office-entered, .exploring) .world {
+  bottom: 58px;
+}
+@media (min-width: 768px) {
+  body.enhanced:not(.simple-view, .office-entered, .exploring) .scene-menu {
+    bottom: 74px;
+  }
+}
+body.enhanced:not(.simple-view, .office-entered, .exploring) .site-header {
+  position: absolute;
+}
+body.enhanced:not(.simple-view, .office-entered, .exploring) .clubhouse-footer {
+  display: none;
+}
+.brief-inner {
+  max-width: 1720px;
+  padding: 0 5vw;
+}
+.home-brief :is(h2, h3) {
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: #152f2b;
+  margin: 0;
+}
+.home-brief h2 {
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+.home-brief p {
+  margin: 0;
+  max-width: 60ch;
+}
+.home-brief a {
+  color: var(--pine);
+}
+.brief-work > h2 {
+  padding: 13px 0 30px;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.025em;
+}
+.brief-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: start;
+}
+.brief-project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #c3cbbd;
+  border-radius: 4px;
+}
+.brief-project > a:first-child {
+  display: block;
+}
+.brief-project > a:first-child img {
+  transition: border-color 0.16s ease;
+}
+.brief-project > a:first-child:hover img {
+  border-color: var(--pine);
+}
+.brief-project h3 {
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin: 22px 0 8px;
+}
+.brief-project .brief-note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #4a5d52;
+}
+.brief-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  margin-top: 12px;
+}
+.brief-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 15px;
+}
+.home-brief a:hover {
+  color: var(--rust);
+}
+.brief-more {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin: 58px 0 0;
+  padding: 26px 0 0;
+  border-top: 1px solid #c3cbbd;
+  list-style: none;
+}
+.brief-more a {
+  display: inline-block;
+  font: 600 19px/1.3 var(--font-head);
+  padding: 8px 0 4px;
+}
+.brief-more span {
+  display: block;
+  font-size: 15px;
+  max-width: 34ch;
+}
+.brief-experience {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px clamp(28px, 4vw, 60px);
+  padding-top: 104px;
+}
+.brief-experience .brief-links {
+  margin-top: 16px;
+}
+.brief-roles {
+  display: grid;
+  gap: 34px;
+  margin: 0;
+  padding: 6px 0 0;
+  list-style: none;
+}
+.brief-roles h3 {
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.brief-roles .brief-when {
+  font-size: 15px;
+  color: #4a5d52;
+  margin-bottom: 6px;
+}
+.brief-contact {
+  margin-top: 104px;
+  background: var(--pine);
+  color: #f3f1e4;
+}
+.brief-contact .brief-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px clamp(28px, 4vw, 60px);
+  align-items: end;
+  padding-block: 72px 64px;
+}
+.home-brief .brief-contact :is(h2, a) {
+  color: #fffdf1;
+}
+.home-brief .brief-contact a:hover {
+  color: #f4c9a8;
+}
+.brief-contact p {
+  margin-top: 14px;
+}
+.brief-contact address {
+  font-style: normal;
+  display: grid;
+  justify-items: start;
+}
+.brief-contact address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 18px;
+}
+@media (max-width: 959px) {
+  .brief-inner {
+    padding-inline: 34px;
+  }
+  .brief-pair,
+  .brief-experience,
+  .brief-contact .brief-inner {
+    grid-template-columns: 1fr;
+  }
+  .brief-more {
+    grid-template-columns: 1fr;
+    justify-content: start;
+    gap: 14px;
+  }
+  .brief-experience {
+    padding-top: 76px;
+  }
+  .brief-contact {
+    margin-top: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brief-project > a:first-child img {
+    transition: none;
+  }
+}

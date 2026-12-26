@@ -266,6 +266,8 @@ function showSection(requested, { push = true } = {}) {
   if (isSimple() && !desktop.getState().visible) {
     desktop.hide({ restore: true, focus: false });
     for (const key of games.keys()) if (key !== name) stopGame(key);
+    for (const item of document.querySelectorAll(".portfolio-section"))
+      item.classList.toggle("is-routed", item === section);
     (requested !== name
       ? document.getElementById(requested) || section
       : section
@@ -371,7 +373,7 @@ async function loadScene() {
   scenePromise = (async () => {
     try {
       const { createScene } = await import(
-        "./clubhouse-scene.js?v=20261223-studio"
+        "./clubhouse-scene.js?v=20261226-brief"
       );
       scene = await createScene({
         canvas: $("#world-canvas"),

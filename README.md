@@ -46,6 +46,8 @@ The existing GitHub workflow and Lighthouse thresholds are unchanged. Measure th
 ## Main files
 
 - `index.html`: ordinary portfolio, scene/desktop shells and actual form.
+- `css/home-brief.css`: the work, experience and contact overview below the office on larger screens. The mouse wheel scrolls the page until a visitor enters the office or zooms in.
+- `css/entry.css`: opening screen, plus the shorter phone layout. Games, sound, help and credits open from their links.
 - `css/clubhouse.css`, `css/desktop.css`: scene framing, neutral chrome, reading and games.
 - `js/clubhouse.js`, `js/desktop.js`: routing, lazy loading, original-section/window lifecycle.
 - `js/clubhouse-scene.js`: direct renderer, camera transitions, picking and suspension.

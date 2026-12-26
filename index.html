@@ -94,9 +94,10 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="css/entry.css?v=20261223-studio" />
+    <link rel="stylesheet" href="css/entry.css?v=20261226-brief" />
     <link rel="stylesheet" media="(min-width: 768px)" onload="this.media='all'" href="css/studio-panels.css" />
     <noscript><link rel="stylesheet" href="css/studio-panels.css" /></noscript>
+    <link rel="stylesheet" media="(min-width: 768px)" href="css/home-brief.css?v=20261226-brief" />
   </head>
   <body class="clubhouse-home">
     <script>if (matchMedia("(max-width: 767px)").matches) document.body.classList.add("simple-view");</script>
@@ -145,10 +146,11 @@
           class="world-canvas"
           id="world-canvas"
           tabindex="0"
-          aria-label="Vu's office. Hold and drag to orbit the desk, or to rotate a picked-up object. Scroll to zoom. Click the computer, pinboard, drawer, cup, book, plant or hobbies door. Room options offers keyboard controls. Escape puts an object back."
+          aria-label="Vu's office. Hold and drag to orbit the desk, or to rotate a picked-up object. After you enter, scroll to zoom. Click the computer, pinboard, drawer, cup, book, plant or hobbies door. Room options offers keyboard controls. Escape puts an object back."
         ></canvas>
         <div
           class="activity-markers"
+          role="group"
           aria-label="Things to try in the hobbies loft"
         >
           <button class="activity-marker" data-room-activity="arcade" hidden>
@@ -275,6 +277,59 @@
         </div>
       </details>
     </div>
+    <section class="home-brief" aria-label="Work, experience and contact">
+      <div class="brief-inner">
+        <div class="brief-work">
+          <h2>Selected work</h2>
+          <div class="brief-pair">
+            <article class="brief-project">
+              <a href="https://vukhanh732.github.io/sentrynode/" target="_blank" rel="noopener"><img src="images/sentrynode-watch.webp" width="1400" height="760" loading="lazy" decoding="async" alt="Open SentryNode, a decoy server site that replays sample login attempts" /></a>
+              <h3>SentryNode</h3>
+              <p>A decoy SSH server records passwords and commands. Four detection rules, each mapped to MITRE ATT&amp;CK, turn them into alerts. Two sample cases follow the evidence through to a verdict.</p>
+              <p class="brief-note">The public site uses sample data. The decoy runs on my own computer.</p>
+              <div class="brief-links"><a href="https://vukhanh732.github.io/sentrynode/investigations.html" target="_blank" rel="noopener">Read the investigations ↗</a><a href="sentrynode.html">How SentryNode works →</a></div>
+            </article>
+            <article class="brief-project">
+              <a href="https://fielddesk-vu.onrender.com/" target="_blank" rel="noopener"><img src="images/fielddesk-tools.webp" width="960" height="600" loading="lazy" decoding="async" alt="Open the Fielddesk demo, which links laptop records to security tickets" /></a>
+              <h3>Fielddesk</h3>
+              <p>An IT service desk that shares device records with a security queue. A patch ticket stays open until fresh inventory shows the fix.</p>
+              <p class="brief-note">Simulated records. The demo can take a moment to wake up.</p>
+              <div class="brief-links"><a href="fielddesk.html">How Fielddesk works →</a></div>
+            </article>
+          </div>
+          <ul class="brief-more">
+            <li><a href="wazuh.html">Wazuh home lab</a><span>Windows, Ubuntu and Kali endpoints sending events to one SIEM.</span></li>
+            <li><a href="gatekeeper.html">Gatekeeper</a><span>A GitHub Actions check that blocks builds with serious security findings.</span></li>
+            <li><a href="braintrain.html">BrainTrain</a><span>A browser game with eight maths, memory and focus exercises.</span></li>
+          </ul>
+        </div>
+        <div class="brief-experience">
+          <div>
+            <h2>Experience</h2>
+            <div class="brief-links"><a href="resume.html">Read my résumé →</a></div>
+          </div>
+          <ol class="brief-roles">
+            <li><h3>Software Developer, Cybercore Solutions</h3><p class="brief-when">January 2025 to present</p><p>I write Python and PowerShell tools for security tasks, and the procedures people follow during an incident.</p></li>
+            <li><h3>IT Support Engineer, Labourpower</h3><p class="brief-when">May to December 2024</p><p>I supported around 100 people and resolved 80% of requests on first contact. I managed Active Directory, Entra ID, Intune, Conditional Access and Defender.</p></li>
+            <li><h3>Software Developer Intern, Zonda</h3><p class="brief-when">October 2023 to March 2024</p><p>I automated help desk tasks, cutting average resolution time by 15%, and reported unusual sign-ins.</p></li>
+          </ol>
+        </div>
+      </div>
+      <div class="brief-contact">
+        <div class="brief-inner">
+          <div>
+            <h2>Hiring for security or IT support?</h2>
+            <p>I’m an Australian citizen in Sydney and I can start immediately.</p>
+          </div>
+          <address>
+            <a href="mailto:vukhanhluu@gmail.com">vukhanhluu@gmail.com</a>
+            <a href="tel:+61424725899">0424 725 899</a>
+            <a href="https://linkedin.com/in/vukhanhluu" target="_blank" rel="noopener">LinkedIn profile ↗</a>
+            <a href="https://github.com/vukhanh732" target="_blank" rel="noopener">GitHub profile ↗</a>
+          </address>
+        </div>
+      </div>
+    </section>
     <aside
       id="object-inspector"
       class="object-inspector"
@@ -346,8 +401,7 @@
                 alt=""
                 width="26"
                 height="26"
-              />Fielddesk</button><button data-project="braintrain" aria-pressed="false"><img src="assets/icons/folder.svg" alt="" width="26" height="26" />BrainTrain.space</button
-            ><button data-project="sentrynode" aria-pressed="false">
+              />Fielddesk</button><button data-project="sentrynode" aria-pressed="false">
               <img
                 src="assets/icons/folder.svg"
                 alt=""
@@ -368,7 +422,8 @@
                 width="26"
                 height="26"
               />Gatekeeper
-            </button>
+            </button><button data-project="braintrain" aria-pressed="false"><img src="assets/icons/folder.svg" alt="" width="26" height="26" />BrainTrain.space</button
+            >
           </nav>
           <div class="project-previews">
             <article data-project-file="fielddesk" class="project-sheet">
@@ -389,7 +444,7 @@
                 <figcaption>Simulated records. The demo can take a moment to wake up.</figcaption>
               </figure>
               <p class="project-meta">Next.js · TypeScript · Python · FastAPI · PostgreSQL · Docker</p>
-              <dl class="project-notes">
+              <details class="project-more" open><summary>How I built it</summary><dl class="project-notes">
                 <div><dt>Device custody</dt><dd>I linked the service desk and security queue by asset tag. When a technician hands over a laptop, the analyst can see who received it.</dd></div>
                 <div><dt>Evidence quality</dt><dd>The analyst records the fix, then checks a new inventory sample. A snapshot over 24 hours old cannot verify the update, even if the version looks right.</dd></div>
                 <div><dt>How I tested it</dt><dd>I used Playwright to follow one laptop across both workspaces and confirm that closing the case updates the device record. Other browser tests cover permissions, conflicting edits and keyboard navigation.</dd></div>
@@ -397,74 +452,7 @@
               <figure class="project-cover">
                 <a href="images/fielddesk-case.png" target="_blank" rel="noopener"><img src="images/fielddesk-case.png" srcset="images/fielddesk-case.webp 960w, images/fielddesk-case.png 1440w" sizes="(max-width: 767px) 92vw, 100vw" width="1440" height="900" loading="lazy" alt="Security case EG-1042 comparing the original inventory with the verification sample" /></a>
                 <figcaption>EG-1042 / Reviewing a software update before closing the case.</figcaption>
-              </figure>
-            </article>
-            <article data-project-file="braintrain" class="project-sheet">
-              <header class="project-sheet-head">
-                <div class="project-kicker">
-                  <span>Interactive product</span
-                  ><span class="project-state">Browser game</span>
-                </div>
-                <h3>BrainTrain.space</h3>
-                <p class="project-deck">
-                  Practise maths, memory, focus and pattern recognition across eight
-                  exercises. Explore Lantern Glade in 3D or challenge any of
-                  five guardians without an account.
-                </p>
-                <div class="project-actions">
-                  <a
-                    class="project-open"
-                    href="https://www.braintrain.space/"
-                    target="_blank"
-                    rel="noopener"
-                    >Play BrainTrain ↗</a
-                  ><a href="braintrain.html">Engineering notes →</a>
-                </div>
-              </header>
-              <figure class="project-cover">
-                <a
-                  href="images/braintrain-menu-202612.webp"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Open full-size BrainTrain.space image"
-                  ><img
-                    src="images/braintrain-menu-202612.webp"
-                    alt="BrainTrain menu with Lantern Glade, campaign, training, Daily Trial and progress beside the Hollow Duelist"
-                    width="1440"
-                    height="960"
-                    loading="lazy"
-                    decoding="async"
-                /></a>
-                <figcaption>
-                  BrainTrain.space menu / December 2026
-                </figcaption>
-              </figure>
-              <p class="project-meta">
-                React · TypeScript · Three.js · IndexedDB
-              </p>
-              <dl class="project-notes">
-                <div>
-                  <dt>The build</dt>
-                  <dd>
-                    I built a Daily Trial that repeats the same ten timed
-                    questions throughout the day so players can compare scores.
-                  </dd>
-                </div>
-                <div>
-                  <dt>The decision</dt>
-                  <dd>
-                    I saved progress in IndexedDB so players can start immediately
-                    and move their records to another browser with a backup.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Campaign</dt>
-                  <dd>
-                    All five guardians are playable from the start. The Eclipse
-                    Sage draws questions from all eight exercises.
-                  </dd>
-                </div>
-              </dl>
+              </figure></details>
             </article>
             <article data-project-file="sentrynode" class="project-sheet">
               <header class="project-sheet-head">
@@ -517,7 +505,7 @@
               <p class="project-meta">
                 Python · FastAPI · SQLite · Docker · Cowrie · MITRE ATT&amp;CK
               </p>
-              <dl class="project-notes">
+              <details class="project-more" open><summary>How I built it</summary><dl class="project-notes">
                 <div>
                   <dt>Detection</dt>
                   <dd>Four rules cover password guessing, many usernames from one source, commands after a login and attempted downloads. Each maps to a MITRE ATT&amp;CK technique.</dd>
@@ -530,7 +518,7 @@
                   <dt>Current scope</dt>
                   <dd>The public site shows sample data processed by the real rules. The decoy runs locally on a sealed network and has never been open to the internet.</dd>
                 </div>
-              </dl>
+              </dl></details>
             </article>
             <article data-project-file="wazuh" class="project-sheet">
               <header class="project-sheet-head">
@@ -576,7 +564,7 @@
               <p class="project-meta">
                 Wazuh · Windows / Linux · VMware · Python
               </p>
-              <dl class="project-notes">
+              <details class="project-more" open><summary>How I built it</summary><dl class="project-notes">
                 <div>
                   <dt>New analyst tool</dt>
                   <dd>
@@ -601,7 +589,7 @@
                     included in the repository.
                   </dd>
                 </div>
-              </dl>
+              </dl></details>
             </article>
             <article data-project-file="gatekeeper" class="project-sheet">
               <header class="project-sheet-head">
@@ -647,7 +635,7 @@
               <p class="project-meta">
                 Python · GitHub Actions · Bandit · Safety
               </p>
-              <dl class="project-notes">
+              <details class="project-more" open><summary>How I built it</summary><dl class="project-notes">
                 <div>
                   <dt>Policy upgrade</dt>
                   <dd>
@@ -672,11 +660,79 @@
                     expected to fail the gate.
                   </dd>
                 </div>
-              </dl>
+              </dl></details>
+            </article>
+            <article data-project-file="braintrain" class="project-sheet">
+              <header class="project-sheet-head">
+                <div class="project-kicker">
+                  <span>Interactive product</span
+                  ><span class="project-state">Browser game</span>
+                </div>
+                <h3>BrainTrain.space</h3>
+                <p class="project-deck">
+                  Practise maths, memory, focus and pattern recognition across eight
+                  exercises. Explore Lantern Glade in 3D or challenge any of
+                  five guardians without an account.
+                </p>
+                <div class="project-actions">
+                  <a
+                    class="project-open"
+                    href="https://www.braintrain.space/"
+                    target="_blank"
+                    rel="noopener"
+                    >Play BrainTrain ↗</a
+                  ><a href="braintrain.html">Engineering notes →</a>
+                </div>
+              </header>
+              <figure class="project-cover">
+                <a
+                  href="images/braintrain-menu-202612.webp"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open full-size BrainTrain.space image"
+                  ><img
+                    src="images/braintrain-menu-202612.webp"
+                    alt="BrainTrain menu with Lantern Glade, campaign, training, Daily Trial and progress beside the Hollow Duelist"
+                    width="1440"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+                <figcaption>
+                  BrainTrain.space menu / December 2026
+                </figcaption>
+              </figure>
+              <p class="project-meta">
+                React · TypeScript · Three.js · IndexedDB
+              </p>
+              <details class="project-more" open><summary>How I built it</summary><dl class="project-notes">
+                <div>
+                  <dt>The build</dt>
+                  <dd>
+                    I built a Daily Trial that repeats the same ten timed
+                    questions throughout the day so players can compare scores.
+                  </dd>
+                </div>
+                <div>
+                  <dt>The decision</dt>
+                  <dd>
+                    I saved progress in IndexedDB so players can start immediately
+                    and move their records to another browser with a backup.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Campaign</dt>
+                  <dd>
+                    All five guardians are playable from the start. The Eclipse
+                    Sage draws questions from all eight exercises.
+                  </dd>
+                </div>
+              </dl></details>
             </article>
           </div>
         </div>
       </section>
+      <script>if (matchMedia("(max-width: 767px)").matches) document.querySelectorAll(".project-more").forEach((d) => (d.open = false));</script>
       <section id="experience" class="portfolio-section">
         <h2>Experience</h2>
         <p class="section-intro">
@@ -776,9 +832,9 @@
           <div id="skills">
             <h3>Tools I use</h3>
             <dl class="tool-list">
-              <dt>Support &amp; identity</dt><dd>Entra ID, Intune, Microsoft Defender, PowerShell</dd>
+              <dt>Support &amp; identity</dt><dd>Active Directory, Entra ID, Intune, Conditional Access, Microsoft Defender, PowerShell</dd>
               <dt>Web applications</dt><dd>Python, TypeScript, Next.js, FastAPI, PostgreSQL, Supabase</dd>
-              <dt>Detection &amp; delivery</dt><dd>Wazuh, Elasticsearch, Redis, Docker, GitHub Actions, OWASP ZAP</dd>
+              <dt>Detection &amp; delivery</dt><dd>Wazuh, Cowrie, MITRE ATT&amp;CK, Docker, GitHub Actions, OWASP ZAP</dd>
             </dl>
           </div>
         </div>
@@ -1238,7 +1294,7 @@
     <script
       type="module"
       fetchpriority="low"
-      src="js/clubhouse.js?v=20261223-studio"
+      src="js/clubhouse.js?v=20261226-brief"
       onerror="document.documentElement.classList.remove('js')"
     ></script>
   </body>

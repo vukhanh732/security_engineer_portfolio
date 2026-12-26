@@ -546,10 +546,58 @@ body.office-entered:not(.inspecting-object) .world.is-ready:is([data-current-roo
  .mobile-feature {font-size:14px}
 }
 
-/* Keep the mobile reading layout stable on a cold connection. */
-@media (max-width:767px) {
-  body.simple-view {font-family:system-ui,sans-serif; --font-head:system-ui,sans-serif}
-  .simple-view :is(.view-work,.mobile-actions button,.qualifications,.profile-intro figcaption) {
-    font-family:system-ui,sans-serif;
+:root {
+  --paper: #f6f4eb;
+  --pine: #173e39;
+  --rust: #9d421d;
+  --font-body: Plex, Arial, sans-serif;
+}
+.home-brief {
+  display: none;
+}
+
+/* Build notes fold away on phones and stay open everywhere else. */
+.project-more > summary {
+  display: none;
+}
+@media (max-width: 767px) {
+  body.simple-view {
+    font-family: system-ui, sans-serif;
+    --font-head: system-ui, sans-serif;
+    --font-body: system-ui, sans-serif;
+    --bg: #f6f4eb;
+    background: #f6f4eb;
   }
+  .simple-view :is(.view-work, .mobile-actions button, .qualifications, .profile-intro figcaption) {
+    font-family: system-ui, sans-serif;
+  }
+  .project-more > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    border-top: 1px solid #c3cbbd;
+    font-weight: 500;
+    color: #173e39;
+    cursor: pointer;
+    list-style: none;
+  }
+  .project-more > summary::-webkit-details-marker {
+    display: none;
+  }
+  .project-more > summary::after {
+    content: "+";
+    font-size: 22px;
+  }
+  .project-more[open] > summary::after {
+    content: "\2212";
+  }
+  .project-more .project-notes {
+    border-top: 0;
+    padding-top: 10px;
+  }
+}
+/* Games, sound, help and credits open from their own links in reading view. */
+.js .simple-view .portfolio-content > :is(#arcade, #gym-lift, #badminton, #poker, #sound, #help, #credits):not(.is-routed) {
+  display: none;
 }
