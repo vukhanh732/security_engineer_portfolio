@@ -6,7 +6,7 @@
     <title>SentryNode - Vu Luu</title>
     <meta
       name="description"
-      content="Find the pattern behind a suspicious request. Collect SSH and web logs, detect repeated failures and attack patterns, then inspect the resulting alerts through a FastAPI service."
+      content="Watch a break-in attempt, then see how it was detected. A decoy SSH server records each password and command, four rules raise alerts, and a public site replays the sessions."
     />
     <meta name="theme-color" content="#f0f1e9" />
     <link
@@ -25,7 +25,7 @@
     <meta property="og:title" content="SentryNode - Vu Luu" />
     <meta
       property="og:description"
-      content="Find the pattern behind a suspicious request. Collect SSH and web logs, detect repeated failures and attack patterns, then inspect the resulting alerts through a FastAPI service."
+      content="Watch a break-in attempt, then see how it was detected. A decoy SSH server records each password and command, four rules raise alerts, and a public site replays the sessions."
     />
     <meta
       property="og:url"
@@ -39,7 +39,7 @@
     <meta name="twitter:title" content="SentryNode - Vu Luu" />
     <meta
       name="twitter:description"
-      content="Find the pattern behind a suspicious request. Collect SSH and web logs, detect repeated failures and attack patterns, then inspect the resulting alerts through a FastAPI service."
+      content="Watch a break-in attempt, then see how it was detected. A decoy SSH server records each password and command, four rules raise alerts, and a public site replays the sessions."
     />
     <meta
       name="twitter:image"
@@ -53,7 +53,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         "name": "SentryNode",
-        "description": "A phase-one log-detection API for SSH brute force and suspicious web requests, with IP-reputation context.",
+        "description": "A decoy SSH server, log collector and detection rules mapped to MITRE ATT&CK, with a public site showing sample sessions.",
         "codeRepository": "https://github.com/vukhanh732/sentrynode",
         "programmingLanguage": "Python",
         "author": {
@@ -100,21 +100,24 @@
       <section class="project-hero">
         <a href="index.html#projects" class="article-back">← All projects</a>
         <div class="project-eyebrow">
-          Detection engineering / API + Python collector
+          Detection engineering / Decoy, collector and rules
         </div>
         <h1 class="project-title">SentryNode</h1>
         <p class="project-lead">
-          Find the pattern behind a suspicious request. Collect SSH and web
-          logs, detect repeated failures and attack patterns, then inspect the
-          resulting alerts through a FastAPI service.
+          Watch a break-in attempt, then see how it was detected. A decoy SSH server records each password and command, four rules raise alerts, and a public site replays the sessions.
         </p>
         <div class="project-actions">
           <a
             class="project-open"
-            href="https://sentrynode-backend.onrender.com/docs"
+            href="https://vukhanh732.github.io/sentrynode/"
             target="_blank"
             rel="noopener"
-            >Open API docs ↗</a
+            >Open live site ↗</a
+          ><a
+            href="https://vukhanh732.github.io/sentrynode/investigations.html"
+            target="_blank"
+            rel="noopener"
+            >Read investigations ↗</a
           ><a
             href="https://github.com/vukhanh732/sentrynode"
             target="_blank"
@@ -122,64 +125,56 @@
             >View repository ↗</a
           >
         </div>
-        <p class="project-meta">Python · FastAPI · HTTPX · Redis · pytest</p>
+        <p class="project-meta">Python · FastAPI · SQLite · Docker · Cowrie · MITRE ATT&amp;CK</p>
       </section>
       <div class="case-image">
         <figure class="project-cover">
           <a
-            href="images/sentrynode-flow.svg"
+            href="images/sentrynode-watch.webp"
             target="_blank"
             rel="noopener"
             aria-label="Open full-size SentryNode image"
             ><img
-              src="images/sentrynode-flow.svg"
-              alt="Implemented SentryNode flow from log files through the collector, HTTP ingestion and detection to alerts, with separate IP reputation lookup"
+              src="images/sentrynode-watch.webp"
+              alt="SentryNode site showing sample login attempts beside an open door, with a sample data notice"
               width="1400"
               height="760"
               loading="lazy"
               decoding="async"
           /></a>
           <figcaption>
-            Implemented architecture / derived from the source code
+            The public site. All attacks shown are sample data.
           </figcaption>
         </figure>
       </div>
       <section class="project-block">
         <h2 class="block-label">Why it exists</h2>
         <p class="block-body">
-          Individual log lines are difficult to investigate without context.
-          This personal monitoring project turns repeated SSH failures and
-          suspicious HTTP payloads into structured alerts.
+          I wanted to practise the work of a SOC analyst: spot an attack, check the evidence and explain what a defender should do. A decoy gives me sessions to investigate without putting anyone's data at risk.
         </p>
       </section>
       <section class="project-block">
-        <h2 class="block-label">Implemented request path</h2>
+        <h2 class="block-label">How it works</h2>
         <p class="block-body">
-          A Python collector parses watched log files and sends HTTP batches to
-          FastAPI. The detection engine tracks patterns in memory. A separate IP
-          reputation endpoint queries AbuseIPDB with an optional Redis cache;
-          enrichment is not automatically attached to every ingested event.
+          Cowrie pretends to be a Linux server. A Python collector follows its log and sends each event to a private FastAPI service, which stores it in SQLite and runs the rules. An export script removes sensitive details and writes the one file the public site reads.
         </p>
       </section>
       <section class="project-block">
-        <h2 class="block-label">Delivery failure is part of the design</h2>
+        <h2 class="block-label">What it detects</h2>
         <p class="block-body">
-          The collector now resends the same chunk after transport failures,
-          HTTP 408, 429 or 5xx. It makes at most six attempts, uses bounded
-          exponential delay and honors numeric Retry-After up to 30 seconds.
-          Other HTTP errors fail immediately. Cancellation propagates and
-          batches larger than 500 are split.
+          Repeated password guesses, one source trying many usernames, commands run after a login, and attempted downloads. Each rule is mapped to a MITRE ATT&amp;CK technique. The original rules for SSH logs and suspicious web requests still work.
+        </p>
+      </section>
+      <section class="project-block">
+        <h2 class="block-label">Keeping it safe</h2>
+        <p class="block-body">
+          The decoy sits on a network with no way out, and a script tests that every time it starts. Uncommon passwords are dropped before they are stored, because attackers sometimes try real people's leaked ones. IP addresses are shortened, links are broken, and attacker text is only ever shown as plain text.
         </p>
       </section>
       <section class="project-block">
         <h2 class="block-label">Verification and limits</h2>
         <p class="block-body">
-          41 backend unit tests and 20 agent tests passed locally. Delivery
-          tests use mocked HTTP transports, including exhaustion and
-          cancellation. Alerts still reset on restart. No disk spool,
-          idempotency key or enforced agent authentication is implemented.
-          RabbitMQ, Elasticsearch, InfluxDB and Grafana remain provisioned
-          experiments, outside the working request path.
+          167 automated tests cover parsing, repeated events, all four rules, redaction and script injection. I also attacked the decoy with the API switched off, and no events were lost. The public site shows sample data processed by the real rules. The decoy runs on my own computer and has never been open to the internet.
         </p>
       </section>
     </main>

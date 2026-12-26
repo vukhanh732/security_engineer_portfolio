@@ -470,22 +470,25 @@
               <header class="project-sheet-head">
                 <div class="project-kicker">
                   <span>Detection engineering</span
-                  ><span class="project-state">API + Python collector</span>
+                  ><span class="project-state">Decoy + detection rules</span>
                 </div>
                 <h3>SentryNode</h3>
                 <p class="project-deck">
-                  Find the pattern behind a suspicious request. Collect SSH and
-                  web logs, detect repeated failures and attack patterns, then
-                  inspect the resulting alerts through a FastAPI service.
+                  Watch a break-in attempt, then see how it was detected. A decoy SSH server records each password and command, four rules raise alerts, and a public site replays the sessions.
                 </p>
                 <div class="project-actions">
                   <a
-                    class="project-open"
-                    href="https://sentrynode-backend.onrender.com/docs"
-                    target="_blank"
-                    rel="noopener"
-                    >Open API docs ↗</a
-                  ><a
+            class="project-open"
+            href="https://vukhanh732.github.io/sentrynode/"
+            target="_blank"
+            rel="noopener"
+            >Open live site ↗</a
+          ><a
+            href="https://vukhanh732.github.io/sentrynode/investigations.html"
+            target="_blank"
+            rel="noopener"
+            >Read investigations ↗</a
+          ><a
                     href="https://github.com/vukhanh732/sentrynode"
                     target="_blank"
                     rel="noopener"
@@ -495,49 +498,37 @@
               </header>
               <figure class="project-cover">
                 <a
-                  href="images/sentrynode-flow.svg"
+                  href="images/sentrynode-watch.webp"
                   target="_blank"
                   rel="noopener"
                   aria-label="Open full-size SentryNode image"
                   ><img
-                    src="images/sentrynode-flow.svg"
-                    alt="Implemented SentryNode flow from log files through the collector, HTTP ingestion and detection to alerts, with separate IP reputation lookup"
+                    src="images/sentrynode-watch.webp"
+                    alt="SentryNode site showing sample login attempts beside an open door, with a sample data notice"
                     width="1400"
                     height="760"
                     loading="lazy"
                     decoding="async"
                 /></a>
                 <figcaption>
-                  Implemented architecture / derived from the source code
-                </figcaption>
+            The public site. All attacks shown are sample data.
+          </figcaption>
               </figure>
               <p class="project-meta">
-                Python · FastAPI · HTTPX · Redis · pytest
+                Python · FastAPI · SQLite · Docker · Cowrie · MITRE ATT&amp;CK
               </p>
               <dl class="project-notes">
                 <div>
-                  <dt>Reliability upgrade</dt>
-                  <dd>
-                    Transient delivery failures now resend the same batch with
-                    bounded backoff. Large batches are split at the API’s
-                    500-event limit.
-                  </dd>
+                  <dt>Detection</dt>
+                  <dd>Four rules cover password guessing, many usernames from one source, commands after a login and attempted downloads. Each maps to a MITRE ATT&amp;CK technique.</dd>
                 </div>
                 <div>
                   <dt>Evidence</dt>
-                  <dd>
-                    41 backend unit tests and 20 collector tests passed locally,
-                    including retries, permanent failures, chunking and
-                    cancellation.
-                  </dd>
+                  <dd>167 automated tests pass. Two written investigations cover the evidence, the verdict, what a defender should do and what remains uncertain.</dd>
                 </div>
                 <div>
                   <dt>Current scope</dt>
-                  <dd>
-                    The demo keeps alerts in memory. There is no durable queue
-                    or agent authentication; exhausted retries can lose events
-                    and ambiguous timeouts can duplicate them.
-                  </dd>
+                  <dd>The public site shows sample data processed by the real rules. The decoy runs locally on a sealed network and has never been open to the internet.</dd>
                 </div>
               </dl>
             </article>
