@@ -59,6 +59,9 @@ body {
   background: #a53a26;
   color: #fff;
 }
+.skip-link:not(:focus) {
+  transform: translateY(-400%);
+}
 .footer {
   background: #ebeadf;
   border-top: 1px solid var(--border);

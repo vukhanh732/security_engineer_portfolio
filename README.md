@@ -74,3 +74,9 @@ Desk artwork: **Henry Heffernan**, MIT. See [ASSET-CREDITS.md](ASSET-CREDITS.md)
 Project previews and case studies describe practical use, the working result, supporting evidence and the next improvement. Scope was checked against the project repositories: SentryNode is a local decoy SSH server, collector and four detection rules with a public sample-data site, Wazuh is a three-endpoint personal lab, Gatekeeper now rejects invalid scanner evidence and enforces its policy through the reusable action; Wazuh includes an offline triage CLI; and BrainTrain.space is the live React/TypeScript redesign. No adoption or business-impact metrics are invented.
 
 Project presentation updated November 2026: screenshot-led reading panes retain the retro computer and simple/mobile fallbacks. BrainTrain source remains private; no public code link implies otherwise. Gatekeeper screenshots are labelled synthetic fixture reports. SentryNode’s cover shows its public site, which is labelled as sample data.
+
+## Alert challenge
+
+`triage.html` shows three made-up security alerts. Visitors choose an answer, then compare it with the reasoning. Without JavaScript, every case and its reasoning is readable. Run `python3 scripts/test-triage.py` to check keyboard use and scoring.
+
+`security-engineer.html` and `it-support.html` each link to a matching one-page résumé. `resume.pdf` stays the full version.
