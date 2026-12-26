@@ -285,3 +285,15 @@ body.enhanced:not(.simple-view, .office-entered, .exploring) .clubhouse-footer {
     gap: 20px;
   }
 }
+.brief-quotes { margin-top: 88px; }
+.brief-quotes h2 { margin-bottom: 28px; }
+@media (max-width: 767px) { .brief-quotes { margin-top: 48px; } .brief-quotes h2 { margin-bottom: 20px; } }
+
+/* Short excerpts from LinkedIn recommendations, quoted word for word. */
+.quotes { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(28px, 5vw, 72px); }
+.quotes figure, .quotes blockquote { margin: 0; }
+.quotes blockquote p { max-width: 34ch; font-family: var(--font-head); font-size: clamp(20px, 2vw, 25px); line-height: 1.4; letter-spacing: -.015em; color: #152f2b; }
+.quotes figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; }
+.quotes figcaption strong { display: block; }
+.quotes-more { margin-top: 26px !important; }
+@media (max-width: 767px) { .quotes { grid-template-columns: 1fr; } }
