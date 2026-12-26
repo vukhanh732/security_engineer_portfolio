@@ -46,8 +46,9 @@
       content="https://security-vu.netlify.app/images/portfolio-hero-v3.webp"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/editorial.css?v=20261226-brief" />
+    <link rel="stylesheet" href="css/editorial.css?v=20261226-proof" />
     <link rel="stylesheet" href="css/projects.css?v=20261101-projects1" />
+    <link rel="stylesheet" href="css/triage.css?v=20261226-proof" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -141,43 +142,30 @@
       </div>
       <section class="project-block">
         <h2 class="block-label">Why it exists</h2>
-        <p class="block-body">
-          Security scans need a clear consequence in the build process.
-          Gatekeeper reads code and dependency reports, enforces a documented
-          policy and produces a standalone HTML evidence report.
-        </p>
+        <p class="block-body">A security scan only helps if someone acts on it. Gatekeeper reads the scan results and decides whether the build can go ahead, then leaves a report that explains why.</p>
       </section>
       <section class="project-block">
-        <h2 class="block-label">Fail closed on missing evidence</h2>
-        <p class="block-body">
-          The previous parser could treat missing or malformed reports as zero
-          findings. The updated gate exits 2 when required evidence is
-          unavailable or invalid. Safety metadata and scanned-package evidence
-          are required, so the legacy fabricated empty-report fallback is
-          rejected.
-        </p>
+        <h2 class="block-label">How a build gets a decision</h2>
+        <ol class="flow"><li><strong>Code change</strong>A push or pull request starts GitHub Actions.</li><li><strong>Two scans</strong>Bandit reads the code. Safety checks its dependencies.</li><li class="sealed"><strong>Policy gate</strong>Pass, block, or stop because evidence is missing.</li><li><strong>Report</strong>An HTML page is saved even when the build is blocked.</li></ol>
       </section>
       <section class="project-block">
-        <h2 class="block-label">A reusable action that enforces the policy</h2>
-        <p class="block-body">
-          The composite action scans the caller checkout and declared
-          requirements file, executes the bundled gate and uploads evidence even
-          when the gate fails. Any Bandit High or Safety vulnerability blocks,
-          including ignored dependency findings. Medium/Low Bandit issues remain
-          visible; ZAP is optional context.
-        </p>
+        <h2 class="block-label">Reading one finding</h2>
+        <div class="log-notes"><ol class="log" aria-label="Evidence">          <li><time>Tool</time><span>Bandit</span><span>High</span></li>
+          <li data-key><time>Rule</time><span>flask_debug_true</span><span></span></li>
+          <li data-key><time>Code</time><span>app.run(debug=True)</span><span></span></li>
+          <li><time>Decision</time><span>Policy blocked</span><span>exit 1</span></li></ol></div><ul class="notes"><li><strong>Debug mode can let a visitor run code</strong> if the app is reachable, which is why Bandit rates it High.</li><li><strong>One High finding is enough to block.</strong> Medium and Low findings stay in the report without stopping the build.</li><li><strong>This finding is deliberate.</strong> The demo app is vulnerable so the gate has something to catch.</li></ul>
       </section>
       <section class="project-block">
-        <h2 class="block-label">Verification and limits</h2>
-        <p class="block-body">
-          Eight tests cover outcomes, malformed reports, scanner errors and HTML
-          escaping. The report does not invent a universal patched package
-          version. Its screenshot is generated from a synthetic regression
-          fixture and carries a visible demonstration banner. The intentionally
-          vulnerable Flask target can correctly produce a failing pipeline;
-          scanner credentials and supported Safety report formats are still
-          required.
-        </p>
+        <h2 class="block-label">What went wrong</h2>
+        <p class="block-body">An early version treated a missing scan report as zero findings. A scan that crashed would have looked like clean code. Now missing or broken evidence stops the build with its own exit code, so “not checked” never looks like “safe”.</p>
+      </section>
+      <section class="project-block">
+        <h2 class="block-label">Testing and limits</h2>
+        <p class="block-body">Eight tests cover pass and block decisions, broken reports, scanner errors and HTML escaping. The report shown above uses sample data. Safety may need an account, and only one of its report formats is supported.</p>
+      </section>
+      <section class="project-block">
+        <h2 class="block-label">What I’d improve</h2>
+        <p class="block-body">I’d support Safety’s newer report format and add a way to accept a known risk until a set date, with a name and a reason attached.</p>
       </section>
     </main>
 

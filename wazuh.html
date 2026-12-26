@@ -43,8 +43,9 @@
       content="https://security-vu.netlify.app/images/wazuh-mitre.webp"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/editorial.css?v=20261226-brief" />
+    <link rel="stylesheet" href="css/editorial.css?v=20261226-proof" />
     <link rel="stylesheet" href="css/projects.css?v=20261101-projects1" />
+    <link rel="stylesheet" href="css/triage.css?v=20261226-proof" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -137,67 +138,31 @@
       </div>
       <section class="project-block">
         <h2 class="block-label">Why it exists</h2>
-        <p class="block-body">
-          I built a VMware lab to practice endpoint onboarding, event
-          investigation and the hand-off toward response. A Wazuh manager
-          collects telemetry from Windows, Ubuntu and Kali endpoints.
-        </p>
+        <p class="block-body">I built a lab in VMware to practise adding computers to a SIEM, reading their events and planning a response.</p>
       </section>
       <section class="project-block">
-        <h2 class="block-label">Existing lab evidence</h2>
-        <p class="block-body">
-          The captured inventory, MITRE ATT&amp;CK views and file-integrity
-          events show the lab’s endpoint visibility. EICAR file creation and
-          deletion are controlled test events, not evidence of a real
-          compromise.
-        </p>
+        <h2 class="block-label">How the lab fits together</h2>
+        <ol class="flow"><li><strong>Endpoints</strong>Windows, Ubuntu and Kali virtual machines run the Wazuh agent.</li><li class="sealed"><strong>Wazuh manager</strong>Collects events, watches files and applies rules.</li><li><strong>Dashboard</strong>Shows alerts by computer, rule and MITRE technique.</li><li><strong>Triage tool</strong>Python turns exported alerts into a short summary.</li></ol>
       </section>
       <section class="project-block">
-        <h2 class="block-label">New offline triage utility</h2>
-        <p class="block-body">
-          A standard-library Python CLI reads exported JSONL alerts and
-          generates Markdown tables by severity, endpoint, MITRE technique and
-          rule. Exact agent and minimum-level filters narrow an investigation.
-          Malformed data reports the input line and stops before writing the
-          report; untrusted text is escaped.
-        </p>
+        <h2 class="block-label">Reading one set of events</h2>
+        <p class="block-body">I dropped EICAR, a harmless antivirus test file, into a watched folder on the Kali machine. These are the events Wazuh recorded.</p><figure class="case-shot"><img src="images/wazuh-fim.webp" width="1200" height="644" loading="lazy" decoding="async" alt="Wazuh file integrity events showing eicar.com added and deleted in a watched folder on the Kali machine"><figcaption>Real screenshot from my lab, 3 March 2026</figcaption></figure><ul class="notes"><li><strong>Rule 554 means a file was added,</strong> and rule 553 means one was deleted.</li><li><strong>Look at the 03:20:49 pair.</strong> A delete and an add milliseconds apart look like a file being replaced, not a file simply disappearing.</li><li><strong>The alert shows what changed, not who did it.</strong> On a real computer I’d check the process and the signed-in user next.</li></ul>
       </section>
       <section class="project-block">
-        <h2 class="block-label">Verification and limits</h2>
-        <p class="block-body">
-          Three regression tests cover counting/filtering, invalid alert shapes
-          and safe report text. Example exports are synthetic and labelled
-          separately. Endpoint names are grouped together, and counts represent
-          alerts rather than distinct incidents. The repository documents
-          VirusTotal/Active Response configuration but does not include its
-          custom quarantine script or a reproducible deployed response
-          implementation.
-        </p>
+        <h2 class="block-label">What went wrong</h2>
+        <p class="block-body">My first write-up described an automatic quarantine, but the repository didn’t include the script. Nobody could check the claim. I added a quarantine script with tests, and it only does a dry run unless you tell it to act.</p><p class="block-body">It accepts one expected alert type and only files directly inside the watched folder, so a misleading alert can’t point it at something else.</p>
       </section>
       <section class="project-block">
-        <h2 class="block-label">More lab evidence</h2>
-        <div class="case-gallery">
-          <figure>
-            <img
-              src="images/wazuh-agents.webp"
-              width="1200"
-              height="648"
-              alt="Actual agent inventory from the lab"
-              loading="lazy"
-            />
-            <figcaption>Actual agent inventory from the lab</figcaption>
-          </figure>
-          <figure>
-            <img
-              src="images/wazuh-fim.webp"
-              width="1200"
-              height="644"
-              alt="Actual file-integrity events from the lab"
-              loading="lazy"
-            />
-            <figcaption>Actual file-integrity events from the lab</figcaption>
-          </figure>
-        </div>
+        <h2 class="block-label">Testing and limits</h2>
+        <p class="block-body">14 tests cover the triage tool and the quarantine script using temporary files. The sample exports are made up and labelled. The quarantine script has not been tested against a live Wazuh server.</p>
+      </section>
+      <section class="project-block">
+        <h2 class="block-label">What I’d improve</h2>
+        <p class="block-body">I’d test the quarantine script end to end in the lab, then measure how many alerts a normal day produces so I could tune the noisy rules.</p>
+      </section>
+      <section class="project-block">
+        <h2 class="block-label">More from the lab</h2>
+        <div class="case-gallery"><figure class="case-shot"><img src="images/wazuh-agents.webp" width="1200" height="648" loading="lazy" decoding="async" alt="Wazuh inventory listing the lab computers"><figcaption>The computers being monitored</figcaption></figure></div>
       </section>
     </main>
 

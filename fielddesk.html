@@ -50,8 +50,9 @@
       content="https://security-vu.netlify.app/images/fielddesk-tools.png"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/editorial.css?v=20261226-brief" />
+    <link rel="stylesheet" href="css/editorial.css?v=20261226-proof" />
     <link rel="stylesheet" href="css/projects.css?v=20261101-projects1" />
+    <link rel="stylesheet" href="css/triage.css?v=20261226-proof" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -156,76 +157,32 @@
       </div>
       <section class="project-block">
         <h2 class="block-label">Why it exists</h2>
-        <p class="block-body">
-          In IT support, a ticket often says a laptop was updated without
-          linking who currently holds the hardware or proving the new software
-          version actually landed. Fielddesk connects the service desk and
-          endpoint security queue around one shared asset record.
-        </p>
+        <p class="block-body">In IT support, a ticket often says a laptop was updated without showing who has it or proving the new version was installed. Fielddesk connects the service desk and the security queue around one device record.</p>
       </section>
       <section class="project-block">
-        <h2 class="block-label">Shared asset-tag custody</h2>
-        <p class="block-body">
-          A technician assigns laptop SB-LT-014 to onboarding staff member Ava
-          Nguyen in the service desk workspace. Because both workspaces resolve
-          the same asset tag in PostgreSQL, the security analyst opening case
-          EG-1042 immediately sees the current custodian and device status.
-        </p>
+        <h2 class="block-label">How one laptop moves through it</h2>
+        <ol class="flow"><li><strong>Handover</strong>A technician assigns laptop SB-LT-014 by its asset tag.</li><li><strong>Security case</strong>EG-1042 opens because its software is out of date.</li><li><strong>Fix recorded</strong>The analyst notes the update. The case stays open.</li><li class="sealed"><strong>Fresh proof</strong>A new inventory under 24 hours old lets it close.</li></ol>
       </section>
       <section class="project-block">
-        <h2 class="block-label">Freshness checks before closure</h2>
-        <p class="block-body">
-          Recording a fix is not enough to close a remediation ticket. The
-          backend compares the installed Papertrail Reader version against the
-          minimum baseline (4.9.0) and requires a fresh inventory snapshot
-          collected within 24 hours. Stale snapshots are rejected even when the
-          version number looks right.
-        </p>
+        <h2 class="block-label">Reading one case</h2>
+        <figure class="case-shot"><img src="images/fielddesk-case.webp" width="960" height="600" loading="lazy" decoding="async" alt="Security case EG-1042 comparing version 4.8.2 with an empty verification snapshot"><figcaption>Case EG-1042, with made-up records</figcaption></figure><ul class="notes"><li><strong>Version 4.8.2 is below the 4.9.0 minimum,</strong> so there is a real gap to fix.</li><li><strong>The verification side is empty.</strong> Someone may have installed the update, but nothing proves it yet.</li><li><strong>The laptop’s holder is one click away,</strong> so the analyst knows who to contact.</li></ul>
+      </section>
+      <section class="project-block">
+        <h2 class="block-label">The tricky part</h2>
+        <p class="block-body">A correct version number isn’t enough. The inventory might belong to another laptop, be older than the fix, or carry a time in the future because a clock is wrong. Each of those is rejected with a reason the analyst can act on.</p>
       </section>
       <section class="project-block" id="file-tools">
         <h2 class="block-label">File tools that run in the browser</h2>
-        <p class="block-body">
-          The sample register lists SB-LT-014 as both issued and available.
-          Fielddesk recognises the asset tag column and recommends a duplicate check.
-          The result identifies the two conflicting records so a technician can
-          investigate before issuing the same laptop twice.
-        </p>
-        <p class="block-body">
-          I adapted JellyKit’s file handling to support CSV and TSV exports, JSON
-          inventories and text logs. The checks run locally. They never upload
-          the file or change a ticket. <a href="https://fielddesk-vu.onrender.com/tools" target="_blank" rel="noopener">Try the sample register ↗</a>
-        </p>
+        <p class="block-body">The sample register lists SB-LT-014 as both issued and available. Fielddesk spots the clash so a technician can sort it out before giving the same laptop to two people.</p><p class="block-body">I adapted JellyKit’s file handling for CSV, TSV, JSON and text logs. Files are checked in your browser and never uploaded. <a href="https://fielddesk-vu.onrender.com/tools" target="_blank" rel="noopener">Try the sample register ↗</a></p>
       </section>
       <section class="project-block">
-        <h2 class="block-label">End-to-end verification and demo scope</h2>
-        <p class="block-body">
-          One Playwright test follows a laptop from handover to a verified fix
-          across both workspaces. Other tests cover permissions, conflicting
-          edits and keyboard navigation. All people, devices and inventory samples are synthetic and reset whenever
-          the hosted service restarts.
-        </p>
+        <h2 class="block-label">Testing and limits</h2>
+        <p class="block-body">Playwright follows one laptop from handover to a verified fix. Other tests cover permissions, conflicting edits and keyboard use. Every person, device and record is made up, and the hosted demo resets when it restarts.</p>
       </section>
-      <div class="case-image">
-        <figure class="project-cover">
-          <a
-            href="images/fielddesk-case.png"
-            target="_blank"
-            rel="noopener"
-            aria-label="Open full-size Fielddesk security case image"
-            ><img
-              src="images/fielddesk-case.png"
-              alt="Security case EG-1042 comparing original inventory version 4.8.2 against a fresh verification snapshot"
-              width="1440"
-              height="900"
-              loading="lazy"
-              decoding="async"
-          /></a>
-          <figcaption>
-            EG-1042 / Comparing the original inventory against a fresh
-            verification snapshot before closing
-          </figcaption>
-        </figure>
-      </div>
+      <section class="project-block">
+        <h2 class="block-label">What I’d improve</h2>
+        <p class="block-body">I’d connect it to a real device inventory in a test tenant, starting with read-only access.</p>
+      </section>
     </main>
 
     <footer class="footer">
